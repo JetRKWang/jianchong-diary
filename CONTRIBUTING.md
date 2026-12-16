@@ -50,6 +50,8 @@ chore: 忽略微信开发者工具的个人本地配置
 - 如果改动尚未完成但希望提前征求意见，可以先开 **Draft PR**（可选），完成后再标记为 Ready for review。
 - 涉及界面或交互的改动，请在微信开发者工具中确认运行正常，并附上操作说明或截图。
 - 修改 `miniprogram/utils/config.js` 中的数值时，请说明调整原因，并在微信开发者工具中人工验证相关页面与交互。
+- PR 会自动运行 CI 轻量校验（job `validate`：JSON 合法性、JS 语法与页面结构），必须通过后才能合并。
+- `main` 已开启分支保护：禁止直接 push、force push 和删除分支；改动需经 PR 且通过 `validate` 校验，保持线性历史并使用 Squash 合并。当前不强制要求 approval（单人可自审合并），仍鼓励队友之间互相 review。
 
 ## 4. Issue
 

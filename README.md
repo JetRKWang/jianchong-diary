@@ -101,6 +101,8 @@
 
 欢迎参与改进！提交代码或 issue 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)：采用 GitHub Flow，不直接推送 `main`，使用 `feature/xxx`、`fix/xxx` 分支和 Conventional Commits，通过 PR 模板描述改动。缺陷与功能建议请使用仓库的 Issue 模板。
 
+持续集成：PR 与 `main` 推送会自动运行 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 的轻量校验（JSON 合法性、JS 语法与页面结构）。
+
 ## 许可证
 
 本项目基于 [MIT License](LICENSE) 开源，Copyright (c) 2026 JetRKWang。
