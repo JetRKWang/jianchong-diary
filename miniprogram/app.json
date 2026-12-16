@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/checkin/checkin",
+    "pages/plan/plan",
+    "pages/pet/pet",
+    "pages/shop/shop",
+    "pages/achievement/achievement",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "健宠日记",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F6FA",
+    "navigationStyle": "default"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8F959E",
+    "selectedColor": "#FF6B4A",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/plan/plan", "text": "计划" },
+      { "pagePath": "pages/pet/pet", "text": "宠物屋" },
+      { "pagePath": "pages/shop/shop", "text": "商店" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录户外跑步轨迹（可选）"
+    }
+  },
+  "requiredPrivateInfos": []
+}

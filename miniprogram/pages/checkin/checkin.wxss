@@ -1,0 +1,91 @@
+/* pages/checkin/checkin.wxss */
+.sum { display: flex; }
+.sum__cell { flex: 1; text-align: center; }
+.sum__num { font-size: 40rpx; font-weight: 800; }
+.sum__label { margin-top: 4rpx; }
+
+.tk {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx 0;
+  border-bottom: 2rpx solid var(--line);
+  position: relative;
+}
+.tk:last-child { border-bottom: none; }
+.tk__icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+.tk__name { font-size: 30rpx; font-weight: 600; }
+.tk__meta { margin-top: 8rpx; display: flex; align-items: center; }
+.tk__done-mark { color: var(--mint); font-size: 40rpx; font-weight: 800; margin-right: 12rpx; }
+.tk.is-done .tk__name { text-decoration: line-through; }
+.tk.is-done .tk__icon { opacity: 0.5; }
+.tk__remove {
+  position: absolute;
+  top: 4rpx;
+  right: 0;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 36rpx;
+  text-align: center;
+  color: var(--t3);
+  font-size: 32rpx;
+}
+
+.addrow { display: flex; gap: 16rpx; align-items: center; }
+.addrow__input {
+  flex: 1;
+  height: 80rpx;
+  background: var(--bg);
+  border-radius: 20rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.lib { display: flex; flex-direction: column; gap: 12rpx; margin-top: 20rpx; }
+.lib__item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: var(--bg);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  transition: transform 0.1s ease;
+}
+.lib__item:active { transform: scale(0.98); background: var(--brand-soft); }
+.lib__icon { font-size: 32rpx; }
+.lib__name { flex: 1; font-size: 26rpx; }
+.lib__plus { color: var(--brand); font-size: 36rpx; font-weight: 700; }
+
+.diffpick { display: flex; gap: 12rpx; }
+.diffpick__opt {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 32rpx;
+  background: var(--bg);
+  font-size: 24rpx;
+  color: var(--t2);
+}
+.diffpick__opt.is-on { font-weight: 700; }
+.diffpick__opt.tag--easy { background: #E8FBF8; color: #17A79A; }
+.diffpick__opt.tag--normal { background: #FFF1EC; color: #E8552F; }
+.diffpick__opt.tag--hard { background: #F1EEFF; color: #6242E8; }
+
+.wk {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 0;
+}
+.wk__icon { font-size: 36rpx; }

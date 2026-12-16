@@ -1,0 +1,65 @@
+<!-- pages/shop/shop.wxml —— 商店 -->
+<view class="page" wx:if="{{vm}}">
+
+  <!-- 金币栏 -->
+  <view class="card card--tight wallet row--between">
+    <view>
+      <view class="f22 t3">我的金币</view>
+      <view class="wallet__num"><view class="coin"><view class="coin__dot"></view>{{coins}}</view></view>
+    </view>
+    <view class="f22 t3">打卡赚金币，金币养宠物</view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="cats">
+    <view
+      class="cats__item {{cat === item.key ? 'is-on' : ''}}"
+      wx:for="{{cats}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onSwitchCat"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="goods">
+    <view class="goods__item" wx:for="{{items}}" wx:key="id">
+      <view class="goods__head">
+        <text class="goods__icon">{{item.icon}}</text>
+        <view class="flex1" style="margin-left: 16rpx">
+          <view class="row">
+            <text class="bold f28">{{item.name}}</text>
+            <text class="tag" style="margin-left: 12rpx; color: {{item.rarityColor}}; background: {{item.rarityBg}}">{{item.rarityLabel}}</text>
+          </view>
+          <view class="f22 t3 mt8 ellipsis">{{item.desc}}</view>
+        </view>
+      </view>
+      <view class="goods__meta row--between">
+        <view class="f22">
+          <text class="goods__effect" wx:if="{{item.type === 'food'}}">{{item.effectText}}</text>
+          <text class="goods__effect" wx:else>{{item.coinBonusText}} {{item.moodBonusText}}</text>
+          <text class="t3" wx:if="{{item.type === 'food' && item.count}}"> · 已有 {{item.count}}</text>
+        </view>
+        <block wx:if="{{item.type === 'gear' && item.owned}}">
+          <button
+            wx:if="{{!item.equipped}}"
+            class="btn btn--soft btn--sm"
+            data-id="{{item.id}}"
+            bindtap="onEquip">穿上</button>
+          <view class="tag tag--gold" wx:else>穿戴中</view>
+        </block>
+        <button
+          wx:else
+          class="btn btn--sm {{item.affordable ? 'btn--gold' : 'btn--disabled'}}"
+          data-id="{{item.id}}"
+          bindtap="onBuy"
+        >{{item.price}} 金币</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="f22 t3" style="text-align:center; padding: 12rpx 0 24rpx">
+    限定款每月轮换，错过等下月
+  </view>
+
+</view>

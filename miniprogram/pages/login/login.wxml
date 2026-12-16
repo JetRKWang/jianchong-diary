@@ -1,0 +1,63 @@
+<!-- pages/login/login.wxml —— 启动页 / 登录 -->
+<view class="lg">
+
+  <view class="lg__hero">
+    <view class="lg__egg" style="{{eggStyle}}">
+      <view class="lg__spot a"></view>
+      <view class="lg__spot b"></view>
+      <view class="lg__spot c"></view>
+      <view class="lg__crack"></view>
+    </view>
+    <view class="lg__brand">健宠日记</view>
+    <view class="lg__slogan">每天练一练，把它养大</view>
+  </view>
+
+  <view class="lg__panel">
+    <view class="lg__section">
+      <view class="lg__label">选一颗蛋，这是你们的开始</view>
+      <view class="lg__eggs">
+        <view
+          class="lg__opt {{eggIndex === index ? 'is-on' : ''}}"
+          wx:for="{{eggs}}"
+          wx:key="id"
+          data-index="{{index}}"
+          bindtap="onPickEgg"
+        >
+          <view class="lg__mini" style="background: {{item.c1}}; box-shadow: inset -8rpx -10rpx 0 {{item.c2}};"></view>
+          <view class="lg__optname">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="lg__section">
+      <view class="lg__label">给它起个名字</view>
+      <input
+        class="lg__input"
+        value="{{petName}}"
+        maxlength="8"
+        placeholder="最多 8 个字"
+        placeholder-class="lg__ph"
+        bindinput="onPetName"
+      />
+      <view class="lg__hint">之后可以在宠物屋改名</view>
+    </view>
+
+    <view class="lg__section">
+      <view class="lg__label">怎么称呼你（可跳过）</view>
+      <input
+        class="lg__input"
+        value="{{nickName}}"
+        maxlength="12"
+        placeholder="留空就用「训练家」"
+        placeholder-class="lg__ph"
+        bindinput="onNickName"
+      />
+    </view>
+  </view>
+
+  <view class="lg__foot">
+    <button class="btn btn--primary btn--block" bindtap="onEnter">开始养它</button>
+    <view class="lg__tip">数据保存在本机，不需要注册账号</view>
+  </view>
+
+</view>

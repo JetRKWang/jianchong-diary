@@ -1,0 +1,317 @@
+// utils/view.js —— 把「存档数据」翻译成「页面展示模型」
+// 页面只管渲染，所有格式化/判断都在这里完成
+const CONFIG = require('./config.js');
+const game = require('./game.js');
+const util = require('./util.js');
+
+/** 同步由等级推导出来的字段（形态、称号等） */
+function refreshDerived(state) {
+  if (!state || !state.pet) return state;
+  state.pet.stageKey = game.stageOf(state.pet.level).key;
+  return state;
+}
+
+/** 当前形态对象 */
+function stageInfo(state) {
+  return game.stageOf(state.pet.level);
+}
+
+/** 升级进度条数据 */
+function levelInfo(state) {
+  const pet = state.pet;
+  const need = game.expNeed(pet.level);
+  return {
+    level: pet.level,
+    exp: pet.exp,
+    need: need,
+    percent: util.percent(pet.exp, need),
+    remain: Math.max(0, need - pet.exp)
+  };
+}
+
+/** 下一个形态的解锁进度 */
+function stageUnlock(state) {
+  const ns = game.nextStage(state.pet.level);
+  const cur = stageInfo(state);
+  if (!ns) {
+    return { max: true, name: cur.name, percent: 100, text: '已达成最终形态' };
+  }
+  return {
+    max: false,
+    name: ns.stage.name,
+    needLevel: ns.needLevel,
+    percent: Math.round(game.stageProgress(state.pet.level) * 100),
+    text: '还差 ' + (ns.needLevel - state.pet.level) + ' 级进化为「' + ns.stage.name + '」'
+  };
+}
+
+/** 宠物心情文案 */
+function moodText(state) {
+  const m = state.pet.mood;
+  if (state.pet.hunger <= 0) return '它饿趴了，快喂点东西';
+  if (m >= 85) return '状态超好，眼里有光';
+  if (m >= 60) return '心情不错，愿意陪你练';
+  if (m >= 35) return '有点蔫，需要你陪陪它';
+  if (m >= 15) return '很不开心，摸摸它吧';
+  return '它委屈得快哭了';
+}
+
+function hungerText(state) {
+  const h = state.pet.hunger;
+  if (h <= 0) return { text: '已饿趴', cls: 'danger' };
+  if (h < 30) return { text: '很饿', cls: 'danger' };
+  if (h < 60) return { text: '有点饿', cls: 'warn' };
+  if (h < 90) return { text: '饱饱的', cls: 'ok' };
+  return { text: '吃撑了', cls: 'ok' };
+}
+
+/** 今日任务概览 */
+function todayInfo(state) {
+  const t = state.today;
+  const tasks = t.tasks || [];
+  const done = tasks.filter(function (x) { return x.done; }).length;
+  return {
+    date: t.date,
+    weekday: util.weekdayCN(t.date),
+    dateLabel: Number(t.date.slice(5, 7)) + '月' + Number(t.date.slice(8, 10)) + '日',
+    tasks: tasks.map(function (x) {
+      const d = CONFIG.DIFFICULTY[x.difficulty] || CONFIG.DIFFICULTY.normal;
+      return Object.assign({}, x, {
+        diffLabel: d.label,
+        diffCls: d.cls,
+        rewardCoin: d.coin,
+        rewardExp: d.exp
+      });
+    }),
+    doneCount: done,
+    totalCount: tasks.length,
+    percent: util.percent(done, tasks.length),
+    allDone: tasks.length > 0 && done === tasks.length,
+    standalone: (t.standalone || []).map(function (w) {
+      const d = CONFIG.DIFFICULTY[w.difficulty] || CONFIG.DIFFICULTY.normal;
+      return Object.assign({}, w, { diffLabel: d.label, diffCls: d.cls });
+    }),
+    coinEarned: t.coinEarned,
+    expEarned: t.expEarned,
+    minutes: t.minutes
+  };
+}
+
+/** 金币加成展示 */
+function bonusInfo(state) {
+  const rate = game.coinBonus(state);
+  return {
+    rate: rate,
+    percent: Math.round(rate * 100),
+    has: rate > 0,
+    starving: game.isStarving(state)
+  };
+}
+
+/** 首页顶部问候语 */
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 6) return '凌晨了，早点睡';
+  if (h < 11) return '早上好，今天也别断签';
+  if (h < 14) return '中午好，记得吃饭';
+  if (h < 18) return '下午好，动一动吧';
+  if (h < 22) return '晚上好，打卡了吗';
+  return '夜深了，别熬夜';
+}
+
+/** 完整首页/通用视图模型 */
+function build(state) {
+  refreshDerived(state);
+  const stage = stageInfo(state);
+  return {
+    greeting: greeting(),
+    stage: stage,
+    stageUnlock: stageUnlock(state),
+    level: levelInfo(state),
+    moodText: moodText(state),
+    hunger: hungerText(state),
+    today: todayInfo(state),
+    bonus: bonusInfo(state),
+    streak: {
+      current: state.streak.current,
+      best: state.streak.best,
+      totalDays: state.streak.totalDays,
+      checkedToday: state.streak.lastDate === util.todayStr()
+    },
+    coins: state.wallet.coins,
+    pet: {
+      name: state.pet.name,
+      hunger: state.pet.hunger,
+      mood: state.pet.mood,
+      stageKey: state.pet.stageKey,
+      hat: state.pet.hat,
+      coat: state.pet.coat,
+      shoes: state.pet.shoes,
+      accessory: state.pet.accessory,
+      starving: game.isStarving(state)
+    },
+    plan: game.planProgress(state),
+    unlockedAchievements: Object.keys(state.achievements).length,
+    totalAchievements: CONFIG.ACHIEVEMENTS.length
+  };
+}
+
+/** 背包（食物）列表 */
+function inventoryFoods(state) {
+  const foods = state.inventory.foods || {};
+  return Object.keys(foods)
+    .map(function (id) {
+      const f = game.findFood(id);
+      if (!f) return null;
+      return Object.assign({}, f, { count: foods[id], rarityColor: (CONFIG.RARITY[f.rarity] || {}).color });
+    })
+    .filter(Boolean);
+}
+
+/** 某件服饰的展示模型 */
+function gearView(item, owned, equipped) {
+  const r = CONFIG.RARITY[item.rarity] || CONFIG.RARITY.N;
+  return Object.assign({}, item, {
+    rarityLabel: r.label,
+    rarityColor: r.color,
+    rarityBg: r.bg,
+    coinBonusText: item.coinBonus > 0 ? '金币 +' + Math.round(item.coinBonus * 100) + '%' : '',
+    moodBonusText: item.moodBonus > 0 ? '心情 +' + item.moodBonus : '',
+    owned: !!owned,
+    equipped: !!equipped
+  });
+}
+
+/** 商品列表（含拥有/穿戴状态） */
+function shopList(state, category) {
+  let list = [];
+  if (category === 'food') list = CONFIG.FOODS.slice();
+  else if (category === 'gear') list = CONFIG.CLOTHES.slice();
+  else if (category === 'limited') list = CONFIG.LIMITEDS.slice();
+  else list = CONFIG.FOODS.concat(CONFIG.CLOTHES, CONFIG.LIMITEDS);
+
+  const owned = state.pet.ownedClothes || [];
+  return list.map(function (item) {
+    if (item.hunger != null) {
+      const r = CONFIG.RARITY[item.rarity] || CONFIG.RARITY.N;
+      return Object.assign({}, item, {
+        type: 'food',
+        count: state.inventory.foods[item.id] || 0,
+        rarityLabel: r.label,
+        rarityColor: r.color,
+        rarityBg: r.bg,
+        effectText: '饱食 +' + item.hunger + (item.mood ? ' / 心情 +' + item.mood : ''),
+        affordable: state.wallet.coins >= item.price
+      });
+    }
+    const g = gearView(item, owned.indexOf(item.id) !== -1, state.pet[item.slot] === item.id);
+    g.type = 'gear';
+    g.affordable = state.wallet.coins >= item.price;
+    return g;
+  });
+}
+
+/** 图鉴：6 个形态的解锁状态 */
+function stageGallery(state) {
+  const level = state.pet.level;
+  return CONFIG.STAGES.map(function (s) {
+    const unlocked = level >= s.minLevel;
+    return {
+      key: s.key,
+      name: s.name,
+      emoji: s.emoji,
+      minLevel: s.minLevel,
+      feature: s.feature,
+      c1: s.c1,
+      c2: s.c2,
+      tint: s.tint,
+      unlocked: unlocked,
+      current: state.pet.stageKey === s.key,
+      lockText: unlocked ? (state.pet.stageKey === s.key ? '当前形态' : '已解锁') : '需要 Lv.' + s.minLevel
+    };
+  });
+}
+
+/** 成就墙 */
+function achievementWall(state) {
+  return CONFIG.ACHIEVEMENTS.map(function (a) {
+    const ts = state.achievements[a.id];
+    return {
+      id: a.id,
+      name: a.name,
+      icon: a.icon,
+      desc: a.desc,
+      unlocked: !!ts,
+      unlockedAt: ts ? util.dateStr(new Date(ts)) : ''
+    };
+  });
+}
+
+/** 日历热力图（含星期表头与月份轴） */
+function calendar(state, weeks) {
+  const cells = game.buildHeatmap(state, weeks || 12);
+  const rows = [];
+  for (let i = 0; i < cells.length; i += 7) rows.push(cells.slice(i, i + 7));
+
+  // 每个月出现的第一列打上月份标签
+  const monthLabels = [];
+  rows.forEach(function (row, idx) {
+    const first = row[0];
+    const m = Number(first.date.slice(5, 7));
+    const prev = idx > 0 ? Number(rows[idx - 1][0].date.slice(5, 7)) : -1;
+    monthLabels.push(m !== prev ? m + '月' : '');
+  });
+
+  return {
+    rows: rows,
+    monthLabels: monthLabels,
+    years: [],
+    checkedDays: cells.filter(function (c) { return c.checked; }).length
+  };
+}
+
+/** 最近 7 天完成情况，用于首页小折线/柱状 */
+function recent7(state) {
+  const out = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = util.offsetDateStr(util.todayStr(), -i);
+    let ratio = 0;
+    if (d === state.today.date) {
+      const t = state.today.tasks || [];
+      ratio = t.length ? t.filter(function (x) { return x.done; }).length / t.length : 0;
+    } else {
+      const rec = state.history[d];
+      if (rec && rec.tasks && rec.tasks.length) {
+        ratio = rec.tasks.filter(function (x) { return x.done; }).length / rec.tasks.length;
+      }
+    }
+    out.push({
+      date: d,
+      label: util.weekdayCN(d),
+      percent: Math.round(ratio * 100),
+      height: Math.max(8, Math.round(ratio * 100)),
+      isToday: d === state.today.date
+    });
+  }
+  return out;
+}
+
+module.exports = {
+  refreshDerived: refreshDerived,
+  stageInfo: stageInfo,
+  levelInfo: levelInfo,
+  stageUnlock: stageUnlock,
+  moodText: moodText,
+  hungerText: hungerText,
+  todayInfo: todayInfo,
+  bonusInfo: bonusInfo,
+  greeting: greeting,
+  build: build,
+  inventoryFoods: inventoryFoods,
+  gearView: gearView,
+  shopList: shopList,
+  stageGallery: stageGallery,
+  achievementWall: achievementWall,
+  calendar: calendar,
+  recent7: recent7
+};

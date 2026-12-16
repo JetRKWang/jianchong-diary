@@ -1,0 +1,57 @@
+<!-- pages/plan/plan.wxml —— 计划页 -->
+<view class="page" wx:if="{{vm}}">
+
+  <!-- 当前计划 -->
+  <view class="card now">
+    <view class="row--between mb16">
+      <view class="card__title">当前计划</view>
+      <view class="tag tag--gold">{{plan.weeks}} 周</view>
+    </view>
+    <view class="row">
+      <text class="now__icon">{{plan.icon}}</text>
+      <view class="flex1" style="margin-left: 16rpx">
+        <view class="bold f32">{{plan.name}}</view>
+        <view class="f22 t3 mt8">{{plan.desc}}</view>
+      </view>
+    </view>
+    <view class="bar mt24">
+      <view class="bar__fill fill--brand" style="width: {{plan.percent}}%"></view>
+    </view>
+    <view class="row--between mt16">
+      <view class="f22 t3">第 {{plan.day}} / {{plan.total}} 天</view>
+      <view class="f22 brand bold" wx:if="{{plan.finished}}">已完成全部周期 🎉</view>
+      <view class="f22 t3" wx:else>{{plan.percent}}%</view>
+    </view>
+    <button class="btn btn--primary btn--block mt24" bindtap="goCheckin">
+      查看今日任务（{{todayDone}}/{{todayCount}}）
+    </button>
+  </view>
+
+  <!-- 计划模板库 -->
+  <view class="card">
+    <view class="card__title mb16">换一个计划</view>
+    <view class="tpl {{item.current ? 'is-current' : ''}}" wx:for="{{templates}}" wx:key="id">
+      <view class="row">
+        <text class="tpl__icon">{{item.icon}}</text>
+        <view class="flex1" style="margin-left: 16rpx">
+          <view class="row">
+            <text class="bold f28">{{item.name}}</text>
+            <text class="tag tag--gray" style="margin-left: 12rpx">{{item.tag}}</text>
+          </view>
+          <view class="f22 t3 mt8 ellipsis">{{item.desc}}</view>
+        </view>
+      </view>
+      <button
+        class="btn btn--sm {{item.current ? 'btn--disabled' : 'btn--soft'}}"
+        data-id="{{item.id}}"
+        bindtap="onUseTemplate"
+        disabled="{{item.current}}"
+      >{{item.current ? '使用中' : '使用'}}</button>
+    </view>
+  </view>
+
+  <view class="tip f22 t3">
+    计划按自然周的「周一到周日」排课；切换计划后，今天的手动调整会被新计划覆盖。
+  </view>
+
+</view>

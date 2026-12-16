@@ -1,0 +1,28 @@
+/* pages/stats/stats.wxss */
+.sum { display: flex; }
+.sum__cell { flex: 1; text-align: center; }
+.sum__num { font-size: 34rpx; font-weight: 800; }
+.sum__label { margin-top: 4rpx; }
+
+.heat__months {
+  display: flex;
+  margin-bottom: 8rpx;
+}
+.heat__month { width: 44rpx; text-align: center; flex-shrink: 0; }
+.heat__scroll { width: 100%; white-space: nowrap; }
+.heat__grid { display: inline-flex; flex-direction: row; }
+.heat__col { display: flex; flex-direction: column; gap: 6rpx; margin-right: 6rpx; }
+.heat__cell {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 8rpx;
+  background: #EFF1F5;
+  flex-shrink: 0;
+}
+.heat__cell.lv--1 { background: #FFE1D6; }
+.heat__cell.lv--2 { background: #FFB59E; }
+.heat__cell.lv--3 { background: #FF8A5C; }
+.heat__cell.lv--4 { background: #FF5A3C; }
+.heat__cell.is-today { outline: 3rpx solid var(--violet); }
+.heat__legend { justify-content: flex-end; }
+.heat__legend .heat__cell { width: 28rpx; height: 28rpx; margin: 0 3rpx; }

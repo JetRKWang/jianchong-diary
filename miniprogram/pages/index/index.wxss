@@ -1,0 +1,87 @@
+/* pages/index/index.wxss */
+.hd { margin-bottom: 8rpx; }
+.hd__hi { font-size: 40rpx; font-weight: 700; }
+.hd__date { margin-top: 4rpx; }
+.hd__coins {
+  background: var(--gold-soft);
+  border-radius: 32rpx;
+  padding: 12rpx 28rpx;
+}
+
+/* 宠物卡 */
+.pet { text-align: center; }
+.pet__stage { display: flex; justify-content: center; margin: 8rpx 0 4rpx; }
+.pet__name { margin-top: 8rpx; }
+.pet__stage-name { margin-top: 4rpx; }
+.pet__mood { margin: 16rpx 0 8rpx; }
+.pet__bar-row { gap: 16rpx; margin-top: 14rpx; }
+.pet__bar-label { width: 44rpx; flex-shrink: 0; text-align: left; }
+.pet__unlock { margin-top: 18rpx; }
+
+/* 进度条配色 */
+.fill--brand { background: linear-gradient(90deg, #FF8A5C, #FF5A3C); }
+.fill--gold { background: linear-gradient(90deg, #FFC44D, #FF9F0A); }
+.fill--ok { background: linear-gradient(90deg, #55DECD, #22BCAE); }
+.fill--warn { background: linear-gradient(90deg, #FFC44D, #FF9F0A); }
+.fill--danger { background: linear-gradient(90deg, #FF7A7A, #FF4D4F); }
+
+/* 今日任务预览 */
+.today__preview { display: flex; flex-direction: column; gap: 12rpx; }
+.today__item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: var(--bg);
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+}
+.today__item.is-done { opacity: 0.55; }
+.today__item.is-done .today__name { text-decoration: line-through; }
+.today__icon { font-size: 32rpx; }
+.today__name { flex: 1; font-size: 26rpx; text-align: left; }
+.today__mark { color: var(--mint); font-weight: 700; }
+
+/* 最近 7 天柱状 */
+.r7 { display: flex; height: 200rpx; }
+.r7__col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8rpx;
+}
+.r7__bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.r7__bar {
+  width: 28rpx;
+  border-radius: 10rpx 10rpx 4rpx 4rpx;
+  background: #E9EBEF;
+  min-height: 8rpx;
+  transition: height 0.4s ease;
+}
+.r7__bar.is-today { background: linear-gradient(180deg, #FF8A5C, #FF5A3C); }
+.r7__label { line-height: 1; }
+
+/* 快捷入口 */
+.qgrid { display: flex; gap: 20rpx; }
+.qgrid__item {
+  flex: 1;
+  background: var(--card);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow);
+  padding: 28rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  transition: transform 0.12s ease;
+}
+.qgrid__item:active { transform: scale(0.95); }
+.qgrid__icon { font-size: 44rpx; }
+.qgrid__text { font-size: 24rpx; color: var(--t2); }

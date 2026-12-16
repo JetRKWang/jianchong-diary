@@ -1,0 +1,67 @@
+name: 缺陷报告
+description: 报告一个可复现的问题，帮助改进健宠日记
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你反馈问题！提交前请先搜索是否已有类似 issue，并尽量提供可复现的信息。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？对养成数据或使用体验有什么影响？
+      placeholder: 例如：点击「打卡」后金币没有增加，但任务显示已完成。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请按顺序列出触发问题的操作步骤。
+      value: |
+        1. 
+        2. 
+        3. 
+      placeholder: |
+        1. 打开小程序并完成首次引导
+        2. 进入「打卡」页
+        3. 点击……
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 你在哪里遇到这个问题？
+      options:
+        - 微信开发者工具（模拟器）
+        - 微信开发者工具（真机调试）
+        - 微信真机预览
+        - 其他（请在补充信息中说明）
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 涉及页面
+      description: 问题出现在哪个页面或功能模块？
+      placeholder: 例如：首页 / 打卡 / 计划 / 宠物屋 / 商店 / 成就与图鉴 / 统计 / 登录
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+      description: 你期望发生什么？
+      placeholder: 例如：打卡成功后金币按难度奖励增加，并弹出结算提示。
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 日志、截图或补充信息
+      description: 可粘贴控制台报错、截图或复现频率等，注意隐藏个人信息。
+      placeholder: 例如：控制台报错信息、发生的日期、是否每次都能复现。
+    validations:
+      required: false

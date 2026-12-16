@@ -1,0 +1,70 @@
+<!-- pages/stats/stats.wxml —— 统计 -->
+<view class="page" wx:if="{{cal}}">
+
+  <!-- 总览 -->
+  <view class="card card--tight sum">
+    <view class="sum__cell">
+      <view class="sum__num brand">🔥{{streakCurrent}}</view>
+      <view class="sum__label f22 t3">当前连击</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num" style="color: var(--violet)">{{streakBest}}</view>
+      <view class="sum__label f22 t3">最佳连击</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num" style="color: var(--mint)">{{totalDays}}</view>
+      <view class="sum__label f22 t3">打卡天数</view>
+    </view>
+  </view>
+
+  <view class="card card--tight sum">
+    <view class="sum__cell">
+      <view class="sum__num t1">{{totalTasks}}</view>
+      <view class="sum__label f22 t3">完成任务</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num t1">{{minutesText}}</view>
+      <view class="sum__label f22 t3">累计运动</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num" style="color: #D08800">{{perfectDays}}</view>
+      <view class="sum__label f22 t3">全勤天数</view>
+    </view>
+  </view>
+
+  <!-- 热力图 -->
+  <view class="card">
+    <view class="card__head">
+      <view class="card__title">打卡热力图</view>
+      <view class="f24 t3">近 12 周 · {{checkedDays}} 天</view>
+    </view>
+
+    <view class="heat">
+      <view class="heat__months">
+        <view class="heat__month f20 t3" wx:for="{{cal.monthLabels}}" wx:key="index">{{item}}</view>
+      </view>
+      <scroll-view scroll-x class="heat__scroll">
+        <view class="heat__grid">
+          <view class="heat__col" wx:for="{{cal.rows}}" wx:key="index">
+            <view class="heat__cell lv--{{cell.level}} {{cell.isToday ? 'is-today' : ''}}" wx:for="{{item}}" wx:for-item="cell" wx:key="date"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="heat__legend row mt16">
+      <text class="f22 t3" style="margin-right: 8rpx">少</text>
+      <view class="heat__cell lv--0"></view>
+      <view class="heat__cell lv--1"></view>
+      <view class="heat__cell lv--2"></view>
+      <view class="heat__cell lv--3"></view>
+      <view class="heat__cell lv--4"></view>
+      <text class="f22 t3" style="margin-left: 8rpx">多</text>
+    </view>
+  </view>
+
+  <view class="f22 t3" style="text-align:center; padding-bottom: 24rpx">
+    累计赚取 {{totalEarned}} 金币 · 数据只保存在本机
+  </view>
+
+</view>

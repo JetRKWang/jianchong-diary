@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "健宠日记",
+  "usingComponents": {
+    "pet-view": "/components/pet-view/index"
+  }
+}

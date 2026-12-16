@@ -1,0 +1,26 @@
+# 微信开发者工具的个人本地配置（不入库，也不要删除本地文件）
+project.private.config.json
+
+# 依赖目录
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# 日志与临时文件
+*.log
+logs/
+npm-debug.log*
+*.tmp
+*.swp
+
+# IDE / 编辑器
+.idea/
+.vscode/
+.history/

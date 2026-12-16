@@ -1,0 +1,105 @@
+<!-- pages/pet/pet.wxml —— 宠物屋 -->
+<view class="page" wx:if="{{vm}}">
+
+  <!-- 宠物 -->
+  <view class="card pet">
+    <view class="pet__top row--between">
+      <view class="tag tag--gold">{{vm.stage.emoji}} {{vm.stage.name}} · Lv.{{vm.level.level}}</view>
+      <view class="pet__rename f24 t3" bindtap="onRename">改名 ✏️</view>
+    </view>
+    <view class="pet__stage">
+      <pet-view
+        stage-key="{{vm.pet.stageKey}}"
+        mood="{{vm.pet.mood}}"
+        hunger="{{vm.pet.hunger}}"
+        size="lg"
+        hat="{{vm.pet.hat}}"
+        coat="{{vm.pet.coat}}"
+        shoes="{{vm.pet.shoes}}"
+        accessory="{{vm.pet.accessory}}"
+        bindtap="onTouchPet"
+      />
+    </view>
+    <view class="pet__name bold f36">{{vm.pet.name}}</view>
+    <view class="f26 t2">{{vm.moodText}}</view>
+
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">经验</view>
+      <view class="bar flex1"><view class="bar__fill fill--gold" style="width: {{expPct}}%"></view></view>
+      <view class="f22 t3">{{vm.level.exp}}/{{vm.level.need}}</view>
+    </view>
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">饱食</view>
+      <view class="bar flex1"><view class="bar__fill fill--{{hungerCls}}" style="width: {{hungerPct}}%"></view></view>
+      <view class="f22 t3">{{vm.hunger.text}}</view>
+    </view>
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">心情</view>
+      <view class="bar flex1"><view class="bar__fill fill--{{moodCls}}" style="width: {{moodPct}}%"></view></view>
+      <view class="f22 t3">{{vm.pet.mood}}</view>
+    </view>
+
+    <view class="pet__unlock f22 t3">{{vm.stageUnlock.text}}</view>
+
+    <button class="btn btn--mint btn--block mt16" bindtap="onTouchPet">摸摸它</button>
+  </view>
+
+  <!-- 背包喂食 -->
+  <view class="card">
+    <view class="card__head">
+      <view class="card__title">背包 · 食物</view>
+      <view class="f24 t3">{{foods.length}} 种</view>
+    </view>
+    <view class="empty" wx:if="{{!foods.length}}">
+      <text class="empty__emoji">🍽️</text>
+      背包空了，去商店买点吃的吧
+      <button class="btn btn--soft btn--sm mt16" bindtap="goShop">去商店</button>
+    </view>
+    <view class="foodgrid" wx:else>
+      <view class="food" wx:for="{{foods}}" wx:key="id" data-id="{{item.id}}" bindtap="onFeed">
+        <view class="food__icon">{{item.icon}}</view>
+        <view class="food__count">×{{item.count}}</view>
+        <view class="food__name f22 ellipsis">{{item.name}}</view>
+        <view class="food__effect f22">+{{item.hunger}} 饱食</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 衣柜 -->
+  <view class="card">
+    <view class="card__head">
+      <view class="card__title">衣柜</view>
+      <view class="f24 t3">{{wardrobeCount}} / {{totalGear}} 件</view>
+    </view>
+    <view class="empty" wx:if="{{!wardrobe.length}}">
+      <text class="empty__emoji">🧺</text>
+      还没有服饰，去商店逛逛吧
+      <button class="btn btn--soft btn--sm mt16" bindtap="goShop">去商店</button>
+    </view>
+    <view class="cloth" wx:for="{{wardrobe}}" wx:key="id">
+      <text class="cloth__icon">{{item.icon}}</text>
+      <view class="flex1" style="margin-left: 16rpx">
+        <view class="row">
+          <text class="f28 bold">{{item.name}}</text>
+          <text class="tag" style="margin-left: 12rpx; color: {{item.rarityColor}}; background: {{item.rarityBg}}">{{item.rarityLabel}}</text>
+        </view>
+        <view class="f22 t3 mt8">
+          <text wx:if="{{item.coinBonusText}}">{{item.coinBonusText}} </text>
+          <text wx:if="{{item.moodBonusText}}">{{item.moodBonusText}}</text>
+          <text wx:if="{{!item.coinBonusText && !item.moodBonusText}}">{{item.desc}}</text>
+        </view>
+      </view>
+      <button
+        wx:if="{{!item.equipped}}"
+        class="btn btn--soft btn--sm"
+        data-id="{{item.id}}"
+        bindtap="onEquip">穿上</button>
+      <button
+        wx:else
+        class="btn btn--ghost btn--sm"
+        data-slot="{{item.slot}}"
+        bindtap="onUnequip">脱下</button>
+    </view>
+  </view>
+
+</view>

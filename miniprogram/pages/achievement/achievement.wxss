@@ -1,0 +1,36 @@
+/* pages/achievement/achievement.wxss */
+.sum { display: flex; }
+.sum__cell { flex: 1; text-align: center; }
+.sum__num { font-size: 36rpx; font-weight: 800; }
+.sum__label { margin-top: 4rpx; }
+
+.stgrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.st {
+  width: calc((100% - 32rpx) / 3);
+  border-radius: 20rpx;
+  padding: 24rpx 8rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+  background: var(--bg);
+}
+.st.is-open { background: var(--gold-soft); }
+.st.is-now { outline: 3rpx solid var(--brand); }
+.st__emoji { font-size: 56rpx; }
+.st__lock { color: var(--t3); }
+
+.ach {
+  display: flex;
+  align-items: flex-start;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid var(--line);
+}
+.ach:last-child { border-bottom: none; }
+.ach__icon { font-size: 44rpx; width: 64rpx; text-align: center; }
+.ach.is-locked { opacity: 0.55; }
+.ach.is-open .ach__icon { filter: none; }

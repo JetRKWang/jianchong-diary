@@ -1,0 +1,137 @@
+<!-- pages/index/index.wxml —— 首页 -->
+<view class="page" wx:if="{{vm}}">
+
+  <!-- 顶部问候 + 金币 -->
+  <view class="hd row--between">
+    <view class="col">
+      <view class="hd__hi">{{vm.greeting}}</view>
+      <view class="hd__date f24 t3">{{vm.today.dateLabel}} · 周{{vm.today.weekday}}</view>
+    </view>
+    <view class="hd__coins">
+      <view class="coin"><view class="coin__dot"></view>{{vm.coins}}</view>
+    </view>
+  </view>
+
+  <!-- 宠物卡 -->
+  <view class="card pet">
+    <view class="pet__stage">
+      <pet-view
+        stage-key="{{vm.pet.stageKey}}"
+        mood="{{vm.pet.mood}}"
+        hunger="{{vm.pet.hunger}}"
+        size="lg"
+        hat="{{vm.pet.hat}}"
+        coat="{{vm.pet.coat}}"
+        shoes="{{vm.pet.shoes}}"
+        accessory="{{vm.pet.accessory}}"
+        bindtap="onTouchPet"
+      />
+    </view>
+    <view class="pet__name bold f32">{{vm.pet.name}}</view>
+    <view class="pet__stage-name f24 t3">{{vm.stage.emoji}} {{vm.stage.name}} · Lv.{{vm.level.level}}</view>
+    <view class="pet__mood f26 t2">{{vm.moodText}}</view>
+
+    <!-- 经验条 -->
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">经验</view>
+      <view class="bar flex1">
+        <view class="bar__fill fill--gold" style="width: {{expPct}}%"></view>
+      </view>
+      <view class="f22 t3">{{vm.level.exp}}/{{vm.level.need}}</view>
+    </view>
+    <!-- 饱食条 -->
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">饱食</view>
+      <view class="bar flex1">
+        <view class="bar__fill fill--{{hungerCls}}" style="width: {{hungerPct}}%"></view>
+      </view>
+      <view class="f22 t3">{{vm.hunger.text}}</view>
+    </view>
+    <!-- 心情条 -->
+    <view class="pet__bar-row row">
+      <view class="f22 t3 pet__bar-label">心情</view>
+      <view class="bar flex1">
+        <view class="bar__fill fill--{{moodCls}}" style="width: {{moodPct}}%"></view>
+      </view>
+      <view class="f22 t3">{{vm.pet.mood}}</view>
+    </view>
+
+    <view class="pet__unlock f22 t3">{{vm.stageUnlock.text}}</view>
+  </view>
+
+  <!-- 今日进度 -->
+  <view class="card">
+    <view class="card__head">
+      <view>
+        <view class="card__title">今日训练</view>
+        <view class="card__sub">已完成 {{vm.today.doneCount}} / {{vm.today.totalCount}}</view>
+      </view>
+      <view class="tag {{vm.today.allDone ? 'tag--gold' : 'tag--normal'}}" wx:if="{{vm.today.totalCount}}">
+        {{vm.today.allDone ? '全勤达成' : vm.today.percent + '%'}}
+      </view>
+    </view>
+    <view class="bar mb24" wx:if="{{vm.today.totalCount}}">
+      <view class="bar__fill fill--brand" style="width: {{vm.today.percent}}%"></view>
+    </view>
+    <view class="empty" wx:if="{{!vm.today.totalCount}}">
+      <text class="empty__emoji">🗓️</text>
+      今天还没有安排任务，去计划页加一条吧
+    </view>
+    <view class="today__preview" wx:if="{{vm.today.totalCount}}">
+      <view class="today__item {{item.done ? 'is-done' : ''}}" wx:for="{{vm.today.tasks}}" wx:key="uid">
+        <text class="today__icon">{{item.icon}}</text>
+        <text class="today__name ellipsis">{{item.name}}</text>
+        <text class="today__mark" wx:if="{{item.done}}">✓</text>
+      </view>
+    </view>
+    <button class="btn btn--primary btn--block mt16" bindtap="goCheckin">
+      {{vm.today.allDone ? '查看今日打卡' : '去打卡'}}
+    </button>
+  </view>
+
+  <!-- 连击 -->
+  <view class="card card--tight">
+    <view class="row--between">
+      <view class="row">
+        <text class="f40">🔥</text>
+        <view class="col" style="margin-left: 16rpx">
+          <view class="bold f32">连续 {{vm.streak.current}} 天</view>
+          <view class="f22 t3">历史最佳 {{vm.streak.best}} 天 · 累计 {{vm.streak.totalDays}} 天</view>
+        </view>
+      </view>
+      <view class="tag {{vm.streak.checkedToday ? 'tag--gold' : 'tag--gray'}}">
+        {{vm.streak.checkedToday ? '今日已打卡' : '今日未打卡'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近 7 天 -->
+  <view class="card card--tight">
+    <view class="card__title f28 mb16">最近 7 天</view>
+    <view class="r7">
+      <view class="r7__col" wx:for="{{recent}}" wx:key="date">
+        <view class="r7__bar-wrap">
+          <view class="r7__bar {{item.isToday ? 'is-today' : ''}}" style="height: {{item.height}}%"></view>
+        </view>
+        <view class="r7__label f22 {{item.isToday ? 'brand bold' : 't3'}}">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="qgrid">
+    <view class="qgrid__item" bindtap="goCheckin">
+      <text class="qgrid__icon">✅</text>
+      <text class="qgrid__text">打卡</text>
+    </view>
+    <view class="qgrid__item" bindtap="goStats">
+      <text class="qgrid__icon">📊</text>
+      <text class="qgrid__text">统计</text>
+    </view>
+    <view class="qgrid__item" bindtap="goAchieve">
+      <text class="qgrid__icon">🏆</text>
+      <text class="qgrid__text">成就</text>
+    </view>
+  </view>
+
+</view>

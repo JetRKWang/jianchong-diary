@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "宠物屋",
+  "usingComponents": {
+    "pet-view": "/components/pet-view/index"
+  }
+}

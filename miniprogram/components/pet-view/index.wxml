@@ -1,0 +1,65 @@
+<!--
+  components/pet-view —— 奶酥龙形象
+  纯 CSS 绘制，零图片资源。形态由 stageKey 切换，表情由 mood / hunger 驱动。
+  用法：<pet-view stage-key="{{pet.stageKey}}" mood="{{pet.mood}}" hunger="{{pet.hunger}}" size="lg" />
+-->
+<view class="pv-wrap pv-size--{{size}}">
+  <view class="pv-scale {{animate ? 'is-alive' : ''}}">
+    <view class="dz st-{{stageKey}} m-{{moodKey}}">
+
+      <!-- 光环层（终极 / 传说） -->
+      <view class="dz-halo"></view>
+      <view class="dz-halo2"></view>
+
+      <!-- 星光（终极 / 传说） -->
+      <view class="dz-spark k1"></view>
+      <view class="dz-spark k2"></view>
+      <view class="dz-spark k3"></view>
+
+      <!-- 后景：腿 / 翅膀 / 尾巴 -->
+      <view class="dz-leg l"></view>
+      <view class="dz-leg r"></view>
+      <view class="dz-wing l"></view>
+      <view class="dz-wing r"></view>
+      <view class="dz-tail"><view class="dz-tail-tip"></view></view>
+
+      <!-- 身体 -->
+      <view class="dz-body">
+        <view class="dz-belly"></view>
+        <view class="dz-spot s1"></view>
+        <view class="dz-spot s2"></view>
+        <view class="dz-spot s3"></view>
+        <view class="dz-crack"></view>
+      </view>
+
+      <!-- 手 -->
+      <view class="dz-arm l"></view>
+      <view class="dz-arm r"></view>
+
+      <!-- 头 -->
+      <view class="dz-head">
+        <view class="dz-horn l"></view>
+        <view class="dz-horn r"></view>
+        <view class="dz-ear l"></view>
+        <view class="dz-ear r"></view>
+        <view class="dz-snout">
+          <view class="dz-nose l"></view>
+          <view class="dz-nose r"></view>
+        </view>
+        <view class="dz-eye l"><view class="dz-shine"></view></view>
+        <view class="dz-eye r"><view class="dz-shine"></view></view>
+        <view class="dz-cheek l"></view>
+        <view class="dz-cheek r"></view>
+        <view class="dz-mouth"></view>
+      </view>
+
+      <!-- 帽子覆盖在头顶 -->
+      <view class="dz-hat" wx:if="{{hatIcon}}">{{hatIcon}}</view>
+    </view>
+  </view>
+
+  <!-- 已穿戴的其余服饰 -->
+  <view class="pv-wear" wx:if="{{wearList.length}}">
+    <view class="pv-wear__chip" wx:for="{{wearList}}" wx:key="key">{{item.icon}}</view>
+  </view>
+</view>

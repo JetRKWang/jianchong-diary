@@ -1,0 +1,113 @@
+<!-- pages/checkin/checkin.wxml —— 打卡页 -->
+<view class="page" wx:if="{{vm}}">
+
+  <!-- 今日总览 -->
+  <view class="card card--tight sum">
+    <view class="sum__cell">
+      <view class="sum__num brand">{{coinEarned}}</view>
+      <view class="sum__label f22 t3">今日金币</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num" style="color: var(--violet)">+{{expEarned}}</view>
+      <view class="sum__label f22 t3">今日经验</view>
+    </view>
+    <view class="sum__cell">
+      <view class="sum__num" style="color: var(--mint)">{{minutes}}</view>
+      <view class="sum__label f22 t3">分钟</view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="card">
+    <view class="card__head">
+      <view class="card__title">今日任务 · {{tasks.length}}</view>
+      <view class="tag {{vm.today.allDone ? 'tag--gold' : 'tag--normal'}}" wx:if="{{tasks.length}}">
+        {{vm.today.doneCount}}/{{vm.today.totalCount}}
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!tasks.length}}">
+      <text class="empty__emoji">🗓️</text>
+      今天没有任务，从下面加一条吧
+    </view>
+
+    <view class="tk {{item.done ? 'is-done' : ''}}" wx:for="{{tasks}}" wx:key="uid">
+      <view class="tk__icon">{{item.icon}}</view>
+      <view class="flex1">
+        <view class="tk__name {{item.done ? 't3' : ''}}">{{item.name}}</view>
+        <view class="tk__meta f22 t3">
+          <text class="tag {{item.diffCls}}">{{item.diffLabel}}</text>
+          <text style="margin-left: 12rpx">+{{item.rewardCoin}} 金币 · +{{item.rewardExp}} 经验</text>
+        </view>
+      </view>
+      <block wx:if="{{!item.done}}">
+        <button class="btn btn--primary btn--sm" data-uid="{{item.uid}}" bindtap="onComplete">打卡</button>
+      </block>
+      <block wx:else>
+        <view class="tk__done-mark">✓</view>
+        <button class="btn btn--ghost btn--sm" data-uid="{{item.uid}}" bindtap="onUndo">撤销</button>
+      </block>
+      <view class="tk__remove" data-uid="{{item.uid}}" bindtap="onRemove">×</view>
+    </view>
+  </view>
+
+  <!-- 添加任务 -->
+  <view class="card">
+    <view class="card__head" bindtap="toggleLibrary">
+      <view class="card__title">添加任务</view>
+      <view class="f24 t3">{{showLibrary ? '收起 ▲' : '展开 ▼'}}</view>
+    </view>
+
+    <view class="addrow">
+      <input class="addrow__input" value="{{customName}}" placeholder="自建动作，如：瑜伽 20 分钟"
+        placeholder-class="t3" bindinput="onCustomName" confirm-type="done" bindconfirm="onAddCustom" />
+      <button class="btn btn--soft btn--sm" bindtap="onAddCustom">添加</button>
+    </view>
+
+    <block wx:if="{{showLibrary}}">
+      <view class="lib">
+        <view class="lib__item" wx:for="{{library}}" wx:key="id" data-id="{{item.id}}" bindtap="onAddFromLibrary">
+          <text class="lib__icon">{{item.icon}}</text>
+          <text class="lib__name ellipsis">{{item.name}}</text>
+          <text class="tag {{item.diffCls}}">{{item.diffLabel}}</text>
+          <text class="lib__plus">＋</text>
+        </view>
+      </view>
+      <view class="empty" wx:if="{{!library.length}}">
+        <text class="empty__emoji">✨</text>
+        任务库全部加进来啦
+      </view>
+    </block>
+  </view>
+
+  <!-- 自由训练 -->
+  <view class="card">
+    <view class="card__title mb16">自由训练记录</view>
+    <input class="addrow__input mb16" value="{{formName}}" placeholder="练了什么（可留空）"
+      placeholder-class="t3" bindinput="onFormName" />
+    <view class="addrow mb16">
+      <input class="addrow__input" type="number" value="{{formMinutes}}" placeholder="分钟数"
+        placeholder-class="t3" bindinput="onFormMinutes" />
+      <view class="diffpick">
+        <view class="diffpick__opt {{formDiff === item.key ? 'is-on tag--' + item.key : ''}}"
+          wx:for="{{diffKeys}}" wx:key="key" data-key="{{item.key}}" bindtap="onFormDiff">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+    <button class="btn btn--mint btn--block" bindtap="onLogWorkout">记录这次运动</button>
+
+    <block wx:if="{{standalone.length}}">
+      <view class="divider"></view>
+      <view class="wk" wx:for="{{standalone}}" wx:key="uid">
+        <text class="wk__icon">{{item.icon}}</text>
+        <view class="flex1">
+          <view class="f28">{{item.name}}</view>
+          <view class="f22 t3">{{item.minutes}} 分钟 · <text class="tag {{item.diffCls}}">{{item.diffLabel}}</text></view>
+        </view>
+        <view class="coin"><view class="coin__dot"></view>+{{item.coin}}</view>
+      </view>
+    </block>
+  </view>
+
+</view>

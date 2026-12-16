@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 阅读贡献指南
+    url: https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md
+    about: 提交 issue 或 PR 前，请先了解分支、提交信息与协作约定。
+  - name: 查看项目说明与运行方式
+    url: https://github.com/JetRKWang/jianchong-diary#readme
+    about: 了解如何在微信开发者工具中导入项目，以及如何运行冒烟测试。

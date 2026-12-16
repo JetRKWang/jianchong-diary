@@ -1,0 +1,476 @@
+/* components/pet-view/index.wxss
+ * 奶酥龙形象：全部由 view + border-radius + 定位绘制，无任何图片资源
+ * 设计基准：.dz 为 210rpx × 190rpx 的坐标系，内部所有数值都基于它
+ */
+
+/* ============ 容器与尺寸 ============ */
+.pv-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+}
+.pv-scale {
+  position: relative;
+  width: 210rpx;
+  height: 190rpx;
+  transform-origin: bottom center;
+  transform: scale(var(--s, 1));
+}
+.pv-size--sm { height: 240rpx; --s: 1; }
+.pv-size--md { height: 380rpx; --s: 1.65; }
+.pv-size--lg { height: 520rpx; --s: 2.25; }
+
+.is-alive.pv-scale { animation: dzFloat 3.4s ease-in-out infinite; }
+
+/* ============ 坐标系统 ============ */
+.dz {
+  position: relative;
+  width: 210rpx;
+  height: 190rpx;
+  transform-origin: bottom center;
+
+  /* 默认配色：成体·奶油黄 */
+  --c1: #FFE28A;
+  --c2: #FFCB4D;
+  --c3: #FFF6D6;
+  --c4: #E8A33D;
+  --ink: #4A3A1E;
+  --halo: transparent;
+}
+
+/* ============ 身体 ============ */
+.dz-body {
+  position: absolute;
+  left: 50%;
+  margin-left: -48rpx;
+  top: 106rpx;
+  width: 96rpx;
+  height: 74rpx;
+  background: var(--c1);
+  border-radius: 50% 50% 44% 44% / 60% 60% 40% 40%;
+  z-index: 3;
+}
+.dz-belly {
+  position: absolute;
+  left: 50%;
+  margin-left: -25rpx;
+  bottom: 7rpx;
+  width: 50rpx;
+  height: 42rpx;
+  background: var(--c3);
+  border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%;
+}
+
+/* ============ 头 ============ */
+.dz-head {
+  position: absolute;
+  left: 50%;
+  margin-left: -64rpx;
+  top: 16rpx;
+  width: 128rpx;
+  height: 106rpx;
+  background: var(--c1);
+  border-radius: 48% 48% 46% 46% / 52% 52% 48% 48%;
+  z-index: 5;
+}
+.dz-snout {
+  position: absolute;
+  left: 50%;
+  margin-left: -30rpx;
+  top: 56rpx;
+  width: 60rpx;
+  height: 40rpx;
+  background: var(--c3);
+  border-radius: 50%;
+}
+.dz-nose {
+  position: absolute;
+  top: 11rpx;
+  width: 6rpx;
+  height: 5rpx;
+  background: var(--c4);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+.dz-nose.l { left: 15rpx; }
+.dz-nose.r { right: 15rpx; }
+
+/* ============ 眼睛 ============ */
+.dz-eye {
+  position: absolute;
+  top: 42rpx;
+  width: 21rpx;
+  height: 24rpx;
+  background: var(--ink);
+  border-radius: 50%;
+  z-index: 6;
+}
+.dz-eye.l { left: 26rpx; }
+.dz-eye.r { right: 26rpx; }
+.dz-shine {
+  position: absolute;
+  left: 5rpx;
+  top: 5rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+/* ============ 腮红与嘴 ============ */
+.dz-cheek {
+  position: absolute;
+  top: 74rpx;
+  width: 17rpx;
+  height: 9rpx;
+  background: #FF9BAA;
+  border-radius: 50%;
+  opacity: 0.7;
+  z-index: 6;
+}
+.dz-cheek.l { left: 12rpx; }
+.dz-cheek.r { right: 12rpx; }
+.dz-mouth {
+  position: absolute;
+  left: 50%;
+  margin-left: -11rpx;
+  top: 72rpx;
+  width: 22rpx;
+  height: 10rpx;
+  border-bottom: 2rpx solid var(--ink);
+  border-radius: 0 0 50% 50%;
+  z-index: 6;
+}
+
+/* ============ 犄角与耳朵 ============ */
+.dz-horn {
+  position: absolute;
+  top: -10rpx;
+  width: 22rpx;
+  height: 26rpx;
+  background: var(--c4);
+  border-radius: 50% 50% 30% 30%;
+  z-index: 2;
+}
+.dz-horn.l { left: 24rpx; transform: rotate(-16deg); }
+.dz-horn.r { right: 24rpx; transform: rotate(16deg); }
+.dz-ear {
+  position: absolute;
+  top: 22rpx;
+  width: 18rpx;
+  height: 24rpx;
+  background: var(--c2);
+  border-radius: 50% 50% 40% 40%;
+  z-index: 2;
+}
+.dz-ear.l { left: -8rpx; transform: rotate(-24deg); }
+.dz-ear.r { right: -8rpx; transform: rotate(24deg); }
+
+/* ============ 手 / 脚 / 尾巴 ============ */
+.dz-arm {
+  position: absolute;
+  top: 128rpx;
+  width: 20rpx;
+  height: 34rpx;
+  background: var(--c1);
+  border-radius: 12rpx;
+  z-index: 4;
+}
+.dz-arm.l { left: 53rpx; transform: rotate(14deg); }
+.dz-arm.r { right: 53rpx; transform: rotate(-14deg); }
+.dz-leg {
+  position: absolute;
+  bottom: 13rpx;
+  width: 30rpx;
+  height: 18rpx;
+  background: var(--c1);
+  border-radius: 50%;
+  z-index: 2;
+}
+.dz-leg.l { left: 70rpx; }
+.dz-leg.r { right: 70rpx; }
+.dz-tail {
+  position: absolute;
+  right: 24rpx;
+  top: 134rpx;
+  width: 44rpx;
+  height: 18rpx;
+  background: var(--c1);
+  border-radius: 9rpx;
+  transform: rotate(-18deg);
+  transform-origin: left center;
+  z-index: 1;
+}
+.dz-tail-tip {
+  position: absolute;
+  right: -9rpx;
+  top: -1rpx;
+  width: 0;
+  height: 0;
+  border-left: 13rpx solid var(--c4);
+  border-top: 10rpx solid transparent;
+  border-bottom: 10rpx solid transparent;
+}
+
+/* ============ 翅膀 ============ */
+.dz-wing {
+  position: absolute;
+  top: 106rpx;
+  width: 40rpx;
+  height: 34rpx;
+  background: var(--c2);
+  border-radius: 50% 50% 30% 30%;
+  transform-origin: bottom center;
+  z-index: 1;
+}
+.dz-wing.l { left: 38rpx; transform: rotate(-26deg); }
+.dz-wing.r { right: 38rpx; transform: rotate(26deg); }
+
+/* ============ 光环与星光 ============ */
+.dz-halo {
+  position: absolute;
+  left: 50%;
+  margin-left: -80rpx;
+  top: -8rpx;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--halo);
+  z-index: 0;
+}
+.dz-halo2 {
+  position: absolute;
+  left: 50%;
+  margin-left: -96rpx;
+  top: -24rpx;
+  width: 192rpx;
+  height: 192rpx;
+  border-radius: 50%;
+  border: 2rpx dashed var(--halo);
+  opacity: 0.55;
+  display: none;
+  z-index: 0;
+}
+.dz-spark {
+  position: absolute;
+  display: none;
+  background: #FFD369;
+  transform: rotate(45deg);
+  z-index: 7;
+}
+.dz-spark.k1 { width: 9rpx; height: 9rpx; left: 18rpx; top: 34rpx; }
+.dz-spark.k2 { width: 7rpx; height: 7rpx; right: 20rpx; top: 56rpx; }
+.dz-spark.k3 { width: 11rpx; height: 11rpx; right: 36rpx; top: 12rpx; }
+
+/* ============ 蛋形态的斑点与裂纹 ============ */
+.dz-spot {
+  position: absolute;
+  display: none;
+  background: #EFDCA6;
+  border-radius: 50%;
+}
+.dz-spot.s1 { width: 26rpx; height: 21rpx; left: 17rpx; top: 30rpx; }
+.dz-spot.s2 { width: 16rpx; height: 14rpx; right: 19rpx; top: 58rpx; }
+.dz-spot.s3 { width: 13rpx; height: 11rpx; left: 34rpx; top: 86rpx; }
+.dz-crack {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 36rpx;
+  margin-left: -1rpx;
+  width: 3rpx;
+  height: 40rpx;
+  background: #C9A96B;
+  border-radius: 2rpx;
+  transform: rotate(12deg);
+}
+
+/* ============ 帽子 ============ */
+.dz-hat {
+  position: absolute;
+  left: 50%;
+  top: -4rpx;
+  transform: translateX(-50%);
+  font-size: 46rpx;
+  line-height: 1;
+  z-index: 8;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.12);
+}
+
+/* ============ 形态：蛋 ============ */
+.st-egg .dz-head,
+.st-egg .dz-horn,
+.st-egg .dz-ear,
+.st-egg .dz-arm,
+.st-egg .dz-leg,
+.st-egg .dz-tail,
+.st-egg .dz-wing,
+.st-egg .dz-belly { display: none; }
+.st-egg .dz-body {
+  top: 22rpx;
+  margin-left: -50rpx;
+  width: 100rpx;
+  height: 148rpx;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+.st-egg .dz-spot,
+.st-egg .dz-crack { display: block; }
+
+/* ============ 形态：幼体 ============ */
+.st-baby .dz-wing { display: none; }
+.st-baby .dz-horn { top: -4rpx; width: 16rpx; height: 16rpx; }
+.st-baby .dz-tail { width: 28rpx; height: 14rpx; top: 138rpx; }
+.st-baby .dz-tail-tip {
+  border-left-width: 10rpx;
+  border-top-width: 8rpx;
+  border-bottom-width: 8rpx;
+}
+.st-baby .dz-head { top: 10rpx; margin-left: -68rpx; width: 136rpx; height: 112rpx; }
+.st-baby .dz-eye { top: 46rpx; width: 23rpx; height: 26rpx; }
+
+/* ============ 形态：进阶体 ============ */
+.st-advance {
+  --c1: #FFD97A;
+  --c2: #FFC03D;
+  --c3: #FFF2C0;
+  --c4: #DE9430;
+}
+.st-advance .dz-horn { top: -16rpx; width: 26rpx; height: 32rpx; }
+.st-advance .dz-tail { width: 54rpx; }
+
+/* ============ 形态：终极体 ============ */
+.st-ultimate {
+  --c1: #FFCB52;
+  --c2: #FFAE1F;
+  --c3: #FFEFB8;
+  --c4: #F08C00;
+  --halo: #FFE9A8;
+}
+.st-ultimate .dz-wing { width: 52rpx; height: 44rpx; }
+.st-ultimate .dz-horn { top: -22rpx; width: 28rpx; height: 38rpx; }
+.st-ultimate .dz-spark { display: block; }
+
+/* ============ 形态：传说体 ============ */
+.st-legend {
+  --c1: #FFD98A;
+  --c2: #FFB627;
+  --c3: #FFF6DC;
+  --c4: #C97A06;
+  --halo: #FFD369;
+}
+.st-legend .dz-wing { width: 58rpx; height: 50rpx; }
+.st-legend .dz-horn { top: -26rpx; width: 30rpx; height: 44rpx; }
+.st-legend .dz-spark { display: block; }
+.st-legend .dz-halo2 { display: block; }
+
+/* ============ 表情：吃饱开心 ============ */
+.m-happy .dz-eye {
+  top: 48rpx;
+  height: 13rpx;
+  border-radius: 50% 50% 0 0;
+}
+.m-happy .dz-mouth {
+  width: 34rpx;
+  margin-left: -17rpx;
+  height: 16rpx;
+  border-bottom-width: 3rpx;
+}
+.m-happy .dz-cheek { opacity: 1; background: #FF8A9B; }
+.m-happy .dz-horn.l { transform: rotate(-26deg); }
+.m-happy .dz-horn.r { transform: rotate(26deg); }
+
+/* ============ 表情：饿趴（饱食度为 0 或心情过低） ============ */
+.m-hungry {
+  --c1: #EBDFB8;
+  --c2: #DCC98F;
+  --c3: #F7EFD8;
+  --c4: #C4A468;
+  --halo: transparent;
+  transform: rotate(-3deg) scaleY(0.93);
+}
+.m-hungry .dz-eye { top: 50rpx; height: 11rpx; }
+.m-hungry .dz-shine { opacity: 0.4; }
+.m-hungry .dz-mouth {
+  border-bottom: none;
+  border-top: 2rpx solid var(--ink);
+  border-radius: 50% 50% 0 0;
+  height: 9rpx;
+  top: 76rpx;
+}
+.m-hungry .dz-cheek { opacity: 0.3; }
+.m-hungry .dz-horn.l { transform: rotate(-40deg); }
+.m-hungry .dz-horn.r { transform: rotate(40deg); }
+.m-hungry .dz-ear.l { transform: rotate(-46deg); }
+.m-hungry .dz-ear.r { transform: rotate(46deg); }
+.m-hungry .dz-wing.l { transform: rotate(-46deg); }
+.m-hungry .dz-wing.r { transform: rotate(46deg); }
+.m-hungry .dz-halo2 { display: none; }
+/* 趴窝时停掉欢快的动效，避免「一边饿趴一边扇翅膀」 */
+.m-hungry .dz-wing,
+.m-hungry .dz-tail,
+.m-hungry .dz-spark,
+.m-hungry .dz-halo { animation: none; }
+
+/* ============ 待机动效 ============ */
+.is-alive .dz-eye { animation: dzBlink 5.6s ease-in-out infinite; }
+.is-alive .dz-wing.l { animation: dzFlapL 2.4s ease-in-out infinite; }
+.is-alive .dz-wing.r { animation: dzFlapR 2.4s ease-in-out infinite; }
+.is-alive .dz-tail { animation: dzWag 2.8s ease-in-out infinite; }
+.is-alive .dz-spark { animation: dzSparkle 2.6s ease-in-out infinite; }
+.is-alive .dz-halo { animation: dzHalo 3.6s ease-in-out infinite; }
+.is-alive .dz-halo2 { animation: dzSpin 14s linear infinite; }
+
+@keyframes dzFloat {
+  0%, 100% { transform: translateY(0) scale(var(--s, 1)); }
+  50% { transform: translateY(-10rpx) scale(var(--s, 1)); }
+}
+@keyframes dzBlink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+@keyframes dzFlapL {
+  0%, 100% { transform: rotate(-26deg); }
+  50% { transform: rotate(-38deg); }
+}
+@keyframes dzFlapR {
+  0%, 100% { transform: rotate(26deg); }
+  50% { transform: rotate(38deg); }
+}
+@keyframes dzWag {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes dzSparkle {
+  0%, 100% { transform: rotate(45deg) scale(0.7); opacity: 0.5; }
+  50% { transform: rotate(45deg) scale(1.15); opacity: 1; }
+}
+@keyframes dzHalo {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+@keyframes dzSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============ 已穿戴服饰 ============ */
+.pv-wear {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 8rpx;
+}
+.pv-wear__chip {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2rpx solid rgba(31, 35, 41, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  line-height: 1;
+}
