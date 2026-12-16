@@ -87,6 +87,7 @@
 ├── project.config.json            # 微信开发者工具项目配置（已公开 appid）
 ├── project.private.config.json    # 个人本地配置，已被 .gitignore 忽略
 ├── .gitignore
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
