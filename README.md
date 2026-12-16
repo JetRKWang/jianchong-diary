@@ -2,6 +2,8 @@
 
 > 每天练一练，把它养大
 
+📖 在线文档站：<https://jetrkwang.github.io/jianchong-diary/>
+
 「健宠日记」是一款原生微信小程序，把**健身打卡**和**电子宠物养成**结合在一起。完成训练任务可以获得金币与经验，宠物「奶酥龙」随之升级并进化，经历 6 段形态成长：
 
 | 形态 | 解锁等级 | 说明 |
@@ -55,8 +57,12 @@
 .
 ├── .github/
 │   ├── ISSUE_TEMPLATE/            # Issue 表单（bug_report.yml / feature_request.yml / config.yml）
+│   ├── workflows/ci.yml           # CI 轻量校验（validate）
+│   ├── dependabot.yml             # GitHub Actions 依赖更新
 │   ├── CODEOWNERS                 # 代码所有者
 │   └── PULL_REQUEST_TEMPLATE.md   # PR 描述模板
+├── docs/
+│   └── index.html                 # GitHub Pages 文档站
 ├── miniprogram/
 │   ├── app.js / app.json / app.wxss
 │   ├── components/pet-view/       # 宠物形象组件
@@ -81,6 +87,7 @@
 ├── project.config.json            # 微信开发者工具项目配置（已公开 appid）
 ├── project.private.config.json    # 个人本地配置，已被 .gitignore 忽略
 ├── .gitignore
+├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
