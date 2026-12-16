@@ -37,9 +37,9 @@ git switch -c feature/xxx
 ```text
 feat(checkin): 支持撤销今日打卡
 fix(store): 修复跨天归档后今日任务未重建的问题
-docs(readme): 补充微信开发者工具导入与冒烟测试说明
+docs(readme): 补充微信开发者工具导入与运行说明
 refactor(game): 拆分成就判定与奖励计算逻辑
-test(smoke): 补充商店购买与重复购买的冒烟用例
+test(pet): 补充宠物等级边界用例
 chore: 忽略微信开发者工具的个人本地配置
 ```
 
@@ -48,17 +48,8 @@ chore: 忽略微信开发者工具的个人本地配置
 - **一个 PR 只做一件事**，避免把无关改动混在一起，方便审查与回滚。
 - PR 描述请使用仓库的 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)，写清：解决什么问题、为什么这样改、怎么测、是否有破坏性变更、关联 issue。
 - 如果改动尚未完成但希望提前征求意见，可以先开 **Draft PR**（可选），完成后再标记为 Ready for review。
-- 提交 PR 前请在本地运行全部冒烟测试（仓库未配置 CI，需本地自测）：
-
-```bash
-node _smoke/smoke_debug.js
-node _smoke/smoke_store.js
-node _smoke/smoke_rules.js
-python3 _smoke/check_const.py
-```
-
-- 涉及界面或交互的改动，请附上微信开发者工具中的运行说明或截图。
-- 修改 `miniprogram/utils/config.js` 中的数值时，请说明调整原因，并确认冒烟测试仍然通过。
+- 涉及界面或交互的改动，请在微信开发者工具中确认运行正常，并附上操作说明或截图。
+- 修改 `miniprogram/utils/config.js` 中的数值时，请说明调整原因，并在微信开发者工具中人工验证相关页面与交互。
 
 ## 4. Issue
 

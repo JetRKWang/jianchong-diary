@@ -48,7 +48,6 @@
 - **原生微信小程序**：WXML / WXSS / JavaScript，无第三方框架；自定义组件 `components/pet-view` 负责宠物 6 段形态与服饰渲染。
 - **本地存储**：使用 `wx.Storage` 保存完整存档（存储键 `jianchong_diary_state_v1`，结构版本 `SCHEMA_VERSION = 1`），由 `utils/store.js` 统一读写与持久化。
 - **无后端**：当前没有服务端与云函数实现。`miniprogram/app.js` 中预留了可选的云开发初始化分支，但默认 `settings.useCloud` 为 `false`、`cloudEnv` 为空，不会触发。
-- **冒烟测试**：Node.js 脚本通过内存 `Map` 模拟 `wx` API 驱动 `utils/store.js`、`game.js`、`view.js`、`debug.js`；Python 3 脚本静态检查 `const` 被重新赋值的隐患。不依赖 npm 包或微信开发者工具。
 
 ## 目录结构
 
@@ -58,11 +57,6 @@
 │   ├── ISSUE_TEMPLATE/            # Issue 表单（bug_report.yml / feature_request.yml / config.yml）
 │   ├── CODEOWNERS                 # 代码所有者
 │   └── PULL_REQUEST_TEMPLATE.md   # PR 描述模板
-├── _smoke/                        # 冒烟测试与静态检查脚本
-│   ├── check_const.py
-│   ├── smoke_debug.js
-│   ├── smoke_rules.js
-│   └── smoke_store.js
 ├── miniprogram/
 │   ├── app.js / app.json / app.wxss
 │   ├── components/pet-view/       # 宠物形象组件
@@ -102,21 +96,6 @@
    - 开发工具自动生成的 `project.private.config.json` 属于个人本地配置，已被 `.gitignore` 忽略，不会入库，请不要删除本地已有文件。
 4. 点击「编译」运行。首次进入会显示登录 / 引导页，选择蛋外观并给宠物起名后即可体验。
 5. 所有数据保存在本机存储中，在开发者工具中「清缓存 → 清除数据缓存」或在 Console 调用 `getApp().debug.reset()` 可复位存档。
-
-## 运行冒烟测试
-
-需要本机安装 Node.js 与 Python 3（仅用标准库）。在仓库根目录执行：
-
-```bash
-node _smoke/smoke_debug.js      # 调试通道：12 通过
-node _smoke/smoke_store.js      # 数据层全链路：38 通过
-node _smoke/smoke_rules.js      # 奖励 / 进化 / 断签 / 离线衰减规则：18 通过
-python3 _smoke/check_const.py   # 静态检查：OK：无 const 重赋值隐患
-```
-
-- 三个 `smoke_*.js` 脚本会建立内存版 `wx` 存根并加载 `miniprogram/utils/*`，路径基于脚本自身目录解析，可在任意工作目录运行。
-- `check_const.py` 扫描 `miniprogram/` 下所有 JavaScript 文件中 `const` 声明后被重新赋值的隐患。
-- 全部脚本正常时应以退出码 0 结束。
 
 ## 贡献
 
