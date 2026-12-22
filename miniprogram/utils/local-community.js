@@ -10,8 +10,11 @@ let db = null;
 
 function now() { return Date.now(); }
 
+let idSeq = 0;
+
 function randomId(prefix) {
-  return (prefix || 'id') + '_' + now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  idSeq += 1;
+  return (prefix || 'id') + '_' + now().toString(36) + '_' + idSeq.toString(36);
 }
 
 function publicUser(u) {
