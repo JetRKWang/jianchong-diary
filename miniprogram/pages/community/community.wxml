@@ -1,0 +1,102 @@
+<!-- pages/community/community.wxml —— 同好社区 -->
+<view class="page community-page">
+
+  <view class="cm-head">
+    <view class="flex1">
+      <view class="cm-eyebrow">COMMUNITY · 一起练，一起晒</view>
+      <view class="cm-title">同好社区</view>
+    </view>
+    <view class="cm-rule" bindtap="onGuideline">社区公约</view>
+  </view>
+
+  <view class="cm-mode {{isCloud ? 'is-cloud' : ''}}" bindtap="onModeInfo">
+    <text class="cm-mode__badge">{{isCloud ? '云社区' : '体验社区'}}</text>
+    <text class="cm-mode__text flex1">{{isCloud ? '和同好实时交流，分享每一次坚持' : '本机示范内容 · 配置云开发后可与好友真实互动'}}</text>
+    <text class="cm-mode__arrow">›</text>
+  </view>
+
+  <view class="cm-tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="cm-tab {{activeTab === item.key ? 'is-on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTapTab"
+    >{{item.label}}</view>
+  </view>
+
+  <scroll-view scroll-x class="topic-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="topic-row">
+      <view class="topic-filter {{activeTopicId === '' ? 'is-on' : ''}}" data-id="" bindtap="onTapTopic">全部话题</view>
+      <view
+        wx:for="{{topics}}"
+        wx:key="id"
+        class="topic-filter {{activeTopicId === item.id ? 'is-on' : ''}}"
+        style="{{activeTopicId === item.id ? 'background:' + item.bg + '; color:' + item.color + '; border-color:' + item.color : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onTapTopic"
+      ><text class="topic-filter__icon">{{item.icon}}</text>{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="cm-info" wx:if="{{!loading && !error}}">
+    <text>{{activeTab === 'following' ? '你关注的同好' : (activeTopicId ? '这个话题下的新鲜事' : '大家正在分享')}}</text>
+    <text>{{total}} 条动态</text>
+  </view>
+
+  <!-- 加载骨架 -->
+  <view wx:if="{{loading}}" class="cm-skeleton">
+    <view class="cm-skeleton__card" wx:for="{{[1,2,3]}}" wx:key="*this">
+      <view class="sk-row"><view class="sk-avatar"></view><view class="sk-lines"><view class="sk-line sk-line--short"></view><view class="sk-line sk-line--tiny"></view></view></view>
+      <view class="sk-line sk-line--tag"></view>
+      <view class="sk-line"></view>
+      <view class="sk-line sk-line--mid"></view>
+      <view class="sk-block"></view>
+    </view>
+  </view>
+
+  <!-- 错误 -->
+  <view wx:elif="{{error}}" class="cm-state">
+    <view class="cm-state__icon">📡</view>
+    <view class="cm-state__title">社区暂时没有连上</view>
+    <view class="cm-state__text">{{error}}</view>
+    <button class="btn btn--primary btn--sm mt16" bindtap="onRetry">重新加载</button>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{!posts.length}}" class="cm-state">
+    <view class="cm-state__icon">{{activeTab === 'following' ? '👀' : '🌱'}}</view>
+    <view class="cm-state__title">{{activeTab === 'following' ? '还没有关注同好' : '这里正等第一条分享'}}</view>
+    <view class="cm-state__text">{{activeTab === 'following' ? '去推荐里看看，遇到喜欢的同好就点个关注吧。' : '无论是今天的训练，还是奶酥龙的新造型，都值得被记录。'}}</view>
+    <button wx:if="{{activeTab === 'following'}}" class="btn btn--primary btn--sm mt16" data-key="recommend" bindtap="onTapTab">去推荐看看</button>
+    <button wx:else class="btn btn--primary btn--sm mt16" bindtap="goCreate">发布第一条</button>
+  </view>
+
+  <!-- 信息流 -->
+  <view wx:else class="cm-feed">
+    <post-card
+      wx:for="{{posts}}"
+      wx:key="id"
+      post="{{item}}"
+      show-follow="{{true}}"
+      bind:open="onOpenPost"
+      bind:author="onAuthor"
+      bind:follow="onFollowPost"
+      bind:like="onLikePost"
+      bind:favorite="onFavoritePost"
+      bind:comment="onCommentPost"
+    />
+    <view class="cm-end" wx:if="{{posts.length}}">
+      <text wx:if="{{loadingMore}}">加载更多动态中…</text>
+      <text wx:elif="{{hasMore}}" bindtap="onLoadMore">上滑加载更多</text>
+      <text wx:else>— 到底啦，去分享你的今天吧 —</text>
+    </view>
+  </view>
+
+  <!-- 发布悬浮按钮 -->
+  <view class="compose-fab" bindtap="goCreate">
+    <text class="compose-fab__plus">＋</text>
+    <text class="compose-fab__text">发动态</text>
+  </view>
+
+</view>

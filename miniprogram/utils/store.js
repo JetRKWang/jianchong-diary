@@ -28,8 +28,13 @@ function defaultState() {
 
     user: {
       logged: false,
+      uid: '',
       nickName: '',
       avatarUrl: '',
+      avatar: 'bear',
+      bio: '',
+      goal: 'build_habit',
+      cloud: false,
       loginAt: 0
     },
 
@@ -128,6 +133,7 @@ function load() {
 function migrate(old) {
   const base = defaultState();
   const merged = Object.assign({}, base, old);
+  merged.user = Object.assign({}, base.user, old.user || {});
   merged.pet = Object.assign({}, base.pet, old.pet || {});
   merged.wallet = Object.assign({}, base.wallet, old.wallet || {});
   merged.plan = Object.assign({}, base.plan, old.plan || {});
@@ -304,8 +310,13 @@ function finishLogin(payload) {
   return commit(function (s) {
     s.user.logged = true;
     s.user.loginAt = Date.now();
+    if (payload.uid) s.user.uid = payload.uid;
+    s.user.cloud = !!payload.cloud;
     if (payload.nickName) s.user.nickName = payload.nickName;
     if (payload.avatarUrl) s.user.avatarUrl = payload.avatarUrl;
+    if (payload.avatar) s.user.avatar = payload.avatar;
+    if (typeof payload.bio === 'string') s.user.bio = payload.bio.slice(0, 60);
+    if (payload.goal) s.user.goal = payload.goal;
     if (payload.petName) s.pet.name = String(payload.petName).slice(0, 8);
     if (payload.eggId) s.pet.eggId = payload.eggId;
     s.today.tasks = game.buildDailyTasks(s, s.today.date);
@@ -325,8 +336,23 @@ function updateProfile(payload) {
   return commit(function (s) {
     if (payload.nickName) s.user.nickName = payload.nickName;
     if (payload.avatarUrl) s.user.avatarUrl = payload.avatarUrl;
+    if (payload.avatar) s.user.avatar = payload.avatar;
+    if (typeof payload.bio === 'string') s.user.bio = payload.bio.trim().slice(0, 60);
+    if (payload.goal) s.user.goal = payload.goal;
+    if (payload.uid) s.user.uid = payload.uid;
+    if (payload.cloud != null) s.user.cloud = !!payload.cloud;
     if (payload.petName) s.pet.name = String(payload.petName).slice(0, 8);
   });
+}
+
+/** 退出账号：只清除登录态，本机宠物进度与手记仍保留，下次登录继续陪伴 */
+function logout() {
+  if (!ready) init();
+  commit(function (s) {
+    s.user.logged = false;
+    s.user.loginAt = 0;
+  });
+  return { ok: true };
 }
 
 /* ==================== 任务 ==================== */
@@ -411,6 +437,9 @@ function completeTask(uid) {
     const task = findTask(uid);
     task.done = true;
     task.doneAt = Date.now();
+    // 记录本次实际入账值：撤销时按原值退回，不能用「现在的服饰加成 / 饱食度」重算历史收益。
+    task.coinEarned = coin;
+    task.expEarned = exp;
 
     grantCoins(coin, '完成任务：' + task.name);
     const r = game.grantExp(s, exp);
@@ -500,10 +529,12 @@ function completeTask(uid) {
 function undoTask(uid) {
   if (!ready) init();
   const t = findTask(uid);
-  if (!t || !t.done) return { ok: false };
+  if (!t) return { ok: false, msg: '任务不存在' };
+  if (!t.done) return { ok: false, msg: '这条还没有打卡，无需撤销' };
   const diff = CONFIG.DIFFICULTY[t.difficulty] || CONFIG.DIFFICULTY.normal;
-  const coin = game.calcCoin(state, diff.coin);
-  const exp = diff.exp;
+  // v3.0 修复 DD-01：优先退回打卡时记录的实际入账额；旧存档没有记录时才回退到当前规则估算。
+  const coin = typeof t.coinEarned === 'number' ? t.coinEarned : game.calcCoin(state, diff.coin);
+  const exp = typeof t.expEarned === 'number' ? t.expEarned : diff.exp;
   commit(function (s) {
     const task = findTask(uid);
     task.done = false;
@@ -515,13 +546,13 @@ function undoTask(uid) {
     s.today.coinEarned = Math.max(0, s.today.coinEarned - coin);
     s.today.expEarned = Math.max(0, s.today.expEarned - exp);
     s.today.minutes = Math.max(0, s.today.minutes - estimateMinutes(task));
-    s.today.perfectRewarded = false;
+    // 全勤奖励当天只发一次：撤销后保留幂等标记，重新完成不会重复领奖。
     // 撤销任务时，同步撤下这条自动生成的打卡手记；其他奖励仍按既有规则处理。
     s.journal = (s.journal || []).filter(function (x) {
       return !(x.source === 'auto' && x.refUid === uid && x.type === 'checkin');
     });
   });
-  return { ok: true };
+  return { ok: true, coin: coin, exp: exp };
 }
 
 function estimateMinutes(task) {
@@ -912,7 +943,7 @@ function setPlan(templateId) {
     s.plan.templateId = templateId;
     s.plan.startDate = util.todayStr();
     delete s.plan.overrides[s.today.date];
-    s.today.tasks = game.buildDailyTasks(s, s.today.date);
+    s.today.tasks = carryDoneTasks(s.today.tasks, game.buildDailyTasks(s, s.today.date));
   });
   return { ok: true, template: tpl };
 }
@@ -923,9 +954,26 @@ function applyTodayFromPlan(templateId) {
   commit(function (s) {
     s.plan.templateId = templateId || s.plan.templateId;
     delete s.plan.overrides[s.today.date];
-    s.today.tasks = game.buildDailyTasks(s, s.today.date);
+    s.today.tasks = carryDoneTasks(s.today.tasks, game.buildDailyTasks(s, s.today.date));
   });
   return { ok: true };
+}
+
+/** 换计划只重建任务清单：同 defId 的任务保留完成状态、完成时间与实际入账记录（DD-05①）。 */
+function carryDoneTasks(prevTasks, nextTasks) {
+  const doneByDef = {};
+  (prevTasks || []).forEach(function (t) {
+    if (t && t.done && t.defId) doneByDef[t.defId] = t;
+  });
+  (nextTasks || []).forEach(function (t) {
+    const old = t.defId && doneByDef[t.defId];
+    if (!old) return;
+    t.done = true;
+    t.doneAt = old.doneAt || Date.now();
+    if (typeof old.coinEarned === 'number') t.coinEarned = old.coinEarned;
+    if (typeof old.expEarned === 'number') t.expEarned = old.expEarned;
+  });
+  return nextTasks;
 }
 
 /* ==================== 设置与调试 ==================== */
@@ -971,6 +1019,7 @@ module.exports = {
 
   finishLogin: finishLogin,
   updateProfile: updateProfile,
+  logout: logout,
 
   completeTask: completeTask,
   undoTask: undoTask,

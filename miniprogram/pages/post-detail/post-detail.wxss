@@ -1,0 +1,55 @@
+/* pages/post-detail/post-detail.wxss */
+.detail-page { min-height: 100vh; background: #F4F0E6; }
+.detail-content { padding-bottom: 150rpx; }
+.detail-kicker { padding: 26rpx 4rpx 16rpx; font-size: 20rpx; font-weight: 800; letter-spacing: 2.4rpx; color: #6A7A70; }
+
+.detail-loading { padding: 60rpx 28rpx; }
+.detail-skeleton { padding: 28rpx; border-radius: 32rpx; background: #FFFDF8; border: 2rpx solid #E2DACC; }
+.ds { border-radius: 14rpx; background: linear-gradient(90deg, #EEE8DC, #F8F4EB, #EEE8DC); }
+.ds--avatar { width: 76rpx; height: 76rpx; border-radius: 50%; }
+.ds--title { width: 42%; height: 30rpx; margin-top: 24rpx; }
+.ds--line { height: 24rpx; margin-top: 18rpx; }
+.ds--mid { width: 72%; }
+.ds--block { height: 240rpx; margin-top: 24rpx; border-radius: 24rpx; }
+.detail-loading__text { margin-top: 24rpx; text-align: center; font-size: 24rpx; color: #8F9D92; }
+.detail-error { padding: 130rpx 48rpx; text-align: center; }
+.detail-error__icon { font-size: 82rpx; }
+.detail-error__title { margin-top: 16rpx; font-size: 32rpx; font-weight: 800; color: #2C3F34; }
+.detail-error__text { margin-top: 10rpx; font-size: 24rpx; line-height: 1.6; color: #829085; }
+
+.detail-owner { display: flex; align-items: center; justify-content: space-between; margin: 0 4rpx 26rpx; padding: 0 4rpx 22rpx; border-bottom: 2rpx dashed #D8D0C2; }
+.detail-owner__label { font-size: 22rpx; color: #8B978D; }
+.detail-owner__delete { padding: 10rpx 22rpx; border-radius: 22rpx; background: #FFF0EB; color: #C34C32; font-size: 23rpx; font-weight: 700; }
+
+.comments-head { display: flex; align-items: baseline; justify-content: space-between; padding: 12rpx 6rpx 18rpx; }
+.comments-head__title { font-size: 32rpx; font-weight: 800; color: #24382D; }
+.comments-head__title text { margin-left: 6rpx; color: #C56B4E; font-size: 27rpx; }
+.comments-head__hint { font-size: 21rpx; color: #93A095; }
+.comments-empty { padding: 58rpx 20rpx 30rpx; text-align: center; border-radius: 28rpx; background: #FFFDF8; border: 2rpx solid #E2DACC; }
+.comments-empty__icon { font-size: 60rpx; }
+.comments-empty__title { margin-top: 10rpx; font-size: 27rpx; font-weight: 800; color: #405348; }
+.comments-empty__text { margin-top: 6rpx; font-size: 23rpx; color: #89978D; }
+
+.comment-list { display: flex; flex-direction: column; gap: 16rpx; }
+.comment { display: flex; align-items: flex-start; gap: 14rpx; padding: 22rpx; border-radius: 26rpx; background: #FFFDF8; border: 2rpx solid #E3DACC; }
+.comment__avatar { width: 68rpx; height: 68rpx; line-height: 68rpx; text-align: center; border-radius: 50%; border: 3rpx solid #FFFFFF; font-size: 34rpx; flex-shrink: 0; box-shadow: 0 4rpx 10rpx rgba(40, 56, 48, 0.09); }
+.comment__body { flex: 1; min-width: 0; }
+.comment__top { display: flex; align-items: baseline; justify-content: space-between; gap: 14rpx; }
+.comment__name { font-size: 25rpx; font-weight: 800; color: #314438; }
+.comment__time { font-size: 20rpx; color: #9AA69C; flex-shrink: 0; }
+.comment__text { margin-top: 8rpx; font-size: 26rpx; line-height: 1.7; color: #485B4F; word-break: break-all; white-space: pre-wrap; }
+.comment__tools { display: flex; align-items: center; gap: 26rpx; margin-top: 10rpx; }
+.comment__reply, .comment__delete { font-size: 21rpx; font-weight: 600; padding: 6rpx 0; }
+.comment__reply { color: #4C7B70; }
+.comment__delete { color: #BD6B57; }
+
+.detail-bottom-space { height: 30rpx; }
+
+.comment-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 850; background: rgba(255, 253, 247, 0.97); border-top: 2rpx solid #DDD5C6; box-shadow: 0 -8rpx 22rpx rgba(36, 59, 49, 0.08); }
+.comment-bar__inner { display: flex; align-items: center; gap: 12rpx; padding: 18rpx 24rpx calc(18rpx + env(safe-area-inset-bottom)); }
+.comment-bar__input { flex: 1; min-width: 0; height: 76rpx; box-sizing: border-box; padding: 0 24rpx; border-radius: 38rpx; background: #F3EEE3; border: 2rpx solid #E6DDCE; font-size: 26rpx; color: #33443A; }
+.comment-bar__ph { color: #99A398; }
+.comment-bar__send { width: 120rpx; height: 76rpx; line-height: 76rpx; margin: 0; padding: 0; border: none; border-radius: 38rpx; background: #E5DFD3; color: #9B9F94; font-size: 26rpx; font-weight: 800; flex-shrink: 0; }
+.comment-bar__send::after { border: none; }
+.comment-bar__send.is-on { background: #173E36; color: #DDF26F; }
+.comment-bar__send[disabled] { background: #E5DFD3; color: #9B9F94; }

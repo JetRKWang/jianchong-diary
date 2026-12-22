@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "同好主页",
+  "navigationBarBackgroundColor": "#173E36",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#F4F0E6",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "post-card": "/components/post-card/index"
+  }
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate documentation crops and the final 2D showcase image from rendered screenshots."""
+"""健宠日记 3.0：从真实页面预览截图生成首屏裁切与总览展示图。"""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -11,9 +11,8 @@ DOCS = ROOT / "docs"
 W, H = 1920, 1280
 
 
-def font(size, bold=False, serif=False):
-    path = r"C:\Windows\Fonts\msyhbd.ttc" if bold else (r"C:\Windows\Fonts\msyh.ttc" if not serif else r"C:\Windows\Fonts\NotoSerifSC-VF.ttf")
-    return ImageFont.truetype(path, size)
+def font(size, bold=False):
+    return ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc" if bold else r"C:\Windows\Fonts\msyh.ttc", size)
 
 
 def rounded_image(im, radius):
@@ -29,131 +28,104 @@ def centered_text(draw, x, y, text, fnt, fill):
     draw.text((x - (box[2] - box[0]) / 2, y), text, font=fnt, fill=fill)
 
 
-def wrap_lines(draw, text, fnt, max_width):
-    lines, cur = [], ""
-    for ch in text:
-        if ch == "\n":
-            lines.append(cur)
-            cur = ""
-            continue
-        if draw.textlength(cur + ch, font=fnt) > max_width and cur:
-            lines.append(cur)
-            cur = ch
-        else:
-            cur += ch
-    if cur:
-        lines.append(cur)
-    return lines
+SHOT_NAMES = [
+    "01-login-account", "02-login-pet", "03-home", "04-community", "05-post-create", "06-post-detail",
+    "07-me", "08-user", "09-profile-edit", "10-my-content", "11-pet-room", "12-plan", "13-shop",
+    "14-journal", "15-achievement", "16-checkin", "17-stats"
+]
 
 
 def main():
-    # 1. Top viewport crops: useful as smaller documentation previews as well
-    for name in ("01-login", "02-home", "03-pet-room", "04-shop", "05-journal", "06-achievement", "07-plan", "08-checkin", "09-stats"):
+    for name in SHOT_NAMES:
         src = Image.open(SHOTS / (name + ".png")).convert("RGB")
         crop_h = min(src.height, 1688)
         src.crop((0, 0, src.width, crop_h)).save(SHOTS / (name + "-top.png"), optimize=True)
 
-    # 2. Final showcase
-    canvas = Image.new("RGBA", (W, H), "#FFF7ED")
-    d = ImageDraw.Draw(canvas)
-    # soft paper blobs
+    canvas = Image.new("RGBA", (W, H), "#F4F0E6")
+    # soft background shapes
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
-    od.ellipse((1370, -220, 2030, 440), fill=(255, 193, 119, 60))
-    od.ellipse((-210, 830, 430, 1460), fill=(74, 203, 185, 46))
-    od.ellipse((460, 980, 950, 1470), fill=(169, 151, 239, 38))
-    overlay = overlay.filter(ImageFilter.GaussianBlur(10))
+    od.ellipse((1180, -240, 2140, 560), fill=(221, 242, 111, 105))
+    od.ellipse((520, 980, 1100, 1480), fill=(59, 198, 176, 55))
+    od.ellipse((1500, 850, 2070, 1430), fill=(255, 101, 67, 42))
+    overlay = overlay.filter(ImageFilter.GaussianBlur(14))
     canvas = Image.alpha_composite(canvas, overlay)
     d = ImageDraw.Draw(canvas)
 
-    # faint dotted grid top-right
-    for yy in range(64, 260, 28):
-        for xx in range(1360, 1860, 28):
-            d.ellipse((xx, yy, xx + 4, yy + 4), fill=(201, 154, 99, 70))
+    # dark editorial left panel
+    panel = Image.new("RGBA", (590, 1160), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panel)
+    pd.rounded_rectangle((0, 0, 589, 1159), radius=52, fill=(23, 62, 54, 255))
+    # rings + lime dot
+    pd.ellipse((355, -160, 760, 245), outline=(221, 242, 111, 42), width=3)
+    pd.ellipse((445, -80, 640, 115), fill=(221, 242, 111, 24))
+    pd.ellipse((460, 812, 680, 1032), outline=(221, 242, 111, 38), width=3)
+    canvas.alpha_composite(panel, (58, 60))
+    d = ImageDraw.Draw(canvas)
 
-    # brand pill
-    d.rounded_rectangle((78, 76, 490, 128), radius=26, fill="#FFE6D6")
-    d.text((103, 86), "WECHAT MINI PROGRAM  ·  2.0", font=font(23, True), fill="#BD5B3D")
+    x0, y0 = 104, 104
+    d.rounded_rectangle((x0, y0, x0 + 392, y0 + 50), radius=25, fill="#DDF26F")
+    d.text((x0 + 20, y0 + 10), "WECHAT MINI PROGRAM · 3.0", font=font(20, True), fill="#173E36")
 
-    # headline
-    title_font = font(100, True)
-    d.text((78, 154), "健宠日记", font=title_font, fill="#3B2D25")
-    title_end = 78 + d.textlength("健宠日记", font=title_font)
-    d.text((title_end + 16, 196), "2.0", font=font(56, True), fill="#FF6B4A")
-    d.text((83, 294), "把每一天的小小坚持，", font=font(37, True), fill="#5D4B3E")
-    d.text((83, 348), "养成一只会陪你的 2D 奶酥龙。", font=font(37, True), fill="#5D4B3E")
+    d.text((x0 - 4, y0 + 88), "健宠日记", font=font(102, True), fill="#FFFDF6")
+    d.text((x0 + 2, y0 + 216), "有账号，有同好，", font=font(46, True), fill="#DDF26F")
+    d.text((x0 + 2, y0 + 278), "有一起变好的我们。", font=font(46, True), fill="#DDF26F")
+    d.text((x0 + 4, y0 + 356), "健身打卡 · 2D 奶酥龙养成 · 同好社区", font=font(25), fill=(244, 247, 232, 178))
 
-    # stage lineup
-    d.text((83, 434), "N A I S U   D R A G O N   /   六 段 成 长", font=font(21, True), fill="#B28D68")
-    stages = [("egg_classic_normal.png", "蛋"), ("pet_baby_normal.png", "幼体"), ("pet_adult_normal.png", "成体"),
-              ("pet_advance_normal.png", "进阶体"), ("pet_ultimate_normal.png", "终极体"), ("pet_legend_normal.png", "传说体")]
-    for i, (fn, label) in enumerate(stages):
-        im = Image.open(PET_DIR / fn).convert("RGBA").resize((104, 104), Image.Resampling.LANCZOS)
-        x = 74 + i * 94
-        canvas.alpha_composite(im, (x, 475))
-        centered_text(d, x + 52, 580, label, font(21, i == 5), "#796653" if i < 5 else "#BA7E22")
+    # 2D pets row
+    for i, fn in enumerate(["pet_baby_happy.png", "pet_adult_normal.png", "pet_legend_happy.png"]):
+        im = Image.open(PET_DIR / fn).convert("RGBA").resize((148, 148), Image.Resampling.LANCZOS)
+        canvas.alpha_composite(im, (x0 - 16 + i * 148, 524))
+        d = ImageDraw.Draw(canvas)
+    d.text((x0 + 2, 680), "6 段成长 × 3 种心情 × 25 套 2D 服饰", font=font(23, True), fill="#DDF26F")
 
-    # feature lines
     features = [
-        ("#FF6B4A", "24 张原创 2D 精灵", "6 段成长形态 × 3 种心情表情，还有 3 款初始蛋壳。"),
-        ("#2FC4B2", "25 套可叠穿的 2D 服饰", "帽子、上装、鞋子、配饰四个槽位，穿上看得到变化。"),
-        ("#7C65E8", "更丰富的陪伴内容", "成长手记 · 今日陪伴礼 · 每日贴士 · 7 套计划模板。"),
+        ("01", "运动账号", "昵称、头像、目标、主页与个人资料"),
+        ("02", "同好社区", "话题发帖 · 晒奶酥龙 · 评论关注"),
+        ("03", "完整养成", "打卡计划 · 成长手记 · 陪伴礼 · 补给商店"),
     ]
-    y = 640
-    for color, title, desc in features:
-        d.rounded_rectangle((84, y + 3, 105, y + 24), radius=11, fill=color)
-        d.text((123, y - 3), title, font=font(27, True), fill="#46372E")
-        d.text((123, y + 37), desc, font=font(21), fill="#8B796A")
-        y += 88
+    fy = 748
+    for no, title, desc in features:
+        d.ellipse((x0, fy, x0 + 54, fy + 54), fill="#DDF26F")
+        centered_text(d, x0 + 27, fy + 11, no, font(21, True), "#173E36")
+        d.text((x0 + 74, fy - 4), title, font=font(31, True), fill="#FFFDF6")
+        d.text((x0 + 74, fy + 42), desc, font=font(21), fill=(244, 247, 232, 168))
+        fy += 112
 
-    # numeric strip
-    d.rounded_rectangle((78, 938, 590, 1098), radius=28, fill=(255, 255, 255, 190), outline="#F2E4D4", width=2)
-    nums = [("24", "张宠物精灵", "#E86546"), ("25", "套 2D 服饰", "#1D9D90"), ("16", "条每日贴士", "#6D58CD")]
-    for i, (num, label, color) in enumerate(nums):
-        x = 84 + i * 166
-        d.text((x + 20, 958), num, font=font(51, True), fill=color)
-        d.text((x + 20, 1031), label, font=font(21), fill="#837163")
-        if i < 2:
-            d.line((x + 153, 970, x + 153, 1066), fill="#EADCCF", width=2)
-    d.text((83, 1133), "本地存档 · 无需后端即可跑通完整流程", font=font(22), fill="#A49180")
-    d.text((83, 1170), "原创 2D 画风 · 旧版存档自动迁移 · 主包约 745 KB", font=font(22), fill="#A49180")
+    d.text((x0 + 2, 1116), "支持微信云开发多人社区 · 默认提供本机体验模式", font=font(21), fill=(244, 247, 232, 145))
+    d.text((x0 + 2, 1161), "旧版存档自动迁移 · 原创 2D 资产", font=font(21), fill=(244, 247, 232, 145))
 
     # three phone previews
     phones = [
-        ("02-home-top.png", "01", "首页", "2D 宠物主卡 + 今日陪伴清单", 646, 154),
-        ("03-pet-room-top.png", "02", "宠物屋", "宠物房 + 实时叠穿的 2D 衣柜", 1036, 190),
-        ("05-journal-top.png", "03", "成长手记", "自动记录 + 亲手写下的时光轴", 1426, 154),
+        ("03-home-top.png", "01", "首页", "2D 主卡 · 今日训练 · 社区热聊", 710, 178),
+        ("04-community-top.png", "02", "同好社区", "话题广场 · 发帖 · 晒出我的奶酥龙", 1100, 208),
+        ("07-me-top.png", "03", "我的主页", "账号资料 · 训练档案 · 动态与收藏", 1490, 178),
     ]
-    phone_w = 394
+    phone_w = 370
     for filename, no, title, sub, px, py in phones:
         im = Image.open(SHOTS / filename).convert("RGB")
         im = im.crop((0, 0, im.width, min(im.height, 1688)))
         ph = round(im.height * phone_w / im.width)
         im = im.resize((phone_w, ph), Image.Resampling.LANCZOS).convert("RGBA")
-        # shadow
-        shadow = Image.new("RGBA", (phone_w + 80, ph + 90), (0, 0, 0, 0))
+        shadow = Image.new("RGBA", (phone_w + 80, ph + 100), (0, 0, 0, 0))
         sd = ImageDraw.Draw(shadow)
-        sd.rounded_rectangle((36, 32, phone_w + 40, ph + 38), radius=38, fill=(87, 55, 31, 100))
-        shadow = shadow.filter(ImageFilter.GaussianBlur(22))
+        sd.rounded_rectangle((36, 34, phone_w + 40, ph + 42), radius=40, fill=(76, 64, 48, 100))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(24))
         canvas.alpha_composite(shadow, (px - 40, py - 20))
-        # white frame
         frame = Image.new("RGBA", (phone_w + 18, ph + 18), "#FFFFFF")
         fm = Image.new("L", frame.size, 0)
         ImageDraw.Draw(fm).rounded_rectangle((0, 0, frame.width - 1, frame.height - 1), radius=38, fill=255)
         frame.putalpha(fm)
         canvas.alpha_composite(frame, (px - 9, py - 9))
-        rounded = rounded_image(im, 31)
-        canvas.alpha_composite(rounded, (px, py))
-        # caption
-        cy = py + ph + 28
-        d.ellipse((px, cy + 3, px + 45, cy + 48), fill="#FF6B4A")
-        centered_text(d, px + 22.5, cy + 8, no, font(22, True), "#FFFFFF")
-        d.text((px + 60, cy), title, font=font(29, True), fill="#3F3027")
-        d.text((px + 60, cy + 42), sub, font=font(20), fill="#8A796A")
+        canvas.alpha_composite(rounded_image(im, 31), (px, py))
+        d = ImageDraw.Draw(canvas)
+        cy = py + ph + 26
+        d.ellipse((px, cy + 3, px + 44, cy + 47), fill="#FF6543")
+        centered_text(d, px + 22, cy + 8, no, font(21, True), "#FFFFFF")
+        d.text((px + 58, cy), title, font=font(29, True), fill="#263C31")
+        d.text((px + 58, cy + 42), sub, font=font(19), fill="#7F8C82")
 
-    # tiny footer note
-    d.text((1434, 1225), "版式预览 · 最终以微信开发者工具为准", font=font(18), fill="#AC9D8F")
-
+    d.text((1460, 1228), "版式预览 · 最终以微信开发者工具为准", font=font(18), fill="#A69789")
     canvas.convert("RGB").save(DOCS / "preview-showcase.png", optimize=True)
     print("showcase saved:", DOCS / "preview-showcase.png")
 

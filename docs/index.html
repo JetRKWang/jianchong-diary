@@ -3,63 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="健宠日记 2.0 —— 健身打卡 + 2D 奶酥龙养成 + 成长手记 微信小程序。每天练一练，把奶酥龙养大。">
-  <title>健宠日记 2.0 · 每天练一练，把它养大</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A5%9A%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="健宠日记 3.0 —— 健身打卡 + 2D 奶酥龙养成 + 账号体系与运动同好社区微信小程序。每天练一练，把它养大。">
+  <title>健宠日记 3.0 · 每天练一练，把它养大</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173E36'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='36'%3E%F0%9F%90%89%3C/text%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #fbf7f2;
-      --surface: #ffffff;
-      --ink: #2b2420;
-      --muted: #6b5e55;
-      --brand: #ff6b4a;
-      --brand-dark: #dc4f30;
-      --gold: #ffb627;
-      --mint: #17a79a;
-      --violet: #6242e8;
-      --border: #f0e3d6;
-      --soft: #fff4ea;
-      --shadow: 0 18px 44px rgba(106, 69, 36, 0.08);
+      --forest: #173E36;
+      --forest-soft: #24574C;
+      --forest-muted: #56776C;
+      --lime: #DDF26F;
+      --lime-soft: #EEF8B8;
+      --coral: #FF6543;
+      --coral-dark: #D94828;
+      --paper: #F4F0E6;
+      --paper-2: #EAE4D5;
+      --surface: #FFFDF8;
+      --ink: #14251F;
+      --muted: #546B62;
+      --line: #D9D1C0;
+      --white: #FFFFFF;
       --radius: 22px;
+      --radius-sm: 14px;
+      --shadow-hard: 6px 6px 0 rgba(23, 62, 54, 0.16);
+      --shadow-soft: 0 14px 34px rgba(23, 62, 54, 0.09);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     }
 
     * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
+      scroll-padding-top: 86px;
     }
 
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--bg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--paper);
+      font-family: var(--sans);
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--brand-dark); text-underline-offset: 3px; }
-    a:hover { color: var(--brand); }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid rgba(98, 66, 232, 0.45);
+    a { color: var(--forest); text-underline-offset: 3px; }
+    a:hover { color: var(--coral-dark); }
+    a:focus-visible {
+      outline: 3px solid var(--coral);
       outline-offset: 3px;
       border-radius: 6px;
     }
 
     .container {
-      width: min(1120px, calc(100% - 40px));
+      width: min(1140px, calc(100% - 40px));
       margin: 0 auto;
     }
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(251, 247, 242, 0.9);
+      z-index: 30;
+      background: rgba(244, 240, 230, 0.93);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--forest);
     }
 
     .nav {
@@ -67,52 +74,62 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px 24px;
-      padding: 14px 0;
+      gap: 8px 22px;
+      padding: 12px 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--ink);
-      font-size: 1.1rem;
-      font-weight: 800;
+      color: var(--forest);
+      font-size: 1.08rem;
+      font-weight: 900;
       text-decoration: none;
       letter-spacing: 0.01em;
     }
 
-    .brand:hover { color: var(--brand-dark); }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 18px;
+      gap: 4px 16px;
       align-items: center;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .nav-links a {
-      color: var(--muted);
+      color: var(--forest-muted);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .nav-links a:hover { color: var(--brand-dark); }
+    .nav-links a:hover { color: var(--coral-dark); }
 
     .hero {
-      padding: 76px 0 68px;
+      padding: 62px 0 54px;
       background:
-        radial-gradient(circle at 12% 18%, rgba(255, 182, 39, 0.22), transparent 34%),
-        radial-gradient(circle at 88% 8%, rgba(255, 107, 74, 0.18), transparent 32%),
-        linear-gradient(180deg, #fff9f1 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
+        radial-gradient(circle at 10% 14%, rgba(221, 242, 111, 0.55), transparent 28%),
+        radial-gradient(circle at 92% 12%, rgba(255, 101, 67, 0.2), transparent 28%),
+        linear-gradient(180deg, #FBF8F0 0%, var(--paper) 100%);
+      border-bottom: 2px solid var(--forest);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.22fr) minmax(260px, 0.78fr);
+      gap: 42px;
       align-items: center;
     }
 
@@ -121,37 +138,44 @@
       align-items: center;
       gap: 8px;
       margin: 0 0 16px;
-      padding: 6px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--brand-dark);
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
     }
 
     h1 {
       margin: 0 0 18px;
-      font-size: clamp(2.1rem, 5.2vw, 3.55rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.15rem, 5.4vw, 3.65rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      font-weight: 900;
     }
 
-    h1 .accent { color: var(--brand-dark); }
+    h1 .mark {
+      display: inline-block;
+      padding: 0 8px;
+      background: linear-gradient(transparent 58%, var(--lime) 58%);
+      color: var(--forest);
+    }
+
+    h1 .accent { color: var(--coral-dark); }
 
     .lead {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       max-width: 58ch;
       color: var(--muted);
-      font-size: 1.06rem;
+      font-size: 1.04rem;
     }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: 0 0 28px;
+      margin: 0 0 26px;
       padding: 0;
       list-style: none;
     }
@@ -159,11 +183,16 @@
     .badges li {
       padding: 5px 12px;
       border-radius: 999px;
-      background: var(--soft);
-      border: 1px solid #ffd9c5;
-      color: #8f3a23;
-      font-size: 0.84rem;
-      font-weight: 700;
+      background: var(--surface);
+      border: 1.5px solid var(--forest);
+      color: var(--forest);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .badges li.hot {
+      background: var(--lime);
+      border-color: var(--forest);
     }
 
     .actions {
@@ -180,47 +209,48 @@
       min-height: 46px;
       padding: 10px 20px;
       border-radius: 14px;
-      font-weight: 800;
+      font-weight: 900;
       text-decoration: none;
+      border: 2px solid var(--forest);
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translate(-2px, -2px); }
 
     .btn-primary {
-      background: var(--brand);
-      color: #ffffff;
-      box-shadow: 0 10px 22px rgba(255, 107, 74, 0.26);
+      background: var(--coral);
+      color: var(--white);
+      box-shadow: 4px 4px 0 var(--forest);
     }
 
-    .btn-primary:hover { background: var(--brand-dark); color: #ffffff; }
+    .btn-primary:hover { background: var(--coral-dark); color: var(--white); box-shadow: 6px 6px 0 var(--forest); }
 
     .btn-secondary {
       background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border);
+      color: var(--forest);
     }
 
-    .btn-secondary:hover { border-color: #e3c9b5; color: var(--brand-dark); }
+    .btn-secondary:hover { background: var(--lime-soft); color: var(--forest); }
 
-    .pet-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .hero-card {
+      background: var(--forest);
       border-radius: 28px;
-      padding: 18px 18px 16px;
-      box-shadow: var(--shadow);
+      padding: 16px 16px 15px;
+      box-shadow: var(--shadow-hard);
       text-align: center;
+      color: var(--white);
+      transform: rotate(1.2deg);
     }
 
-    .showcase-frame {
+    .phone-frame {
       overflow: hidden;
       border-radius: 20px;
-      border: 1px solid var(--border);
-      background: #fff6ec;
+      border: 3px solid var(--lime);
+      background: #FFF8EC;
       aspect-ratio: 3 / 4;
     }
 
-    .showcase-frame img {
+    .phone-frame img {
       display: block;
       width: 100%;
       height: 100%;
@@ -228,30 +258,152 @@
       object-position: top center;
     }
 
-    .pet-card h2 {
-      margin: 14px 0 4px;
-      font-size: 1.18rem;
+    .hero-card h2 {
+      margin: 12px 0 2px;
+      font-size: 1.1rem;
+      color: var(--lime);
+      letter-spacing: 0.01em;
     }
 
-    .pet-meta {
-      margin: 0 0 6px;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .hero-card p {
+      margin: 0;
+      color: #C6D8D0;
+      font-size: 0.82rem;
     }
 
-    .pet-foot {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 0.8rem;
+    .stats-strip {
+      border-bottom: 2px solid var(--forest);
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .stat {
+      padding: 18px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat:last-child { border-right: 0; }
+
+    .stat strong {
+      display: block;
+      color: var(--lime);
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .stat span {
+      color: #C6D8D0;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .section { padding: 66px 0; }
+
+    .section-alt {
+      background: #FAF6EC;
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+    }
+
+    .section-head { max-width: 760px; margin-bottom: 28px; }
+
+    .section-kicker {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--lime);
+      border: 1.5px solid var(--forest);
+      color: var(--forest);
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.1vw, 2.15rem);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      font-weight: 900;
+      color: var(--forest);
+    }
+
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 4px 4px 0 rgba(23, 62, 54, 0.13);
+    }
+
+    .card.dark {
+      background: var(--forest);
+      color: var(--white);
+    }
+
+    .card.dark h3 { color: var(--lime); }
+    .card.dark p { color: #C6D8D0; }
+
+    .card-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 12px;
+      border-radius: 13px;
+      background: var(--lime);
+      border: 1.5px solid var(--forest);
+      font-size: 1.3rem;
+    }
+
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--forest); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .card p + p { margin-top: 8px; }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-list li {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--forest-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .wide-shot {
       margin: 0 0 22px;
       overflow: hidden;
       border-radius: var(--radius);
-      border: 1px solid var(--border);
+      border: 2px solid var(--forest);
       background: var(--surface);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-hard);
     }
 
     .wide-shot img {
@@ -261,15 +413,17 @@
     }
 
     .wide-shot figcaption {
-      padding: 12px 18px;
+      padding: 11px 18px;
       color: var(--muted);
       font-size: 0.86rem;
+      border-top: 1.5px solid var(--line);
+      background: #FBF8F0;
     }
 
     .shots {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+      gap: 15px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -278,10 +432,10 @@
     .shot {
       margin: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--forest);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.05);
+      box-shadow: 3px 3px 0 rgba(23, 62, 54, 0.14);
     }
 
     .shot a { display: block; text-decoration: none; color: inherit; }
@@ -289,24 +443,237 @@
     .shot img {
       display: block;
       width: 100%;
-      aspect-ratio: 750 / 1400;
+      aspect-ratio: 750 / 1320;
       object-fit: cover;
       object-position: top center;
-      background: #fff6ec;
+      background: var(--paper);
     }
 
     .shot figcaption {
-      padding: 10px 14px 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
+      padding: 9px 12px 11px;
+      font-size: 0.89rem;
+      font-weight: 900;
+      color: var(--forest);
+      border-top: 1.5px solid var(--line);
     }
 
     .shot figcaption span {
       display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 2px solid var(--forest);
+      border-radius: var(--radius);
+      box-shadow: 4px 4px 0 rgba(23, 62, 54, 0.12);
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td { background: #FBF8F0; }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #E7E1D2;
+      color: #29483E;
+      font-family: var(--mono);
+      font-size: 0.88em;
+    }
+
+    .backend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .backend-card {
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 2px solid var(--forest);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .backend-card.local { background: var(--surface); }
+    .backend-card.cloud { background: var(--forest); color: var(--white); }
+
+    .backend-card h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--forest); }
+    .backend-card.cloud h3 { color: var(--lime); }
+    .backend-card p { margin: 0 0 8px; color: var(--muted); font-size: 0.94rem; }
+    .backend-card.cloud p { color: #C6D8D0; }
+
+    .backend-card ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .backend-card.cloud ul { color: #D5E4DD; }
+    .backend-card li { margin-bottom: 5px; }
+
+    .steps {
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 13px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 17px 20px 17px 62px;
+      background: var(--surface);
+      border: 2px solid var(--forest);
+      border-radius: 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 17px;
+      top: 16px;
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--forest);
+      color: var(--lime);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .steps strong { color: var(--forest); }
+
+    .callout {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--lime-soft);
+      border: 1.5px solid var(--forest);
+      color: var(--forest);
+      font-size: 0.9rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .check-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 29px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--forest);
+      color: var(--lime);
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    .check-list strong { color: var(--ink); }
+
+    pre {
+      margin: 0;
+      padding: 20px 22px;
+      overflow-x: auto;
+      border-radius: var(--radius);
+      background: var(--forest);
+      color: #E9F2EC;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.72;
+      border: 2px solid #0E2B25;
+      box-shadow: var(--shadow-hard);
+    }
+
+    pre .comment { color: #9DB8AD; }
+    pre .highlight { color: var(--lime); }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .link-card {
+      display: block;
+      padding: 15px 17px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 2px solid var(--forest);
+      color: var(--forest);
+      text-decoration: none;
+      font-weight: 900;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .link-card span {
+      display: block;
       margin-top: 2px;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.81rem;
       font-weight: 500;
+    }
+
+    .link-card:hover {
+      transform: translate(-2px, -2px);
+      background: var(--lime-soft);
+      color: var(--forest);
     }
 
     .asset-grid {
@@ -320,15 +687,15 @@
       display: block;
       overflow: hidden;
       border-radius: 18px;
-      border: 1px solid var(--border);
+      border: 2px solid var(--forest);
       background: var(--surface);
       text-decoration: none;
-      color: var(--ink);
-      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.05);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      color: var(--forest);
+      box-shadow: 3px 3px 0 rgba(23, 62, 54, 0.13);
+      transition: transform 0.15s ease;
     }
 
-    .asset-card:hover { transform: translateY(-2px); border-color: #e6c8af; color: var(--brand-dark); }
+    .asset-card:hover { transform: translate(-2px, -2px); color: var(--coral-dark); }
 
     .asset-card img {
       display: block;
@@ -336,274 +703,22 @@
       height: 210px;
       object-fit: cover;
       object-position: center;
-      background: #fff6ec;
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
     }
 
     .asset-card span {
       display: block;
-      padding: 11px 16px 13px;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .section { padding: 70px 0; }
-    .section-alt {
-      background: #fffaf4;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head { max-width: 720px; margin-bottom: 30px; }
-    .section-kicker {
-      margin: 0 0 6px;
-      color: var(--brand-dark);
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .section-head h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.04);
-    }
-
-    .card-icon {
-      display: inline-grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      margin-bottom: 12px;
-      border-radius: 13px;
-      background: var(--soft);
-      font-size: 1.3rem;
-    }
-
-    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .stages {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .stage {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 5px solid var(--stage-color, var(--brand));
-      border-radius: 18px;
-      padding: 20px 20px 18px;
-    }
-
-    .stage-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .stage-emoji { font-size: 2rem; line-height: 1; }
-    .stage-level {
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--stage-soft, var(--soft));
-      color: var(--stage-color, var(--brand-dark));
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-    .stage h3 { margin: 0 0 4px; font-size: 1.08rem; }
-    .stage p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.04);
-    }
-
-    table {
-      width: 100%;
-      min-width: 640px;
-      border-collapse: collapse;
-      font-size: 0.94rem;
-    }
-
-    th, td {
-      padding: 13px 18px;
-      text-align: left;
-      vertical-align: top;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #fff6ec;
-      color: #7a4630;
-      font-size: 0.84rem;
-      letter-spacing: 0.03em;
-    }
-
-    tr:last-child td { border-bottom: 0; }
-    td code, p code, li code {
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: #f7efe7;
-      color: #6d3d29;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      font-size: 0.88em;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 24px;
-      align-items: start;
-    }
-
-    .check-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .check-list li {
-      position: relative;
-      padding-left: 30px;
-      color: var(--muted);
-    }
-
-    .check-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 1px;
-      width: 21px;
-      height: 21px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #e3f8f4;
-      color: #0f7f74;
-      font-size: 0.78rem;
+      padding: 10px 15px 12px;
       font-weight: 900;
-    }
-
-    .check-list strong { color: var(--ink); }
-
-    pre {
-      margin: 0;
-      padding: 20px 22px;
-      overflow-x: auto;
-      border-radius: var(--radius);
-      background: #2b2420;
-      color: #f8efe4;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-      font-size: 0.84rem;
-      line-height: 1.72;
-      box-shadow: var(--shadow);
-    }
-
-    pre .comment { color: #c5b5a6; }
-    pre .highlight { color: #ffd98a; }
-
-    .steps {
-      counter-reset: step;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-
-    .steps li {
-      counter-increment: step;
-      position: relative;
-      padding: 18px 20px 18px 62px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 18px;
-      top: 17px;
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--brand);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.86rem;
-    }
-
-    .steps strong { color: var(--ink); }
-
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .link-card {
-      display: block;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 800;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .link-card span {
-      display: block;
-      margin-top: 2px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .link-card:hover {
-      transform: translateY(-2px);
-      border-color: #e6c8af;
-      color: var(--brand-dark);
+      font-size: 0.9rem;
     }
 
     .site-footer {
-      padding: 32px 0 40px;
-      border-top: 1px solid var(--border);
-      background: #fffaf4;
-      color: var(--muted);
-      font-size: 0.88rem;
+      padding: 30px 0 38px;
+      background: var(--forest);
+      color: #C6D8D0;
+      font-size: 0.86rem;
     }
 
     .footer-inner {
@@ -617,27 +732,34 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
+      gap: 8px 16px;
     }
 
-    .footer-links a { color: var(--muted); font-weight: 600; }
+    .footer-links a { color: var(--lime); font-weight: 700; text-decoration: none; }
+    .footer-links a:hover { color: var(--white); text-decoration: underline; }
 
     @media (max-width: 900px) {
-      .hero-grid, .two-col { grid-template-columns: 1fr; }
-      .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pet-card { max-width: 420px; }
+      .hero-grid, .two-col, .backend-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 400px; transform: none; }
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .stat:nth-child(3) { border-right: 0; }
+      .stat:nth-child(n+4) { border-top: 1px solid rgba(255, 255, 255, 0.14); }
     }
 
     @media (max-width: 560px) {
-      .container { width: min(100% - 28px, 1120px); }
-      .hero { padding: 48px 0 50px; }
-      .section { padding: 52px 0; }
-      .stages { grid-template-columns: 1fr; }
-      .nav-links { gap: 4px 14px; font-size: 0.88rem; }
-      .card, .stage { padding: 18px; }
-      .steps li { padding: 16px 16px 16px 54px; }
-      .steps li::before { left: 14px; top: 15px; }
-      pre { font-size: 0.78rem; padding: 16px; }
+      .container { width: min(100% - 26px, 1140px); }
+      .hero { padding: 42px 0 44px; }
+      .section { padding: 48px 0; }
+      .nav-links { gap: 4px 12px; font-size: 0.86rem; }
+      .card, .backend-card { padding: 18px; }
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .shot figcaption { font-size: 0.82rem; padding: 8px 9px 9px; }
+      .steps li { padding: 15px 15px 15px 52px; }
+      .steps li::before { left: 13px; top: 14px; }
+      pre { font-size: 0.76rem; padding: 16px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { border-right: 1px solid rgba(255, 255, 255, 0.14); }
+      .stat:nth-child(even) { border-right: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -649,13 +771,13 @@
 <body>
   <header class="site-header">
     <div class="container nav">
-      <a class="brand" href="#top">🥚 健宠日记</a>
+      <a class="brand" href="#top"><span class="brand-mark">3.0</span> 健宠日记</a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#features">核心功能</a>
+        <a href="#features">新功能</a>
         <a href="#showcase">截图预览</a>
-        <a href="#growth">成长形态</a>
         <a href="#pages">页面一览</a>
-        <a href="#stack">技术栈</a>
+        <a href="#backend">社区与后端</a>
+        <a href="#legacy">养成体系</a>
         <a href="#run">本地运行</a>
         <a href="#workflow">开发协作</a>
         <a href="https://github.com/JetRKWang/jianchong-diary" rel="noopener">GitHub ↗</a>
@@ -667,93 +789,102 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">原生微信小程序 · 健宠日记 2.0 · 健身打卡 × 2D 电子宠物</p>
-          <h1>每天练一练，<br><span class="accent">把它养大。</span></h1>
+          <p class="eyebrow">原生微信小程序 · 健宠日记 3.0 · 健身打卡 × 2D 电子宠物 × 同好社区</p>
+          <h1>练一练，<span class="mark">养大它</span>，<br><span class="accent">找到同好。</span></h1>
           <p class="lead">
-            「健宠日记 2.0」把健身打卡和 2D 宠物养成装进一款轻量小程序：完成训练获得金币与经验，
-            陪伴 2D 奶酥龙从一颗蛋一路进化到传说体，还能用「成长手记」与「今日陪伴礼」记录每一天。
-            数据只保存在本机，无需注册账号，也没有后端依赖。
+            「健宠日记 3.0」在 2.0 的 2D 奶酥龙养成玩法上全面重构：新增<strong>两步式账号体系</strong>与
+            <strong>同好运动社区</strong>——发帖、晒奶酥龙、晒今日训练、评论、点赞、收藏、关注同好；
+            全新森林绿 × 荧光青柠运动手账视觉与五栏浮岛导航。默认本机体验社区零配置即可演示，
+            也支持接入微信云开发实现多账号互通。
           </p>
           <ul class="badges" aria-label="项目特点">
-            <li>原生 WXML / WXSS / JS</li>
-            <li>wx.Storage 本地存储</li>
-            <li>2D 精灵系统 · 6 形态 × 3 表情</li>
-            <li>v0.2.0 · MIT 开源</li>
+            <li class="hot">v0.3.0 · MIT 开源</li>
+            <li>16 个页面</li>
+            <li>2D 精灵 · 63 张 PNG</li>
+            <li>本机 / 云端双后端</li>
+            <li>旧存档自动迁移</li>
           </ul>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/JetRKWang/jianchong-diary" rel="noopener">查看 GitHub 仓库</a>
             <a class="btn btn-secondary" href="#run">本地运行指南</a>
+            <a class="btn btn-secondary" href="#showcase">看 3.0 截图</a>
           </div>
         </div>
 
-        <aside class="pet-card" aria-label="健宠日记 2.0 首页预览">
-          <div class="showcase-frame">
-            <img src="screenshots/02-home-top.png" width="750" height="1688" alt="健宠日记 2.0 首页：2D 奶酥龙、今日训练与陪伴清单">
+        <aside class="hero-card" aria-label="健宠日记 3.0 首页预览">
+          <div class="phone-frame">
+            <img src="screenshots/03-home-top.png" width="750" height="1688" alt="健宠日记 3.0 首页：森林绿运动手账风、2D 奶酥龙与今日陪伴">
           </div>
-          <h2>健宠日记 2.0</h2>
-          <p class="pet-meta">2D 奶酥龙精灵系统 · 成长手记 · 今日陪伴礼</p>
-          <p class="pet-foot">静态预览图；实际效果以微信开发者工具 / 真机为准</p>
+          <h2>健宠日记 3.0</h2>
+          <p>森林绿运动手账风 · 五栏浮岛导航</p>
         </aside>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="项目数据">
+      <div class="container stats-grid">
+        <div class="stat"><strong>16</strong><span>小程序页面</span></div>
+        <div class="stat"><strong>8</strong><span>社区话题</span></div>
+        <div class="stat"><strong>29</strong><span>任务库动作</span></div>
+        <div class="stat"><strong>25</strong><span>可叠穿服饰</span></div>
+        <div class="stat"><strong>26</strong><span>成就墙</span></div>
+        <div class="stat"><strong>13</strong><span>云函数 action</span></div>
       </div>
     </section>
 
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Features · v0.2.0</p>
-          <h2>核心功能与 2.0 新内容</h2>
-          <p>围绕「打卡 → 获得奖励 → 照顾宠物 → 记录成长」的闭环设计，全部基于本机存档运行。</p>
+          <p class="section-kicker">Features · 3.0</p>
+          <h2>3.0 新功能与核心体验</h2>
+          <p>从「一个人打卡养宠」升级为「账号 + 社区 + 养成」的运动陪伴空间，原有 2.0 玩法全部保留。</p>
         </div>
         <div class="grid">
           <article class="card">
+            <div class="card-icon" aria-hidden="true">🪪</div>
+            <h3>两步式账号系统</h3>
+            <p>第 1 步选头像（8 个运动系动物头像）、起昵称、选运动目标（减脂轻身 / 增肌塑形 / 保持活力 / 养成习惯）；第 2 步选蛋壳并给奶酥龙起名，完成创建。</p>
+            <ul class="tag-list"><li>我的主页</li><li>同好主页</li><li>编辑资料</li><li>我的动态 / 收藏</li><li>退出登录</li></ul>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🫱</div>
+            <h3>同好社区</h3>
+            <p>8 个话题：今日练了吗、新手起跑线、撸铁日常、跑起来、健身吃什么、拉伸与恢复、晒晒我的奶酥龙、带宠运动。支持推荐 / 最新 / 关注信息流、话题筛选、下拉刷新与上滑加载更多。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✍️</div>
+            <h3>发帖与互动</h3>
+            <p>发帖最多 500 字、最多 3 张图片，可一键附带 2D 奶酥龙快照（形态、等级、心情、全套穿搭）与今日训练快照；支持动态详情、评论 / 回复、点赞、收藏、关注、删除自己的动态与评论、分享卡片直达详情与社区公约。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🌲</div>
+            <h3>森林绿运动手账新视觉</h3>
+            <p>森林绿 <code>#173E36</code> × 荧光青柠 <code>#DDF26F</code> × 珊瑚橙 <code>#FF6543</code> × 米纸底 <code>#F4F0E6</code>；粗体标题、硬朗短阴影、青柠贴纸和胶囊按钮。底部导航改为五栏浮岛胶囊：首页 / 计划 / 社区 / 宠物屋 / 我的。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">☁️</div>
+            <h3>本机体验 / 云端双后端</h3>
+            <p>默认「本机体验社区」自动创建本机账号，带 5 位示例同好与 8 条示范动态，零配置可完整演示；填写云环境 ID、创建 6 个集合并部署统一云函数 <code>api</code> 后切换为云端社区，多账号真实互通。</p>
+          </article>
+          <article class="card">
             <div class="card-icon" aria-hidden="true">🐉</div>
-            <h3>2D 奶酥龙精灵系统</h3>
-            <p>6 段成长形态各有独立轮廓、翅膀、犄角与配色，并有普通 / 开心 / 低落或饥饿 3 种表情，由心情与饱食度自动驱动；保留奶黄 / 奶白 / 奶金 3 款蛋壳。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">📖</div>
-            <h3>成长手记（新增页面）</h3>
-            <p>自动记下开局、打卡、自由训练、首次投喂 / 抚摸、陪伴礼、连击里程碑、全勤与形态进化；也可以亲手写下 4 种心情、120 字以内的手记，本地最多保留最近 240 条。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🎁</div>
-            <h3>今日陪伴清单与陪伴礼</h3>
-            <p>首页「动一动 / 喂一喂 / 摸摸它」三件小事全部完成后，每天可领取 1 次陪伴礼（+15 金币 / +20 经验），跨天自动重置，累计天数计入陪伴档案。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">👕</div>
-            <h3>2D 服饰叠穿与试穿台</h3>
-            <p>25 套服饰（20 件常驻 + 5 件限定）提供透明图层，按帽子 / 上装 / 鞋子 / 配饰 4 个槽位实时叠在宠物身上；蛋形态下会提示破壳后再穿搭。</p>
+            <h3>2D 奶酥龙与 25 套穿搭</h3>
+            <p>保留 6 段成长形态 × 3 种心情的原创 2D 精灵（24 张）、3 款蛋壳与 25 套可叠穿服饰；新增 4 张社区场景 / 健身 / 轻食原创插画，项目共 63 张 PNG，主包约 935.7 KB。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">✅</div>
-            <h3>打卡与计划</h3>
-            <p>完成任务、撤销或移除；任务库扩充到 29 个动作，支持自建动作与自由训练；7 套计划模板按星期生成每日任务：新手塑形、燃脂减重、居家徒手、跑步进阶、习惯养成、办公室舒展、周末活力派。</p>
+            <h3>打卡、计划与商店</h3>
+            <p>29 项任务库（含自建动作）、自由训练、全勤 / 连击 / 进化规则；7 套计划模板；18 种食物；补给商店支持食物、服饰与限定商品购买，部分服饰提供金币或心情加成。</p>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🐣</div>
-            <h3>宠物屋</h3>
-            <p>在 2D 宠物房场景中查看状态、改名、抚摸，给宠物喂食 18 种食物，并在 25 件衣柜中实时试穿、穿戴或脱下服饰。</p>
+            <div class="card-icon" aria-hidden="true">📖</div>
+            <h3>成长手记与今日陪伴礼</h3>
+            <p>自动成长时间线 + 4 种心情手写手记（120 字以内，本地保留最近 240 条）；首页「动一动 / 喂一喂 / 摸摸它」陪伴清单，每天领取 1 次 +15 金币 / +20 经验；16 条每日小贴士与统计页陪伴档案。</p>
           </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🛍️</div>
-            <h3>商店</h3>
-            <p>带 2D 试穿台的食物 / 服饰 / 限定分类；用打卡赚来的金币购买商品，部分服饰提供金币或心情加成，金币不足时引导去打卡。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🏆</div>
-            <h3>成就与 2D 图鉴</h3>
-            <p>26 项成就组成的成就墙（新增落笔成篇、手记珍藏、七日陪伴、最佳拍档等），以及带真实 2D 图像的 6 段形态图鉴，锁定态灰化显示。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">📊</div>
-            <h3>统计与陪伴档案</h3>
-            <p>当前与最佳连击、打卡天数、完成任务数、累计运动时长、全勤天数、近 12 周打卡热力图，以及投喂 / 抚摸次数、陪伴打卡天数、手写篇数与日均分钟数。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">💡</div>
-            <h3>每日小贴士与旧存档迁移</h3>
-            <p>新增 16 条每日小贴士；旧版 v1 存档沿用原存储 key 并自动补齐新字段（schema v2），宠物、金币与已完成任务不会丢失。</p>
+          <article class="card dark">
+            <div class="card-icon" aria-hidden="true">🔄</div>
+            <h3>旧存档自动迁移</h3>
+            <p>沿用本地存储 key <code>jianchong_diary_state_v1</code>，存档 schema 升至 3；旧 v1 / v2 存档自动补齐 <code>user.avatar / goal / uid</code> 等 3.0 字段，宠物、金币、任务、手记不丢失。</p>
           </article>
         </div>
       </div>
@@ -763,64 +894,150 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">Showcase</p>
-          <h2>2.0 展示图与页面截图</h2>
-          <p>以下为根据真实 WXML / WXSS 与页面数据生成的静态预览，点击截图可查看完整长图。</p>
+          <h2>3.0 展示图与 17 个页面状态预览</h2>
+          <p>以下为根据真实 WXML / WXSS 与页面数据生成的静态预览图，点击可查看完整长图；实际效果以微信开发者工具 / 真机为准。</p>
         </div>
         <figure class="wide-shot">
-          <a href="preview-showcase.png"><img src="preview-showcase.png" width="1920" height="1280" loading="lazy" alt="健宠日记 2.0 展示总览图"></a>
-          <figcaption>健宠日记 2.0 展示总览：2D 奶酥龙精灵、服饰叠穿、成长手记与主要页面。</figcaption>
+          <a href="preview-showcase.png"><img src="preview-showcase.png" width="1920" height="1280" loading="lazy" alt="健宠日记 3.0 展示总览图"></a>
+          <figcaption>健宠日记 3.0 展示总览：两步账号、同好社区、2D 奶酥龙与森林绿运动手账风。</figcaption>
         </figure>
         <ul class="shots">
-          <li><figure class="shot"><a href="screenshots/01-login.png"><img src="screenshots/01-login-top.png" width="750" height="1688" loading="lazy" alt="登录 / 选蛋页截图"><figcaption>登录 / 选蛋<span>三颗 2D 蛋壳与品牌区</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/02-home.png"><img src="screenshots/02-home-top.png" width="750" height="1688" loading="lazy" alt="首页截图"><figcaption>首页<span>2D 奶酥龙、今日训练与陪伴清单</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/03-pet-room.png"><img src="screenshots/03-pet-room-top.png" width="750" height="1688" loading="lazy" alt="宠物屋截图"><figcaption>宠物屋<span>2D 宠物房、喂食与衣柜试穿</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/04-shop.png"><img src="screenshots/04-shop-top.png" width="750" height="1688" loading="lazy" alt="商店截图"><figcaption>商店 / 试穿台<span>食物、服饰与限定分类</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/05-journal.png"><img src="screenshots/05-journal-top.png" width="750" height="1688" loading="lazy" alt="成长手记截图"><figcaption>成长手记<span>自动时间线与手写手记</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/06-achievement.png"><img src="screenshots/06-achievement-top.png" width="750" height="1688" loading="lazy" alt="成就与 2D 图鉴截图"><figcaption>成就与 2D 图鉴<span>26 项成就与六段形态图鉴</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/07-plan.png"><img src="screenshots/07-plan-top.png" width="750" height="1688" loading="lazy" alt="计划页截图"><figcaption>计划<span>7 套计划模板与周期进度</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/08-checkin.png"><img src="screenshots/08-checkin-top.png" width="750" height="1688" loading="lazy" alt="打卡页截图"><figcaption>打卡<span>任务库、自建动作与自由训练</span></figcaption></a></figure></li>
-          <li><figure class="shot"><a href="screenshots/09-stats.png"><img src="screenshots/09-stats-top.png" width="750" height="1688" loading="lazy" alt="统计页截图"><figcaption>统计<span>热力图与陪伴档案</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/01-login-account.png"><img src="screenshots/01-login-account-top.png" width="750" height="1688" loading="lazy" alt="创建账号第 1 步截图"><figcaption>创建账号 · 第 1 步<span>头像、昵称与运动目标</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/02-login-pet.png"><img src="screenshots/02-login-pet-top.png" width="750" height="1688" loading="lazy" alt="选蛋第 2 步截图"><figcaption>选蛋 · 第 2 步<span>选择蛋壳并给奶酥龙起名</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/03-home.png"><img src="screenshots/03-home-top.png" width="750" height="1688" loading="lazy" alt="首页截图"><figcaption>首页<span>2D 奶酥龙、今日训练与社区热聊</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/04-community.png"><img src="screenshots/04-community-top.png" width="750" height="1688" loading="lazy" alt="同好社区截图"><figcaption>同好社区<span>推荐 / 最新 / 关注与 8 个话题</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/05-post-create.png"><img src="screenshots/05-post-create-top.png" width="750" height="1688" loading="lazy" alt="发布动态截图"><figcaption>发布动态<span>文字、图片、奶酥龙与训练快照</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/06-post-detail.png"><img src="screenshots/06-post-detail-top.png" width="750" height="1688" loading="lazy" alt="动态详情截图"><figcaption>动态详情<span>评论、回复、点赞、收藏与关注</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/07-me.png"><img src="screenshots/07-me-top.png" width="750" height="1688" loading="lazy" alt="我的主页截图"><figcaption>我的主页<span>资料、动态数与训练档案</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/08-user.png"><img src="screenshots/08-user-top.png" width="750" height="1688" loading="lazy" alt="同好主页截图"><figcaption>同好主页<span>查看资料并关注 / 取关</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/09-profile-edit.png"><img src="screenshots/09-profile-edit-top.png" width="750" height="1688" loading="lazy" alt="编辑资料截图"><figcaption>编辑资料<span>头像、昵称、简介与目标</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/10-my-content.png"><img src="screenshots/10-my-content-top.png" width="750" height="1688" loading="lazy" alt="我的动态与收藏截图"><figcaption>我的动态 / 收藏<span>管理自己发布与收藏的内容</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/11-pet-room.png"><img src="screenshots/11-pet-room-top.png" width="750" height="1688" loading="lazy" alt="宠物屋截图"><figcaption>宠物屋<span>2D 奶酥龙、喂食与衣柜试穿</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/12-plan.png"><img src="screenshots/12-plan-top.png" width="750" height="1688" loading="lazy" alt="计划页截图"><figcaption>计划<span>7 套计划模板与周期进度</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/13-shop.png"><img src="screenshots/13-shop-top.png" width="750" height="1688" loading="lazy" alt="补给商店截图"><figcaption>补给商店<span>食物、服饰与限定商品</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/14-journal.png"><img src="screenshots/14-journal-top.png" width="750" height="1688" loading="lazy" alt="成长手记截图"><figcaption>成长手记<span>自动时间线与手写手记</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/15-achievement.png"><img src="screenshots/15-achievement-top.png" width="750" height="1688" loading="lazy" alt="成就与图鉴截图"><figcaption>成就与图鉴<span>26 项成就与六段形态图鉴</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/16-checkin.png"><img src="screenshots/16-checkin-top.png" width="750" height="1688" loading="lazy" alt="打卡页截图"><figcaption>打卡<span>今日任务、任务库与自由训练</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/17-stats.png"><img src="screenshots/17-stats-top.png" width="750" height="1688" loading="lazy" alt="统计页截图"><figcaption>统计<span>热力图与陪伴档案</span></figcaption></a></figure></li>
         </ul>
       </div>
     </section>
 
-    <section id="growth" class="section section-alt">
+    <section id="pages" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Growth</p>
-          <h2>奶酥龙的 6 段成长形态</h2>
-          <p>完成任务积累经验提升等级，达到对应门槛后自动进化。2.0 为每段形态重绘了原创扁平插画风 2D 精灵，每段各有普通 / 开心 / 低落或饥饿 3 种表情（共 24 张透明 PNG，含 3 款蛋壳），并支持 25 套服饰按槽位叠加。</p>
+          <p class="section-kicker">Pages</p>
+          <h2>页面一览（共 16 个页面）</h2>
+          <p>底部五栏浮岛导航包含首页、计划、社区、宠物屋、我的；打卡、商店、手记、成就、统计与社区互动页面从各入口进入。</p>
         </div>
-        <div class="stages">
-          <article class="stage" style="--stage-color:#B98B2E; --stage-soft:#FFF6E2;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">🥚</span><span class="stage-level">Lv.1</span></div>
-            <h3>蛋</h3>
-            <p>还在壳里，表面有斑点和一道细裂纹。连续打卡攒经验就能把它孵出来。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">页面</th><th scope="col">路径</th><th scope="col">说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>登录 / 账号创建</td><td><code>miniprogram/pages/login/</code></td><td>两步式注册登录：选头像 → 昵称 / 目标 → 选蛋壳 / 起名</td></tr>
+              <tr><td>首页</td><td><code>miniprogram/pages/index/</code></td><td>2D 奶酥龙、今日训练、今日陪伴、社区热聊与快捷入口</td></tr>
+              <tr><td>同好社区</td><td><code>miniprogram/pages/community/</code></td><td>推荐 / 最新 / 关注信息流、话题筛选、刷新与加载更多</td></tr>
+              <tr><td>发布动态</td><td><code>miniprogram/pages/post-create/</code></td><td>选话题、500 字内正文、最多 3 图，可附奶酥龙 / 今日训练快照</td></tr>
+              <tr><td>动态详情</td><td><code>miniprogram/pages/post-detail/</code></td><td>正文与快照展示、评论 / 回复、点赞、收藏、关注、删除</td></tr>
+              <tr><td>我的主页</td><td><code>miniprogram/pages/me/</code></td><td>账号资料、动态数 / 获赞 / 关注 / 粉丝、训练档案与退出登录</td></tr>
+              <tr><td>同好主页</td><td><code>miniprogram/pages/user/</code></td><td>查看同好资料、目标与全部动态，关注或取关</td></tr>
+              <tr><td>编辑资料</td><td><code>miniprogram/pages/profile-edit/</code></td><td>修改头像、昵称、简介与运动目标</td></tr>
+              <tr><td>我的动态 / 收藏</td><td><code>miniprogram/pages/my-content/</code></td><td>管理自己发布的动态与收藏内容</td></tr>
+              <tr><td>计划</td><td><code>miniprogram/pages/plan/</code></td><td>7 套计划模板与当前计划进度</td></tr>
+              <tr><td>宠物屋</td><td><code>miniprogram/pages/pet/</code></td><td>2D 宠物房、喂食、摸摸与 25 件衣柜实时试穿</td></tr>
+              <tr><td>打卡</td><td><code>miniprogram/pages/checkin/</code></td><td>今日任务、29 项任务库、自建动作与自由训练</td></tr>
+              <tr><td>商店</td><td><code>miniprogram/pages/shop/</code></td><td>食物、服饰与限定商品购买，金币不足时引导去打卡</td></tr>
+              <tr><td>成长手记</td><td><code>miniprogram/pages/journal/</code></td><td>自动成长时间线、手写 4 种心情手记与每日提示问题</td></tr>
+              <tr><td>成就与图鉴</td><td><code>miniprogram/pages/achievement/</code></td><td>26 项成就墙与带 2D 图像的 6 段形态图鉴</td></tr>
+              <tr><td>统计</td><td><code>miniprogram/pages/stats/</code></td><td>连击与累计数据、近 12 周热力图、陪伴档案</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="backend" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Community Backend</p>
+          <h2>本机体验 / 云端社区双后端</h2>
+          <p>客户端统一通过 <code>utils/backend.js</code> 调用账号与社区 API；<code>config.js</code> 中 <code>CLOUD.envId</code> 默认为空，自动使用本机体验社区。</p>
+        </div>
+        <div class="backend-grid">
+          <article class="backend-card local">
+            <h3>🌱 本机体验社区（默认，零配置）</h3>
+            <p><code>miniprogram/utils/local-community.js</code> 提供完整的离线演示后端，数据保存在本机存储 <code>jianchong_community_local_v3</code>。</p>
+            <ul>
+              <li>自动创建本机账号</li>
+              <li>内置 5 位示例同好与 8 条示范动态</li>
+              <li>发帖、晒奶酥龙、评论、点赞、收藏、关注全部可跑通</li>
+              <li>适合个人演示与验收，示例数据不会进入真实云社区</li>
+            </ul>
           </article>
-          <article class="stage" style="--stage-color:#C99A20; --stage-soft:#FFF7D6;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">🐣</span><span class="stage-level">Lv.3</span></div>
-            <h3>幼体</h3>
-            <p>刚破壳，头特别大、身子特别小，犄角只有两个小芽，还不会飞。</p>
+          <article class="backend-card cloud">
+            <h3>☁️ 云端社区（微信云开发，多账号互通）</h3>
+            <p><code>cloudfunctions/api</code> 是统一云函数，提供 13 个 action，从 <code>WXContext.OPENID</code> 获取身份并校验归属与输入。</p>
+            <ul>
+              <li>集合：<code>jc_users</code>、<code>jc_posts</code>、<code>jc_comments</code>、<code>jc_likes</code>、<code>jc_favorites</code>、<code>jc_follows</code></li>
+              <li>账号资料与社区数据存云数据库；宠物成长、手记、金币仍保存在本机</li>
+              <li>客户端不直连数据库，只能通过云函数访问</li>
+              <li>支持不同微信号之间真实发帖 / 评论 / 点赞 / 收藏 / 关注</li>
+            </ul>
           </article>
-          <article class="stage" style="--stage-color:#C99A20; --stage-soft:#FFF4CC;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">🐲</span><span class="stage-level">Lv.6</span></div>
-            <h3>成体</h3>
-            <p>长出真正的犄角，翅膀开始成形，能自己举哑铃了。</p>
+        </div>
+        <div class="section-head" style="margin-bottom:14px">
+          <h2 style="font-size:clamp(1.3rem,2.4vw,1.65rem)">接入云社区步骤</h2>
+        </div>
+        <ol class="steps">
+          <li><strong>创建云环境：</strong>使用自己的微信小程序 AppID 开通「云开发」，在微信开发者工具中创建云环境并复制环境 ID。</li>
+          <li><strong>填写环境 ID：</strong>在 <code>miniprogram/utils/config.js</code> 中把 <code>CLOUD.envId</code> 改为你的云环境 ID（<code>functionName</code> 保持 <code>api</code>）。</li>
+          <li><strong>创建 6 个数据库集合：</strong><code>jc_users</code>、<code>jc_posts</code>、<code>jc_comments</code>、<code>jc_likes</code>、<code>jc_favorites</code>、<code>jc_follows</code>，权限建议选「所有用户不可读写 / 仅管理端可读写」。</li>
+          <li><strong>部署云函数：</strong>在开发者工具中右键 <code>cloudfunctions/api</code> →「上传并部署：云端安装依赖」，选择同一云环境。</li>
+          <li><strong>重新编译并验证：</strong>启动日志显示 <code>社区模式：cloud</code>、社区页徽标变为「云社区」，即可用两个微信号体验真实互动。</li>
+        </ol>
+        <div class="callout">说明：本项目不包含云环境凭证或密钥，<code>CLOUD.envId</code> 默认留空；云环境、云函数与数据库需使用你自己的账号在微信开发者工具中配置与部署，详细步骤见 README 的「开启多人云社区」章节。</div>
+      </div>
+    </section>
+
+    <section id="legacy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Pet &amp; Play</p>
+          <h2>保留的 2.0 养成体系</h2>
+          <p>3.0 保留 2D 奶酥龙 6 段成长 × 3 种心情、3 款蛋壳、25 套叠穿服饰、成长手记、今日陪伴礼与全部数值规则，并统一升级为新版视觉。</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🥚</div>
+            <h3>蛋 · Lv.1</h3>
+            <p>还在壳里，攒经验就能孵化；奶黄 / 奶白 / 奶金 3 款 2D 蛋壳保留到破壳前。</p>
           </article>
-          <article class="stage" style="--stage-color:#B87F14; --stage-soft:#FFF0C9;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">🐉</span><span class="stage-level">Lv.11</span></div>
-            <h3>进阶体</h3>
-            <p>翅膀完全张开，尾巴抽长，跑起来速度翻倍。</p>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐣</div>
+            <h3>幼体 · Lv.3</h3>
+            <p>刚破壳，头大身小，犄角只有两个小芽，还不会飞。</p>
           </article>
-          <article class="stage" style="--stage-color:#A66A00; --stage-soft:#FFEAB5;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">✨</span><span class="stage-level">Lv.17</span></div>
-            <h3>终极体</h3>
-            <p>能量光环常驻，四周有星光流转，运动气场全开。</p>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐲</div>
+            <h3>成体 · Lv.6</h3>
+            <p>长出真正的犄角，翅膀开始成形，可以穿上 25 套服饰中的任意叠穿组合。</p>
           </article>
-          <article class="stage" style="--stage-color:#8A5A00; --stage-soft:#FFE29A;">
-            <div class="stage-top"><span class="stage-emoji" aria-hidden="true">👑</span><span class="stage-level">Lv.26</span></div>
-            <h3>传说体</h3>
-            <p>通体鎏金，双层光环加身。只有最自律的人才养得出来。</p>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🐉</div>
+            <h3>进阶体 · Lv.11</h3>
+            <p>翅膀完全张开，尾巴抽长，每段形态各有普通 / 开心 / 低落或饥饿 3 种表情。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3>终极体 · Lv.17</h3>
+            <p>能量光环常驻，星光流转，运动气场全开。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">👑</div>
+            <h3>传说体 · Lv.26</h3>
+            <p>通体鎏金，双层光环加身；只有最自律的人才养得出来。</p>
           </article>
         </div>
         <div class="asset-grid">
@@ -830,109 +1047,74 @@
       </div>
     </section>
 
-    <section id="pages" class="section">
+    <section id="run" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Pages</p>
-          <h2>页面一览（共 9 个页面）</h2>
-          <p>底部自定义导航栏包含首页、计划、宠物屋、商店 4 个入口；打卡、成就与统计、成长手记从首页等位置进入。</p>
+          <p class="section-kicker">Get Started</p>
+          <h2>如何本地运行</h2>
+          <p>默认本机体验模式不需要 npm 构建、不需要配置后端，准备微信开发者工具即可。</p>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th scope="col">页面</th><th scope="col">路径</th><th scope="col">说明</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>登录 / 引导</td><td><code>miniprogram/pages/login/</code></td><td>2D 蛋壳选择、起名，完成本地初始化</td></tr>
-              <tr><td>首页</td><td><code>miniprogram/pages/index/</code></td><td>2D 奶酥龙主卡、今日训练、今日陪伴清单、连击与近 7 天、手记入口、每日贴士、快捷入口</td></tr>
-              <tr><td>打卡</td><td><code>miniprogram/pages/checkin/</code></td><td>今日任务、29 个动作的任务库、自建动作、自由训练</td></tr>
-              <tr><td>计划</td><td><code>miniprogram/pages/plan/</code></td><td>7 套计划模板、当前计划进度与切换</td></tr>
-              <tr><td>宠物屋</td><td><code>miniprogram/pages/pet/</code></td><td>2D 宠物房、互动、喂食、25 件衣柜实时试穿</td></tr>
-              <tr><td>商店</td><td><code>miniprogram/pages/shop/</code></td><td>2D 试穿台，食物 / 服饰 / 限定分类购买</td></tr>
-              <tr><td>成长手记</td><td><code>miniprogram/pages/journal/</code></td><td>2.0 新增：自动成长时间线、手写手记、每日提示问题与删除手写记录</td></tr>
-              <tr><td>成就与图鉴</td><td><code>miniprogram/pages/achievement/</code></td><td>26 项成就墙与带 2D 图像的 6 段形态图鉴</td></tr>
-              <tr><td>统计</td><td><code>miniprogram/pages/stats/</code></td><td>连击与累计数据、近 12 周打卡热力图、陪伴档案</td></tr>
-            </tbody>
-          </table>
+        <ol class="steps">
+          <li><strong>安装微信开发者工具</strong>，选择「导入项目」。</li>
+          <li><strong>选择仓库根目录</strong>（含 <code>project.config.json</code>），不要只选 <code>miniprogram/</code>。</li>
+          <li><strong>确认 AppID：</strong>可使用原项目 <code>wxf8fe12347ccf5ce6</code>，或换成自己的小程序 AppID / 测试号。</li>
+          <li><strong>两步创建账号：</strong>选头像、昵称与目标 → 下一步选蛋壳、起名 → 「创建账号 · 开始养它」，进入首页。</li>
+          <li><strong>体验社区：</strong>底部点「社区」查看示例同好和动态，点「＋ 发动态」选择话题、输入文字，可带上 2D 奶酥龙与今日训练快照后发布。</li>
+          <li><strong>快速查看后期效果：</strong>Console 中可用 <code>getApp().debug.maxLevel(28)</code>、<code>getApp().debug.coins(5000)</code>、<code>getApp().debug.ownAll()</code>、<code>getApp().debug.reset()</code>；旧存档进入时自动迁移到 schema v3。</li>
+        </ol>
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">完整 README <span>3.0 功能、导入与云社区步骤</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">更新日志 <span>v0.3.0 / v0.2.0 / v0.1.0 变更记录</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CODE_STYLE.md" rel="noopener">代码规范 <span>分层、命名、接口与安全约定</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md" rel="noopener">贡献指南 <span>分支、提交信息与 PR 约定</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/releases" rel="noopener">版本发布 <span>GitHub Releases · 当前 v0.3.0</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/LICENSE" rel="noopener">MIT License <span>Copyright (c) 2026 JetRKWang</span></a>
         </div>
       </div>
     </section>
 
-    <section id="stack" class="section section-alt">
+    <section id="stack" class="section">
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">Tech Stack</p>
           <h2>技术栈与目录结构</h2>
-          <p>零第三方依赖，克隆后即可用微信开发者工具打开；不含后端服务与云函数，主包约 745 KB（上限 2 MB）。</p>
+          <p>原生微信小程序 + 可选微信云开发；零第三方前端框架、无 npm 构建步骤，克隆后即可用微信开发者工具打开。</p>
         </div>
         <div class="two-col">
           <div class="card">
             <h3>实现要点</h3>
             <ul class="check-list">
-              <li><strong>原生微信小程序：</strong>WXML / WXSS / JavaScript；自定义组件 <code>components/pet-view</code> 负责 2D 精灵切换、25 套服饰叠加与抚摸弹跳动效。</li>
-              <li><strong>2D 资产：</strong><code>miniprogram/assets/</code> 内置 24 张宠物精灵、25 张服饰叠加层与 8 张导航图标，全部为项目程序化绘制的原创 PNG。</li>
-              <li><strong>本地存储：</strong>使用 <code>wx.Storage</code> 保存完整存档，存储键仍为 <code>jianchong_diary_state_v1</code>，schema 版本升至 2；旧 v1 存档进入时自动补齐 <code>journal</code>、<code>today.care</code>、<code>stats.careDays</code> 等字段。</li>
-              <li><strong>无后端：</strong>没有服务端、云函数或外部网络请求；<code>app.json</code> 已移除未实际使用的位置权限声明。</li>
-              <li><strong>时间结算：</strong>离线饱食度衰减、跨天归档与断签惩罚（连击清零、心情 -15，等级与金币不受影响）；陪伴清单与陪伴礼每日重置。</li>
-              <li><strong>调试通道：</strong>开发者工具 Console 中可通过 <code>getApp().debug</code> 调用 <code>maxLevel(28)</code>、<code>coins(5000)</code>、<code>ownAll()</code>、<code>reset()</code> 等方法。</li>
-              <li><strong>设计与文档资产：</strong><code>design/</code> 提供素材生成、预览渲染与展示图脚本；<code>docs/</code> 存放文档站、展示图、截图与素材总览。</li>
+              <li><strong>原生微信小程序：</strong>WXML / WXSS / JavaScript；自定义组件 <code>components/pet-view</code> 负责 2D 精灵与 25 套服饰叠加，<code>components/post-card</code> 渲染社区动态卡片。</li>
+              <li><strong>五栏浮岛导航：</strong><code>custom-tab-bar</code> 提供首页 / 计划 / 社区 / 宠物屋 / 我的 5 个入口与 10 张导航图标。</li>
+              <li><strong>账号与社区：</strong><code>utils/backend.js</code> 统一门面，<code>utils/local-community.js</code> 本机体验后端，<code>cloudfunctions/api</code> 统一云函数（13 个 action、<code>WXContext.OPENID</code> 鉴权）。</li>
+              <li><strong>本地养成存档：</strong>使用 <code>wx.Storage</code>，存储 key <code>jianchong_diary_state_v1</code>，schema 版本 3；旧 v1 / v2 自动迁移。</li>
+              <li><strong>无外部资源依赖：</strong>宠物、服饰、导航图标与社区配图均由 <code>design/generate_assets.py</code> 使用 Pillow 程序化绘制，共 63 张 PNG。</li>
+              <li><strong>调试通道：</strong>Console 中可通过 <code>getApp().debug</code> 调用 <code>maxLevel</code>、<code>coins</code>、<code>ownAll</code>、<code>reset</code> 等方法。</li>
             </ul>
           </div>
-          <pre aria-label="项目目录结构"><span class="highlight">.</span>
-├── .github/
-│   ├── ISSUE_TEMPLATE/          <span class="comment"># Issue 表单</span>
-│   ├── workflows/ci.yml         <span class="comment"># CI 轻量校验（validate）</span>
-│   ├── dependabot.yml           <span class="comment"># GitHub Actions 依赖更新</span>
-│   ├── CODEOWNERS
-│   └── PULL_REQUEST_TEMPLATE.md
-├── design/
-│   ├── generate_assets.py       <span class="comment"># 2D 精灵 / 服饰 / 导航图标生成器</span>
-│   ├── preview_render.js        <span class="comment"># 基于真实 WXML 的预览渲染器</span>
-│   └── make_docs_images.py      <span class="comment"># 展示图与首屏裁切</span>
-├── docs/
-│   ├── index.html               <span class="comment"># 本项目文档站</span>
-│   ├── preview-showcase.png     <span class="comment"># 2.0 展示总览图</span>
-│   ├── screenshots/             <span class="comment"># 9 个页面预览截图</span>
-│   └── assets/                  <span class="comment"># 宠物 &amp; 服饰素材总览</span>
+          <pre aria-label="项目目录结构"><span class="highlight">jianchong-diary/</span>
+├── .github/                       <span class="comment"># workflows/ci.yml、Issue 表单、PR 模板、CODEOWNERS</span>
 ├── miniprogram/
 │   ├── app.js / app.json / app.wxss
 │   ├── assets/
-│   │   ├── pets/                <span class="comment"># 24 张宠物精灵（透明 PNG）</span>
-│   │   ├── gear/                <span class="comment"># 25 张服饰叠加层</span>
-│   │   └── tabbar/              <span class="comment"># 8 张导航图标</span>
-│   ├── components/pet-view/     <span class="comment"># 2D 宠物组件</span>
-│   ├── custom-tab-bar/          <span class="comment"># 自定义底部导航</span>
-│   ├── pages/                   <span class="comment"># login / index / checkin / plan</span>
-│   │                            <span class="comment"># pet / shop / journal / achievement / stats</span>
-│   └── utils/                   <span class="comment"># config / store / game / view / util / debug</span>
-├── project.config.json          <span class="comment"># 开发者工具项目配置</span>
-├── CHANGELOG.md / CONTRIBUTING.md / LICENSE / README.md
-└── .gitignore</pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="run" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker">Get Started</p>
-          <h2>如何本地运行</h2>
-          <p>不需要安装 npm 依赖，准备微信开发者工具即可。</p>
-        </div>
-        <ol class="steps">
-          <li><strong>安装微信开发者工具</strong>，选择「导入项目」。</li>
-          <li><strong>项目目录选择仓库根目录</strong>（包含 <code>project.config.json</code> 的目录），不要只选 <code>miniprogram/</code>。</li>
-          <li><strong>确认 AppID：</strong>配置中公开的 AppID 为 <code>wxf8fe12347ccf5ce6</code>；如无法使用，可在导入界面选择测试号或填写自己的小程序 AppID，并避免提交个人本地差异。要让朋友在手机微信里打开，可按 README 的「让别人在手机微信里打开」章节上传体验版或发布。</li>
-          <li><strong>点击「编译」即可体验：</strong>首次进入会显示登录 / 引导页，选 2D 蛋壳、起名后开始打卡养成；旧存档会自动迁移，无需手动处理。</li>
-          <li><strong>快速查看后期效果：</strong>在 Console 执行 <code>getApp().debug.maxLevel(28)</code> 升到传说体，<code>getApp().debug.ownAll()</code> 获取全部 25 件服饰与 18 种食物，或 <code>getApp().debug.reset()</code> 复位存档。</li>
-          <li><strong>管理本地数据：</strong>存档只保存在本机；在开发者工具中清除数据缓存也可复位。<code>project.private.config.json</code> 属于个人本地配置，已被忽略。</li>
-        </ol>
-        <div class="link-grid">
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">完整 README <span>2.0 新内容、导入与手机打开说明</span></a>
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">更新日志 <span>v0.2.0 与 v0.1.0 变更记录</span></a>
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md" rel="noopener">贡献指南 <span>分支、提交信息与 PR 约定</span></a>
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/releases" rel="noopener">版本发布 <span>GitHub Releases · 当前 v0.2.0</span></a>
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/LICENSE" rel="noopener">MIT License <span>Copyright (c) 2026 JetRKWang</span></a>
+│   │   ├── pets/                  <span class="comment"># 24 张宠物精灵</span>
+│   │   ├── gear/                  <span class="comment"># 25 张 2D 服饰层</span>
+│   │   ├── tabbar/                <span class="comment"># 10 张导航图标</span>
+│   │   └── community/             <span class="comment"># 4 张社区配图</span>
+│   ├── components/
+│   │   ├── pet-view/              <span class="comment"># 2D 宠物组件</span>
+│   │   └── post-card/             <span class="comment"># 社区动态卡片</span>
+│   ├── custom-tab-bar/            <span class="comment"># 五栏浮岛导航</span>
+│   ├── pages/                     <span class="comment"># login / index / plan / community / pet / me</span>
+│   │                              <span class="comment"># checkin / shop / journal / achievement / stats</span>
+│   │                              <span class="comment"># post-detail / post-create / my-content / user / profile-edit</span>
+│   └── utils/                     <span class="comment"># backend / local-community / store / game / view / config / util / debug</span>
+├── cloudfunctions/api/            <span class="comment"># 账号 + 社区统一云函数与 package.json</span>
+├── design/                        <span class="comment"># 素材、社区配图、预览与展示图生成脚本</span>
+├── docs/                          <span class="comment"># index.html、preview-showcase.png、17 组页面截图、素材总览</span>
+├── project.config.json            <span class="comment"># 微信开发者工具项目配置</span>
+├── CODE_STYLE.md / CONTRIBUTING.md / CHANGELOG.md / LICENSE / README.md
+└── .gitignore / .editorconfig</pre>
         </div>
       </div>
     </section>
@@ -942,23 +1124,23 @@
         <div class="section-head">
           <p class="section-kicker">Collaboration</p>
           <h2>开发协作与质量守护</h2>
-          <p>仓库保持轻量流程：不直接推 <code>main</code>，所有改动通过短分支与 Pull Request 合入。当前版本 <strong>v0.2.0</strong>（2026-12-22），完整变更见 <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG.md</a>。</p>
+          <p>仓库保持轻量流程：不直接推 <code>main</code>，所有改动通过短分支与 Pull Request 合入。当前版本 <strong>v0.3.0</strong>（2026-12-22），完整变更见 <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG.md</a>。</p>
         </div>
         <div class="grid">
           <article class="card">
             <div class="card-icon" aria-hidden="true">🌿</div>
             <h3>GitHub Flow</h3>
-            <p>使用 <code>feature/xxx</code>、<code>fix/xxx</code> 等短分支，一个 PR 只做一件事；描述按仓库 PR 模板填写。可选 Draft PR 用于提前征求意见。</p>
+            <p>使用短生命周期功能 / 修复分支，一个 PR 只做一件事；PR 描述按仓库模板填写，可选 Draft PR 用于提前征求意见。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">📝</div>
             <h3>Conventional Commits</h3>
-            <p>提交信息采用 <code>feat</code> / <code>fix</code> / <code>docs</code> / <code>refactor</code> / <code>test</code> / <code>chore</code> 类型与简短中文描述，保持历史清晰。</p>
+            <p>提交信息采用 <code>feat</code> / <code>fix</code> / <code>docs</code> / <code>refactor</code> / <code>test</code> / <code>chore</code> 类型与简短中文描述，代码风格约定见 <code>CODE_STYLE.md</code>。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">⚙️</div>
             <h3>CI 轻量校验</h3>
-            <p>推送到 <code>main</code> 或创建 PR 时自动运行 <code>.github/workflows/ci.yml</code> 的 <code>validate</code> job：校验仓库 JSON、<code>miniprogram/</code> 下 JS 语法，以及 <code>app.json</code> 页面四件套结构。</p>
+            <p>推送到 <code>main</code> 或创建 PR 时自动运行 <code>.github/workflows/ci.yml</code> 的 <code>validate</code> job：校验仓库 JSON 合法性、<code>miniprogram/</code> 下 JS 语法，以及 <code>app.json</code> 页面四件套结构。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">🛡️</div>
@@ -978,12 +1160,12 @@
           <article class="card">
             <div class="card-icon" aria-hidden="true">📦</div>
             <h3>版本发布</h3>
-            <p>版本号遵循 SemVer，CHANGELOG 遵循 Keep a Changelog；<code>v0.1.0</code>（2026-12-16）与 <code>v0.2.0</code>（2026-12-22）均已打 annotated tag 并发布 GitHub Release。</p>
+            <p>版本号遵循 SemVer，CHANGELOG 遵循 Keep a Changelog；<code>v0.1.0</code>（2026-12-16）、<code>v0.2.0</code>（2026-12-22）与 <code>v0.3.0</code>（2026-12-22）均已打 annotated tag 并发布 GitHub Release。</p>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🗂️</div>
-            <h3>2.0 开发与素材</h3>
-            <p>2.0 的 2D 精灵、服饰图层、导航图标与截图均由 <code>design/</code> 脚本本地程序化生成，不依赖网络或第三方图片素材；修改配色或造型后重跑脚本即可重新生成。</p>
+            <div class="card-icon" aria-hidden="true">☁️</div>
+            <h3>云函数与部署</h3>
+            <p><code>cloudfunctions/api</code> 仅依赖 <code>wx-server-sdk</code>，在微信开发者工具中选择「上传并部署：云端安装依赖」即可；云环境 ID 与集合需由使用者自行配置，不在仓库中保存任何密钥。</p>
           </article>
         </div>
       </div>
@@ -993,14 +1175,15 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>健宠日记 2.0 · v0.2.0</strong> · 每天练一练，把它养大 · © 2026 JetRKWang · MIT License
+        <strong>健宠日记 3.0 · v0.3.0</strong> · 每天练一练，把它养大 · © 2026 JetRKWang · MIT License
       </div>
       <div class="footer-links">
         <a href="https://github.com/JetRKWang/jianchong-diary" rel="noopener">仓库</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">README</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">更新日志</a>
-        <a href="https://github.com/JetRKWang/jianchong-diary/releases/tag/v0.2.0" rel="noopener">v0.2.0</a>
+        <a href="https://github.com/JetRKWang/jianchong-diary/releases/tag/v0.3.0" rel="noopener">v0.3.0</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md" rel="noopener">贡献指南</a>
+        <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CODE_STYLE.md" rel="noopener">代码规范</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/issues" rel="noopener">Issue</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/actions" rel="noopener">Actions</a>
       </div>

@@ -47,7 +47,7 @@ Page({
     store.tick();
     this.refresh();
     const tb = typeof this.getTabBar === 'function' && this.getTabBar();
-    if (tb) tb.setData({ selected: 2 });
+    if (tb) tb.setData({ selected: 3 });
   },
 
   refresh() {
@@ -121,7 +121,7 @@ Page({
   },
 
   goShop() {
-    wx.switchTab({ url: '/pages/shop/shop' });
+    wx.navigateTo({ url: '/pages/shop/shop' });
   },
 
   goJournal() {

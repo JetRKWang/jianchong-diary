@@ -1,7 +1,7 @@
 {
   "navigationBarTitleText": "健宠日记",
-  "navigationBarBackgroundColor": "#FFF6EA",
-  "navigationBarTextStyle": "black",
-  "backgroundColor": "#FFF6EA",
+  "navigationBarBackgroundColor": "#173E36",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#173E36",
   "usingComponents": {}
 }

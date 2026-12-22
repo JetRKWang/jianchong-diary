@@ -1,0 +1,9 @@
+{
+  "name": "jianchong-community-api",
+  "version": "3.0.0",
+  "description": "健宠日记 3.0 账号与社区云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

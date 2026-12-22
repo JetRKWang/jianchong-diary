@@ -4,10 +4,23 @@ project.private.config.json
 # 依赖目录
 node_modules/
 miniprogram_npm/
+cloudfunctions/**/node_modules/
 cloudfunctions/*/node_modules/
+
+# 临时预览与运行日志（可由 design/preview_render.js 重新生成）
+design/_preview/
+design/_edge_profile/
+design/_wxprofile/
+design/*.log
+
+# Python 缓存
+__pycache__/
+*.pyc
 
 # macOS
 .DS_Store
+Thumbs.db
+*.bundle
 
 # 日志与临时文件
 *.log

@@ -1,5 +1,10 @@
 {
   "navigationBarTitleText": "健宠日记",
+  "navigationBarBackgroundColor": "#F4F0E6",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F4F0E6",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
   "usingComponents": {
     "pet-view": "/components/pet-view/index"
   }

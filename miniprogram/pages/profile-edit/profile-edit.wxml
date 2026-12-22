@@ -1,0 +1,77 @@
+<!-- pages/profile-edit/profile-edit.wxml —— 编辑账号资料 -->
+<view class="page profile-page">
+
+  <view class="profile-head">
+    <view class="profile-eyebrow">EDIT PROFILE · 账号资料</view>
+    <view class="profile-title">让大家认识你</view>
+    <view class="profile-sub">一个喜欢的头像、一句简单的自我介绍，就能让同好更快记住你。</view>
+  </view>
+
+  <view class="profile-preview">
+    <view class="profile-preview__avatar" style="background: {{avatarMeta.bg}}">{{avatarMeta.emoji}}</view>
+    <view class="flex1">
+      <view class="profile-preview__name">{{nickName || '你的昵称'}}</view>
+      <view class="profile-preview__bio">{{bio || '写一句你的运动宣言或生活态度…'}}</view>
+    </view>
+  </view>
+
+  <view class="profile-card">
+    <view class="profile-label">选一个头像</view>
+    <view class="avatar-grid">
+      <view
+        wx:for="{{avatars}}"
+        wx:key="key"
+        class="avatar-option {{avatarKey === item.key ? 'is-on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onPickAvatar"
+      >
+        <view class="avatar-option__face" style="background: {{item.bg}}">{{item.emoji}}</view>
+        <view class="avatar-option__name">{{item.name}}</view>
+        <view class="avatar-option__tick" wx:if="{{avatarKey === item.key}}">✓</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-card">
+    <view class="field-line">
+      <view class="profile-label">昵称</view>
+      <input class="profile-input" value="{{nickName}}" maxlength="16" placeholder="给自己起个响亮的名字" placeholder-class="profile-ph" bindinput="onNickInput" />
+      <view class="field-counter">{{nickName.length}} / 16</view>
+    </view>
+
+    <view class="profile-label profile-label--gap">你的运动目标</view>
+    <view class="goal-grid">
+      <view
+        wx:for="{{goals}}"
+        wx:key="key"
+        class="goal-option {{goalKey === item.key ? 'is-on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onPickGoal"
+      >
+        <text class="goal-option__icon">{{item.icon}}</text>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="profile-label profile-label--gap">个人简介 <text class="field-counter">{{bioCount}} / 60</text></view>
+    <view class="bio-wrap">
+      <textarea
+        class="bio-input"
+        value="{{bio}}"
+        maxlength="60"
+        placeholder="比如：不卷强度，只卷坚持。和奶酥龙一起慢慢变好。"
+        placeholder-class="profile-ph"
+        auto-height="{{true}}"
+        disable-default-padding="{{true}}"
+        bindinput="onBioInput"
+      ></textarea>
+    </view>
+    <view class="profile-note">{{isCloud ? '保存后资料会同步到云社区，其他同好看到的是最新版本。' : '当前为本机体验账号，资料会保存在本机，配置云开发后可同步给同好。'}}</view>
+  </view>
+
+  <view class="profile-foot">
+    <button class="btn btn--primary btn--block" disabled="{{saving}}" bindtap="onSave">{{saving ? '正在保存…' : '保存资料'}}</button>
+    <view class="profile-cancel" bindtap="onCancel">先不改了</view>
+  </view>
+
+</view>

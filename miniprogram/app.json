@@ -2,33 +2,41 @@
   "pages": [
     "pages/login/login",
     "pages/index/index",
-    "pages/checkin/checkin",
     "pages/plan/plan",
+    "pages/community/community",
     "pages/pet/pet",
+    "pages/me/me",
+    "pages/checkin/checkin",
     "pages/shop/shop",
     "pages/journal/journal",
     "pages/achievement/achievement",
-    "pages/stats/stats"
+    "pages/stats/stats",
+    "pages/post-detail/post-detail",
+    "pages/post-create/post-create",
+    "pages/my-content/my-content",
+    "pages/user/user",
+    "pages/profile-edit/profile-edit"
   ],
   "window": {
     "backgroundTextStyle": "dark",
-    "navigationBarBackgroundColor": "#FFF8F0",
+    "navigationBarBackgroundColor": "#F4F0E6",
     "navigationBarTitleText": "健宠日记",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#FFF8F0",
+    "backgroundColor": "#F4F0E6",
     "navigationStyle": "default"
   },
   "tabBar": {
     "custom": true,
-    "color": "#A99A8D",
-    "selectedColor": "#FF6B4A",
-    "backgroundColor": "#FFFDF9",
+    "color": "#94A79D",
+    "selectedColor": "#DDF26F",
+    "backgroundColor": "#173E36",
     "borderStyle": "white",
     "list": [
       { "pagePath": "pages/index/index", "text": "首页" },
       { "pagePath": "pages/plan/plan", "text": "计划" },
+      { "pagePath": "pages/community/community", "text": "社区" },
       { "pagePath": "pages/pet/pet", "text": "宠物屋" },
-      { "pagePath": "pages/shop/shop", "text": "商店" }
+      { "pagePath": "pages/me/me", "text": "我的" }
     ]
   },
   "style": "v2",

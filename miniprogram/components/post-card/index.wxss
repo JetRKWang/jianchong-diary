@@ -1,0 +1,141 @@
+/* components/post-card/index.wxss —— 3.0 社区动态卡片 */
+.pc {
+  position: relative;
+  margin-bottom: 22rpx;
+  padding: 26rpx 26rpx 20rpx;
+  border-radius: 32rpx;
+  background: #FFFDF8;
+  border: 2rpx solid #E2DACC;
+  box-shadow: 0 6rpx 0 rgba(36, 59, 49, 0.07);
+  overflow: hidden;
+}
+.pc__head { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.pc__author { display: flex; align-items: center; min-width: 0; flex: 1; }
+.pc__avatar {
+  width: 76rpx;
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  border-radius: 50%;
+  border: 4rpx solid #FFFFFF;
+  box-shadow: 0 4rpx 12rpx rgba(38, 55, 47, 0.12);
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+.pc__author-info { flex: 1; min-width: 0; margin-left: 16rpx; }
+.pc__author-name { font-size: 28rpx; font-weight: 800; color: #27392F; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc__time { margin-top: 4rpx; font-size: 21rpx; color: #919B90; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc__follow {
+  height: 52rpx;
+  line-height: 48rpx;
+  padding: 0 22rpx;
+  border-radius: 26rpx;
+  box-sizing: border-box;
+  background: #173E36;
+  color: #DDF26F;
+  font-size: 22rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.pc__follow.is-following { background: #F2EFE6; color: #7D897F; border: 2rpx solid #E2DACC; line-height: 44rpx; }
+
+.pc__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 18rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pc__topic-icon { font-size: 24rpx; }
+
+.pc__content {
+  margin-top: 14rpx;
+  color: #33443A;
+  font-size: 28rpx;
+  line-height: 1.78;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.pc__images { display: flex; gap: 10rpx; margin-top: 18rpx; }
+.pc__image { flex: 1; min-width: 0; width: 0; height: 226rpx; border-radius: 20rpx; background: #EEE9DE; }
+.pc__images--1 .pc__image { height: 336rpx; }
+
+.pc__pet {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 20rpx;
+  padding: 8rpx 20rpx 8rpx 4rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #EDF8D9 0%, #F5F7E9 52%, #F1ECFF 100%);
+  border: 2rpx solid #DFE9C6;
+}
+.pc__pet-art { width: 132rpx; height: 132rpx; flex-shrink: 0; overflow: hidden; }
+.pc__pet-info { flex: 1; min-width: 0; }
+.pc__pet-kicker { font-size: 20rpx; color: #64815D; font-weight: 700; }
+.pc__pet-name { margin-top: 2rpx; font-size: 29rpx; font-weight: 800; color: #263C31; display: flex; align-items: center; flex-wrap: wrap; gap: 8rpx; }
+.pc__pet-stage { padding: 2rpx 12rpx; border-radius: 14rpx; background: rgba(255, 255, 255, 0.72); font-size: 19rpx; color: #BE7C1D; font-weight: 700; }
+.pc__pet-title { margin-top: 4rpx; font-size: 22rpx; color: #738071; line-height: 1.45; }
+
+.pc__workout {
+  margin-top: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 24rpx;
+  background: #FFF1E7;
+  border: 2rpx solid #F7DFCE;
+}
+.pc__workout-top { display: flex; align-items: center; gap: 14rpx; }
+.pc__workout-icon {
+  width: 62rpx;
+  height: 62rpx;
+  line-height: 62rpx;
+  text-align: center;
+  border-radius: 18rpx;
+  background: #FF6543;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+.pc__workout-title { font-size: 26rpx; font-weight: 800; color: #4A3528; line-height: 1.35; }
+.pc__workout-meta { margin-top: 2rpx; font-size: 21rpx; color: #A07156; }
+.pc__workout-tag { padding: 6rpx 14rpx; border-radius: 16rpx; background: rgba(255, 255, 255, 0.7); color: #C05A3E; font-size: 19rpx; font-weight: 700; white-space: nowrap; }
+.pc__workout-items { display: flex; flex-wrap: wrap; gap: 8rpx; margin-top: 14rpx; }
+.pc__workout-item { padding: 6rpx 14rpx; border-radius: 16rpx; background: rgba(255, 255, 255, 0.7); color: #8B634B; font-size: 21rpx; line-height: 1.3; }
+
+.pc__actions {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid #F0EADF;
+}
+.pc__action {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  height: 58rpx;
+  margin: 0;
+  padding: 0 4rpx;
+  border: none;
+  border-radius: 22rpx;
+  background: #F6F2E9;
+  color: #67756B;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pc__action::after { border: none; }
+.pc__action:active { background: #ECE7DA; }
+.pc__action-glyph { font-size: 27rpx; line-height: 1; }
+.pc__action.is-heart { background: #FFE8DF; color: #DE5735; }
+.pc__action.is-star { background: #FFF0C8; color: #A36D0D; }
+.pc__action--share { background: #EDF3F8; color: #4A6C8B; }

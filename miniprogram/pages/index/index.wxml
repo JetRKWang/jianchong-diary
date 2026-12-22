@@ -1,45 +1,46 @@
-<!-- pages/index/index.wxml —— 首页 -->
-<view class="page" wx:if="{{vm}}">
+<!-- pages/index/index.wxml —— 3.0 首页 -->
+<view class="page home-page" wx:if="{{vm}}">
 
-  <!-- 顶部问候 + 金币 -->
+  <!-- 顶部问候 -->
   <view class="home-head">
     <view class="home-head__left">
-      <view class="home-head__date">{{vm.today.dateLabel}} · 周{{vm.today.weekday}}</view>
+      <view class="home-head__date">{{vm.today.dateLabel}} · 周{{vm.today.weekday}} · {{goalMeta.icon}} {{goalMeta.label}}</view>
       <view class="home-head__hi">{{vm.greeting}}，{{vm.trainerName}}</view>
     </view>
-    <view class="home-wallet">
-      <view class="coin"><view class="coin__dot"></view>{{vm.coins}}</view>
-      <view class="home-wallet__label">金币</view>
+    <view class="home-head__right">
+      <view class="home-wallet" bindtap="goShop">
+        <view class="coin"><view class="coin__dot"></view>{{vm.coins}}</view>
+      </view>
+      <view class="home-avatar" style="background: {{avatarMeta.bg}}" bindtap="goMe">{{avatarMeta.emoji}}</view>
     </view>
   </view>
 
-  <!-- 2D 奶酥龙主卡 -->
-  <view class="hero">
-    <view class="hero__top">
-      <view class="hero__who">
-        <view class="hero__name">{{vm.pet.name}}</view>
-        <view class="hero__meta">
-          <text class="tag tag--gold">{{vm.stage.emoji}} {{vm.stage.name}}</text>
-          <text class="hero__lv">Lv.{{vm.level.level}}</text>
+  <!-- 深绿 2D 奶酥龙主视觉 -->
+  <view class="home-hero">
+    <view class="home-hero__glow"></view>
+    <view class="home-hero__ring"></view>
+    <view class="home-hero__top">
+      <view class="home-hero__who">
+        <view class="home-hero__name">{{vm.pet.name}}</view>
+        <view class="home-hero__meta">
+          <text class="home-hero__pill">{{vm.stage.emoji}} {{vm.stage.name}} · Lv.{{vm.level.level}}</text>
+          <text class="home-hero__mood"><text class="home-hero__dot"></text>{{vm.moodText}}</text>
         </view>
       </view>
-      <view class="hero__mood">
-        <text class="hero__mood-dot"></text>
-        <text class="hero__mood-text">{{vm.moodText}}</text>
-      </view>
+      <view class="home-hero__plan" bindtap="goPlan">计划 ›</view>
     </view>
 
-    <view class="hero__scene">
-      <view class="hero__cloud hero__cloud--a"></view>
-      <view class="hero__cloud hero__cloud--b"></view>
-      <view class="hero__spark hero__spark--a">✦</view>
-      <view class="hero__spark hero__spark--b">✦</view>
-      <view class="hero__spark hero__spark--c">•</view>
-      <view class="hero__hill hero__hill--back"></view>
-      <view class="hero__hill hero__hill--front"></view>
+    <view class="home-hero__scene">
+      <view class="home-hero__sun"></view>
+      <view class="home-hero__cloud home-hero__cloud--a"></view>
+      <view class="home-hero__cloud home-hero__cloud--b"></view>
+      <view class="home-hero__spark home-hero__spark--a">✦</view>
+      <view class="home-hero__spark home-hero__spark--b">✦</view>
+      <view class="home-hero__spark home-hero__spark--c">＋</view>
+      <view class="home-hero__arch"></view>
       <pet-view
         id="homePet"
-        class="hero__pet"
+        class="home-hero__pet"
         stage-key="{{vm.pet.stageKey}}"
         egg-id="{{vm.pet.eggId}}"
         mood="{{vm.pet.mood}}"
@@ -51,108 +52,90 @@
         accessory="{{vm.pet.accessory}}"
         bindtap="onTouchPet"
       />
-      <view class="hero__hint">轻点{{vm.pet.name}}，摸摸它 · 每天都有小回应</view>
+      <view class="home-hero__hint">轻点{{vm.pet.name}} · 回应你的每一次摸摸</view>
     </view>
 
-    <view class="hero__caption">
-      <text class="hero__caption-mark">“</text>{{vm.stage.title}}<text class="hero__caption-mark">”</text>
-    </view>
+    <view class="home-hero__quote">“{{vm.stage.title}}”</view>
 
-    <view class="hero__stats">
-      <view class="pet__bar-row row">
-        <view class="f22 t3 pet__bar-label">经验</view>
-        <view class="bar flex1">
-          <view class="bar__fill fill--gold" style="width: {{expPct}}%"></view>
-        </view>
-        <view class="f22 t3 pet__bar-num">{{vm.level.exp}}/{{vm.level.need}}</view>
+    <view class="home-hero__stats">
+      <view class="hero-stat-row">
+        <view class="hero-stat-label">经验</view>
+        <view class="hero-stat-bar"><view class="hero-stat-fill hero-stat-fill--lime" style="width: {{expPct}}%"></view></view>
+        <view class="hero-stat-num">{{vm.level.exp}}/{{vm.level.need}}</view>
       </view>
-      <view class="pet__bar-row row">
-        <view class="f22 t3 pet__bar-label">饱食</view>
-        <view class="bar flex1">
-          <view class="bar__fill fill--{{hungerCls}}" style="width: {{hungerPct}}%"></view>
-        </view>
-        <view class="f22 t3 pet__bar-num">{{vm.hunger.text}}</view>
+      <view class="hero-stat-row">
+        <view class="hero-stat-label">饱食</view>
+        <view class="hero-stat-bar"><view class="hero-stat-fill hero-stat-fill--mint" style="width: {{hungerPct}}%"></view></view>
+        <view class="hero-stat-num">{{vm.hunger.text}}</view>
       </view>
-      <view class="pet__bar-row row">
-        <view class="f22 t3 pet__bar-label">心情</view>
-        <view class="bar flex1">
-          <view class="bar__fill fill--{{moodCls}}" style="width: {{moodPct}}%"></view>
-        </view>
-        <view class="f22 t3 pet__bar-num">{{vm.pet.mood}}</view>
+      <view class="hero-stat-row">
+        <view class="hero-stat-label">心情</view>
+        <view class="hero-stat-bar"><view class="hero-stat-fill hero-stat-fill--orange" style="width: {{moodPct}}%"></view></view>
+        <view class="hero-stat-num">{{vm.pet.mood}}</view>
       </view>
     </view>
 
-    <view class="hero__foot">
-      <view class="hero__unlock">{{vm.stageUnlock.text}}</view>
-      <button class="btn btn--primary btn--sm hero__go" bindtap="goCheckin">
-        {{vm.today.allDone ? '查看打卡' : '去训练'}}
-      </button>
+    <view class="home-hero__foot">
+      <view class="home-hero__unlock">{{vm.stageUnlock.text}}</view>
+      <button class="btn btn--lime btn--sm home-hero__go" bindtap="goCheckin">{{vm.today.allDone ? '查看打卡' : '去训练 →'}}</button>
     </view>
   </view>
 
-  <!-- 今日进度 -->
-  <view class="card">
-    <view class="card__head">
+  <!-- 今日训练 -->
+  <view class="home-card training-card">
+    <view class="home-card__head">
       <view>
-        <view class="section-kicker">TODAY'S TRAINING</view>
-        <view class="card__title mt8">今日训练</view>
-        <view class="card__sub">已完成 {{vm.today.doneCount}} / {{vm.today.totalCount}}</view>
+        <view class="home-kicker">TODAY'S TRAINING</view>
+        <view class="home-card__title">今日训练</view>
       </view>
-      <view class="tag {{vm.today.allDone ? 'tag--gold' : 'tag--normal'}}" wx:if="{{vm.today.totalCount}}">
-        {{vm.today.allDone ? '全勤达成' : vm.today.percent + '%'}}
-      </view>
-    </view>
-    <view class="bar mb24" wx:if="{{vm.today.totalCount}}">
-      <view class="bar__fill fill--brand" style="width: {{vm.today.percent}}%"></view>
-    </view>
-    <view class="empty" wx:if="{{!vm.today.totalCount}}">
-      <text class="empty__emoji">🗓️</text>
-      今天还没有安排任务，去计划页加一条吧
-    </view>
-    <view class="today__preview" wx:if="{{vm.today.totalCount}}">
-      <view class="today__item {{item.done ? 'is-done' : ''}}" wx:for="{{vm.today.tasks}}" wx:key="uid">
-        <text class="today__icon">{{item.icon}}</text>
-        <text class="today__name ellipsis">{{item.name}}</text>
-        <text class="today__reward">+{{item.rewardCoin}}</text>
-        <text class="today__mark" wx:if="{{item.done}}">✓</text>
+      <view class="training-card__badge {{vm.today.allDone ? 'is-done' : ''}}">
+        <text>{{vm.today.doneCount}}</text>/{{vm.today.totalCount}}
       </view>
     </view>
-    <button class="btn btn--primary btn--block mt16" bindtap="goCheckin">
-      {{vm.today.allDone ? '查看今日打卡' : '去打卡'}}
-    </button>
+    <view class="training-progress"><view class="training-progress__fill" style="width: {{vm.today.percent}}%"></view></view>
+    <view class="training-card__sub">{{vm.today.allDone ? '今天全部完成，太棒了！' : (vm.today.totalCount ? '已完成 ' + vm.today.doneCount + ' / ' + vm.today.totalCount + '，动起来就赢了一半' : '今天还没有安排任务，去计划页加一条吧')}}</view>
+
+    <view class="training-list" wx:if="{{vm.today.totalCount}}">
+      <view class="training-item {{item.done ? 'is-done' : ''}}" wx:for="{{vm.today.tasks}}" wx:key="uid">
+        <view class="training-item__icon">{{item.icon}}</view>
+        <view class="flex1 training-item__name">{{item.name}}</view>
+        <view class="training-item__reward">+{{item.rewardCoin}}</view>
+        <view class="training-item__mark" wx:if="{{item.done}}">✓</view>
+      </view>
+    </view>
+
+    <view class="training-card__foot">
+      <view class="training-card__streak">🔥 连续 {{vm.streak.current}} 天 <text>· 最佳 {{vm.streak.best}} 天</text></view>
+      <button class="btn btn--primary btn--sm" bindtap="goCheckin">{{vm.today.allDone ? '查看打卡' : '去打卡'}}</button>
+    </view>
   </view>
 
-  <!-- 今日陪伴清单 -->
-  <view class="card care-card">
-    <view class="card__head">
+  <!-- 今日陪伴 -->
+  <view class="home-card care-card">
+    <view class="home-card__head">
       <view>
-        <view class="section-kicker">DAILY CARE</view>
-        <view class="card__title mt8">今日陪伴</view>
-        <view class="card__sub">动一动、喂一喂、摸摸它，把爱变成三件小事</view>
+        <view class="home-kicker">DAILY CARE</view>
+        <view class="home-card__title">今日陪伴</view>
+        <view class="home-card__sub">动一动、喂一喂、摸摸它，把爱变成三件小事</view>
       </view>
-      <view class="care__count">{{vm.care.doneCount}}/{{vm.care.total}}</view>
+      <view class="care-card__count">{{vm.care.doneCount}}/{{vm.care.total}}</view>
     </view>
-
-    <view class="care__grid">
+    <view class="care-grid">
       <view
-        class="care__item {{item.done ? 'is-done' : ''}}"
+        class="care-item {{item.done ? 'is-done' : ''}}"
         wx:for="{{vm.care.items}}"
         wx:key="key"
         data-key="{{item.key}}"
         bindtap="onCareTap"
       >
-        <view class="care__icon">{{item.icon}}</view>
-        <view class="care__title">{{item.title}}</view>
-        <view class="care__hint">{{item.hint}}</view>
-        <view class="care__check" wx:if="{{item.done}}">✓</view>
+        <view class="care-item__icon">{{item.icon}}</view>
+        <view class="care-item__title">{{item.title}}</view>
+        <view class="care-item__hint">{{item.hint}}</view>
+        <view class="care-item__check" wx:if="{{item.done}}">✓</view>
       </view>
     </view>
-
-    <view class="care__foot">
-      <view class="care__reward">
-        <text class="coin"><view class="coin__dot"></view>+{{vm.care.coin}}</text>
-        <text class="t3 f22"> 金币 · +{{vm.care.exp}} 经验</text>
-      </view>
+    <view class="care-card__foot">
+      <view class="care-card__reward"><text class="coin"><view class="coin__dot"></view>+{{vm.care.coin}}</text><text> 金币 · +{{vm.care.exp}} 经验</text></view>
       <button
         class="btn btn--sm {{vm.care.claimed ? 'btn--disabled' : (vm.care.allDone ? 'btn--gold' : 'btn--ghost')}}"
         bindtap="onClaimCare"
@@ -160,76 +143,78 @@
     </view>
   </view>
 
-  <!-- 连续打卡 + 最近 7 天 -->
-  <view class="card rhythm">
-    <view class="row--between">
-      <view class="row">
-        <view class="rhythm__fire">🔥</view>
-        <view class="col" style="margin-left: 18rpx">
-          <view class="bold f32">连续 {{vm.streak.current}} 天</view>
-          <view class="f22 t3 mt8">历史最佳 {{vm.streak.best}} 天 · 累计 {{vm.streak.totalDays}} 天</view>
+  <!-- 社区热聊 -->
+  <view class="home-card hot-card">
+    <view class="home-card__head">
+      <view>
+        <view class="home-kicker">COMMUNITY NOW</view>
+        <view class="home-card__title">社区热聊</view>
+        <view class="home-card__sub">一起练，一起晒，看看同好今天在做什么</view>
+      </view>
+      <view class="hot-card__more" bindtap="goCommunity">去社区 ›</view>
+    </view>
+
+    <view wx:if="{{hotLoading}}" class="hot-skeleton">
+      <view class="hot-skeleton__row" wx:for="{{[1,2]}}" wx:key="*this"><view class="hot-skeleton__dot"></view><view class="hot-skeleton__line"></view></view>
+    </view>
+
+    <view wx:elif="{{hotPosts.length}}" class="hot-list">
+      <view class="hot-item" wx:for="{{hotPosts}}" wx:key="id" data-id="{{item.id}}" bindtap="onHotPost">
+        <view class="hot-item__avatar" style="background: {{item.author.avatarMeta.bg}}">{{item.author.avatarMeta.emoji}}</view>
+        <view class="flex1 hot-item__body">
+          <view class="hot-item__meta">
+            <text class="hot-item__topic" style="color: {{item.topic.color}}; background: {{item.topic.bg}}">{{item.topic.icon}} {{item.topic.name}}</text>
+            <text class="hot-item__time">{{item.timeLabel}}</text>
+          </view>
+          <view class="hot-item__text">{{item.content}}</view>
+          <view class="hot-item__foot"><text>{{item.author.nickName}}</text><text>♥ {{item.likeCount}} · 评论 {{item.commentCount}}</text></view>
         </view>
       </view>
-      <view class="tag {{vm.streak.checkedToday ? 'tag--gold' : 'tag--gray'}}">
-        {{vm.streak.checkedToday ? '今日已打卡' : '今日未打卡'}}
-      </view>
     </view>
-    <view class="divider"></view>
-    <view class="row--between mb16">
-      <view class="card__title f28">最近 7 天</view>
-      <view class="f22 t3">训练完成度</view>
+
+    <view wx:else class="hot-empty">
+      <view class="hot-empty__text">社区还很安静，来分享你的第一次训练或奶酥龙新造型吧。</view>
+      <button class="btn btn--soft btn--sm" bindtap="goCreate">发布动态</button>
     </view>
-    <view class="r7">
-      <view class="r7__col" wx:for="{{recent}}" wx:key="date">
-        <view class="r7__value f20 {{item.percent ? 'brand' : 't3'}}">{{item.percent ? item.percent + '%' : '·'}}</view>
-        <view class="r7__bar-wrap">
-          <view class="r7__bar {{item.isToday ? 'is-today' : ''}}" style="height: {{item.height}}%"></view>
-        </view>
-        <view class="r7__label f22 {{item.isToday ? 'brand bold' : 't3'}}">{{item.label}}</view>
-      </view>
+
+    <view class="hot-card__foot" wx:if="{{hotPosts.length}}">
+      <button class="btn btn--primary btn--sm hot-card__create" bindtap="goCreate">＋ 发布我的动态</button>
     </view>
   </view>
 
-  <!-- 成长手记入口 -->
-  <view class="journal-cta" bindtap="goJournal">
-    <view class="journal-cta__stamp">📖</view>
-    <view class="flex1">
-      <view class="bold f28">成长手记</view>
-      <view class="f22 t3 mt8">一起走过 {{vm.journal.daysTogether}} 天 · 已记下 {{vm.journal.entryCount}} 个瞬间</view>
+  <!-- 成长手记 + 本周节奏 -->
+  <view class="home-duo">
+    <view class="duo-tile duo-tile--journal" bindtap="goJournal">
+      <view class="duo-tile__icon">📖</view>
+      <view class="duo-tile__kicker">GROWTH JOURNAL</view>
+      <view class="duo-tile__title">成长手记</view>
+      <view class="duo-tile__text">一起走过 {{vm.journal.daysTogether}} 天，记下 {{vm.journal.entryCount}} 个瞬间</view>
+      <view class="duo-tile__link">写一篇 ›</view>
     </view>
-    <view class="journal-cta__arrow">写一篇 ›</view>
+    <view class="duo-tile duo-tile--streak" bindtap="goStats">
+      <view class="duo-tile__icon">🔥</view>
+      <view class="duo-tile__kicker">STREAK</view>
+      <view class="duo-tile__title">连续 {{vm.streak.current}} 天</view>
+      <view class="duo-tile__text">累计打卡 {{vm.streak.totalDays}} 天 · 最佳 {{vm.streak.best}} 天</view>
+      <view class="duo-tile__link">{{vm.streak.checkedToday ? '今日已打卡 ✓' : '今日还未打卡'}}</view>
+    </view>
   </view>
 
   <!-- 每日小贴士 -->
-  <view class="tipcard">
-    <view class="tipcard__icon">{{vm.dailyTip.icon}}</view>
+  <view class="home-tip">
+    <view class="home-tip__icon">{{vm.dailyTip.icon}}</view>
     <view class="flex1">
-      <view class="row">
-        <text class="tag tag--mint">{{vm.dailyTip.tag}}</text>
-        <text class="tipcard__title">{{vm.dailyTip.title}}</text>
-      </view>
-      <view class="tipcard__text">{{vm.dailyTip.text}}</view>
+      <view class="row"><text class="tag tag--mint">{{vm.dailyTip.tag}}</text><text class="home-tip__title">{{vm.dailyTip.title}}</text></view>
+      <view class="home-tip__text">{{vm.dailyTip.text}}</view>
     </view>
   </view>
 
   <!-- 快捷入口 -->
-  <view class="qgrid">
-    <view class="qgrid__item" bindtap="goCheckin">
-      <view class="qgrid__icon qgrid__icon--coral">✅</view>
-      <text class="qgrid__text">打卡</text>
-    </view>
-    <view class="qgrid__item" bindtap="goJournal">
-      <view class="qgrid__icon qgrid__icon--mint">✍️</view>
-      <text class="qgrid__text">手记</text>
-    </view>
-    <view class="qgrid__item" bindtap="goAchieve">
-      <view class="qgrid__icon qgrid__icon--gold">🏆</view>
-      <text class="qgrid__text">成就</text>
-    </view>
-    <view class="qgrid__item" bindtap="goStats">
-      <view class="qgrid__icon qgrid__icon--violet">📊</view>
-      <text class="qgrid__text">统计</text>
-    </view>
+  <view class="home-quick">
+    <view class="home-quick__item" bindtap="goShop"><view class="home-quick__icon home-quick__icon--coral">🛍️</view><text>补给商店</text></view>
+    <view class="home-quick__item" bindtap="goAchieve"><view class="home-quick__icon home-quick__icon--gold">🏆</view><text>成就图鉴</text></view>
+    <view class="home-quick__item" bindtap="goJournal"><view class="home-quick__icon home-quick__icon--violet">✍️</view><text>成长手记</text></view>
+    <view class="home-quick__item" bindtap="goStats"><view class="home-quick__icon home-quick__icon--mint">📊</view><text>运动统计</text></view>
   </view>
 
 </view>

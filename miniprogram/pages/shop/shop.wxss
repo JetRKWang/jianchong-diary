@@ -9,10 +9,10 @@
   padding: 28rpx 20rpx 26rpx 30rpx;
   border-radius: 36rpx;
   background:
-    radial-gradient(circle at 86% 12%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 28%),
-    linear-gradient(138deg, #FFF0D2 0%, #FFE3B0 42%, #FFD0B2 100%);
-  border: 2rpx solid rgba(255, 228, 183, 0.95);
-  box-shadow: 0 14rpx 36rpx rgba(168, 115, 54, 0.14);
+    radial-gradient(circle at 86% 8%, rgba(221, 242, 111, 0.26) 0, rgba(221, 242, 111, 0) 30%),
+    #173E36;
+  border: 2rpx solid rgba(221, 242, 111, 0.16);
+  box-shadow: 0 14rpx 0 rgba(18, 49, 40, 0.15);
 }
 .shop-hero::after {
   content: '';
@@ -22,12 +22,12 @@
   width: 300rpx;
   height: 220rpx;
   border-radius: 50%;
-  background: rgba(255, 250, 230, 0.45);
+  background: rgba(221, 242, 111, 0.06);
 }
 .shop-hero__copy { position: relative; z-index: 2; flex: 1; min-width: 0; padding-right: 4rpx; }
-.shop-hero__eyebrow { font-size: 19rpx; letter-spacing: 2.4rpx; font-weight: 800; color: rgba(123, 75, 30, 0.62); }
-.shop-hero__title { margin-top: 8rpx; font-size: 40rpx; font-weight: 800; color: #4C3020; line-height: 1.25; letter-spacing: 1rpx; }
-.shop-hero__sub { margin-top: 10rpx; font-size: 21rpx; line-height: 1.65; color: rgba(90, 58, 35, 0.74); }
+.shop-hero__eyebrow { font-size: 19rpx; letter-spacing: 2.4rpx; font-weight: 800; color: #DDF26F; }
+.shop-hero__title { margin-top: 8rpx; font-size: 40rpx; font-weight: 900; color: #FFFDF6; line-height: 1.25; letter-spacing: 1rpx; }
+.shop-hero__sub { margin-top: 10rpx; font-size: 21rpx; line-height: 1.65; color: rgba(245, 247, 233, 0.67); }
 .shop-wallet {
   display: inline-flex;
   align-items: center;
@@ -35,11 +35,12 @@
   margin-top: 18rpx;
   padding: 10rpx 20rpx;
   border-radius: 22rpx;
-  background: rgba(255, 255, 255, 0.6);
-  border: 2rpx solid rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.09);
+  border: 2rpx solid rgba(255, 255, 255, 0.11);
 }
-.shop-wallet__label { font-size: 20rpx; color: #8B633B; }
+.shop-wallet__label { font-size: 20rpx; color: rgba(245, 247, 233, 0.64); }
 .shop-wallet__num { font-size: 35rpx; }
+.shop-wallet .coin { color: #DDF26F; }
 .shop-hero__stage {
   position: relative;
   z-index: 3;
@@ -56,7 +57,7 @@
   width: 226rpx;
   height: 226rpx;
   border-radius: 50%;
-  background: rgba(255, 250, 230, 0.55);
+  background: rgba(221, 242, 111, 0.12);
 }
 .shop-hero__pet { position: relative; z-index: 2; }
 .shop-hero__trial {
@@ -65,8 +66,8 @@
   margin-top: -16rpx;
   padding: 6rpx 16rpx;
   border-radius: 20rpx;
-  background: rgba(255, 255, 255, 0.72);
-  color: #8C6541;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(245, 247, 233, 0.8);
   font-size: 19rpx;
   white-space: nowrap;
 }
@@ -78,8 +79,8 @@
   margin-bottom: 18rpx;
   padding: 8rpx;
   border-radius: 34rpx;
-  background: rgba(255, 255, 255, 0.78);
-  border: 2rpx solid #F3E7DA;
+  background: #E7E1D4;
+  border: none;
   box-shadow: var(--shadow-soft);
 }
 .cats__item {
@@ -88,16 +89,16 @@
   height: 64rpx;
   line-height: 64rpx;
   border-radius: 27rpx;
-  color: #8D7B6C;
+  color: #6D7B70;
   font-size: 26rpx;
   font-weight: 600;
   transition: all 0.15s ease;
 }
 .cats__item.is-on {
-  background: linear-gradient(135deg, #FF8B63, #FF5E3F);
-  color: #FFFFFF;
+  background: #173E36;
+  color: #DDF26F;
   font-weight: 800;
-  box-shadow: 0 8rpx 18rpx rgba(255, 107, 74, 0.23);
+  box-shadow: 0 4rpx 12rpx rgba(20, 51, 42, 0.18);
 }
 
 .shop-note {
@@ -107,8 +108,8 @@
   margin-bottom: 20rpx;
   padding: 16rpx 22rpx;
   border-radius: 20rpx;
-  background: #FFF4DD;
-  color: #8B6A30;
+  background: #FFF0D0;
+  color: #80602D;
   font-size: 22rpx;
   line-height: 1.65;
 }

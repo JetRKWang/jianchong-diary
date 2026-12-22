@@ -1,0 +1,94 @@
+<!-- components/post-card —— 社区动态卡片（健身话题 + 奶酥龙快照 + 互动） -->
+<view class="pc">
+  <view class="pc__head">
+    <view class="pc__author" bindtap="onAuthor">
+      <view class="pc__avatar" style="background: {{post.author.avatarMeta.bg}}">{{post.author.avatarMeta.emoji}}</view>
+      <view class="pc__author-info">
+        <view class="pc__author-name">{{post.author.nickName}}</view>
+        <view class="pc__time">{{post.timeLabel}} · {{post.author.bio ? post.author.bio : '正在认真生活'}}</view>
+      </view>
+    </view>
+    <view
+      wx:if="{{showFollow && !post.isMine}}"
+      class="pc__follow {{post.isFollowing ? 'is-following' : ''}}"
+      catchtap="onFollow"
+    >{{post.isFollowing ? '已关注' : '+ 关注'}}</view>
+  </view>
+
+  <view class="pc__topic" style="color: {{post.topic.color}}; background: {{post.topic.bg}}" bindtap="onOpen">
+    <text class="pc__topic-icon">{{post.topic.icon}}</text>
+    <text># {{post.topic.name}}</text>
+  </view>
+
+  <view class="pc__content" bindtap="onOpen">{{post.content}}</view>
+
+  <view class="pc__images pc__images--{{post.images.length}}" wx:if="{{post.images.length}}">
+    <image
+      wx:for="{{post.images}}"
+      wx:key="*this"
+      class="pc__image"
+      src="{{item}}"
+      mode="aspectFill"
+      data-current="{{item}}"
+      data-urls="{{post.images}}"
+      catchtap="onPreviewImage"
+    />
+  </view>
+
+  <!-- 2D 奶酥龙快照 -->
+  <view class="pc__pet" wx:if="{{post.pet}}" bindtap="onOpen">
+    <view class="pc__pet-art">
+      <pet-view
+        stage-key="{{post.pet.stageKey}}"
+        egg-id="{{post.pet.eggId}}"
+        mood="{{post.pet.mood}}"
+        hunger="80"
+        size="xs"
+        animate="{{false}}"
+        hat="{{post.pet.hat}}"
+        coat="{{post.pet.coat}}"
+        shoes="{{post.pet.shoes}}"
+        accessory="{{post.pet.accessory}}"
+      />
+    </view>
+    <view class="pc__pet-info">
+      <view class="pc__pet-kicker">🐾 带着奶酥龙来分享</view>
+      <view class="pc__pet-name">{{post.pet.name}}<text class="pc__pet-stage">{{petStageName}} · Lv.{{post.pet.level}}</text></view>
+      <view class="pc__pet-title">{{petStageTitle}}</view>
+    </view>
+  </view>
+
+  <!-- 今日训练快照 -->
+  <view class="pc__workout" wx:if="{{post.workout}}" bindtap="onOpen">
+    <view class="pc__workout-top">
+      <view class="pc__workout-icon">⚡</view>
+      <view class="flex1">
+        <view class="pc__workout-title">{{post.workout.title}}</view>
+        <view class="pc__workout-meta">完成 {{post.workout.doneCount}} 项 · {{post.workout.minutes}} 分钟</view>
+      </view>
+      <view class="pc__workout-tag">训练打卡</view>
+    </view>
+    <view class="pc__workout-items" wx:if="{{post.workout.items.length}}">
+      <text class="pc__workout-item" wx:for="{{post.workout.items}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="pc__actions">
+    <view class="pc__action {{post.liked ? 'is-heart' : ''}}" catchtap="onLike">
+      <text class="pc__action-glyph">{{post.liked ? '♥' : '♡'}}</text>
+      <text>{{post.likeCount || '点赞'}}</text>
+    </view>
+    <view class="pc__action" catchtap="onComment">
+      <text class="pc__action-glyph">💬</text>
+      <text>{{post.commentCount || '评论'}}</text>
+    </view>
+    <view class="pc__action {{post.favorited ? 'is-star' : ''}}" catchtap="onFavorite">
+      <text class="pc__action-glyph">{{post.favorited ? '★' : '☆'}}</text>
+      <text>{{post.favoriteCount || '收藏'}}</text>
+    </view>
+    <button class="pc__action pc__action--share" open-type="share" data-id="{{post.id}}">
+      <text class="pc__action-glyph">↗</text>
+      <text>转发</text>
+    </button>
+  </view>
+</view>

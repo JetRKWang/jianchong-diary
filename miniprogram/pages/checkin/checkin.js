@@ -115,8 +115,8 @@ Page({
 
   onUndo(e) {
     const uid = e.currentTarget.dataset.uid;
-    store.undoTask(uid);
-    util.toast('已撤销');
+    const r = store.undoTask(uid);
+    util.toast(r.ok ? '已撤销' : (r.msg || '这条不需要撤销'));
     this.refresh();
   },
 
