@@ -1,8 +1,17 @@
 <!-- pages/checkin/checkin.wxml —— 打卡页 -->
 <view class="page" wx:if="{{vm}}">
 
+  <view class="ck-head">
+    <view class="flex1">
+      <view class="section-kicker">DAILY CHECK-IN</view>
+      <view class="ck-head__title">今天也要动一动</view>
+      <view class="ck-head__sub">完成一项就算数，{{vm.pet.name}}在看着你发光。</view>
+    </view>
+    <view class="ck-head__badge">💪</view>
+  </view>
+
   <!-- 今日总览 -->
-  <view class="card card--tight sum">
+  <view class="card card--tight sum checkin-sum">
     <view class="sum__cell">
       <view class="sum__num brand">{{coinEarned}}</view>
       <view class="sum__label f22 t3">今日金币</view>

@@ -3,10 +3,10 @@ Component({
   data: {
     selected: 0,
     list: [
-      { pagePath: '/pages/index/index', text: '首页', icon: '🏠' },
-      { pagePath: '/pages/plan/plan', text: '计划', icon: '📋' },
-      { pagePath: '/pages/pet/pet', text: '宠物屋', icon: '🐾' },
-      { pagePath: '/pages/shop/shop', text: '商店', icon: '🛍️' }
+      { pagePath: '/pages/index/index', text: '首页', icon: '/assets/tabbar/home.png', iconOn: '/assets/tabbar/home-on.png' },
+      { pagePath: '/pages/plan/plan', text: '计划', icon: '/assets/tabbar/plan.png', iconOn: '/assets/tabbar/plan-on.png' },
+      { pagePath: '/pages/pet/pet', text: '宠物屋', icon: '/assets/tabbar/pet.png', iconOn: '/assets/tabbar/pet-on.png' },
+      { pagePath: '/pages/shop/shop', text: '商店', icon: '/assets/tabbar/shop.png', iconOn: '/assets/tabbar/shop-on.png' }
     ]
   },
 

@@ -1,20 +1,23 @@
-/* custom-tab-bar/index.wxss */
+/* custom-tab-bar/index.wxss —— 奶咖色胶囊导航 */
 .tb {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 900;
-  background: #FFFFFF;
-  border-top: 2rpx solid #F0F1F5;
-  box-shadow: 0 -6rpx 24rpx rgba(31, 35, 41, 0.04);
+  background: rgba(255, 253, 249, 0.97);
+  border-top: 2rpx solid #F3EAE0;
+  box-shadow: 0 -8rpx 28rpx rgba(113, 79, 49, 0.06);
 }
 .tb__inner {
   display: flex;
-  height: 104rpx;
+  height: 112rpx;
+  padding: 0 18rpx;
+  box-sizing: border-box;
 }
 .tb__safe {
   height: env(safe-area-inset-bottom);
+  background: rgba(255, 253, 249, 0.97);
 }
 .tb__item {
   flex: 1;
@@ -27,43 +30,35 @@
   transition: transform 0.12s ease;
 }
 .tb__item:active { transform: scale(0.94); }
+.tb__icon-wrap {
+  width: 76rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30rpx;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
 .tb__icon {
-  font-size: 40rpx;
-  line-height: 1;
-  opacity: 0.42;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  width: 48rpx;
+  height: 48rpx;
+  display: block;
+  transition: transform 0.18s ease;
 }
 .tb__text {
-  font-size: 20rpx;
-  color: #9AA0A8;
+  font-size: 21rpx;
+  color: #A89A8D;
   font-weight: 500;
+  line-height: 1.2;
   transition: color 0.15s ease;
 }
+.tb__item.is-on .tb__icon-wrap {
+  background: #FFF0E9;
+}
 .tb__item.is-on .tb__icon {
-  opacity: 1;
-  transform: translateY(-2rpx);
+  transform: translateY(-2rpx) scale(1.06);
 }
 .tb__item.is-on .tb__text {
   color: #FF6B4A;
   font-weight: 700;
-}
-.tb__item.is-on::after {
-  content: '';
-  position: absolute;
-  top: 4rpx;
-  width: 56rpx;
-  height: 56rpx;
-  border-radius: 50%;
-  background: rgba(255, 107, 74, 0.1);
-  z-index: -1;
-}
-.tb__dot {
-  position: absolute;
-  top: 16rpx;
-  right: 32rpx;
-  width: 14rpx;
-  height: 14rpx;
-  border-radius: 50%;
-  background: #FF4D4F;
-  border: 3rpx solid #FFFFFF;
 }

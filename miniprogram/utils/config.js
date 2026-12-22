@@ -1,7 +1,7 @@
 // utils/config.js —— 全局配置表（策划数值都收在这里，改数值不用动逻辑）
 
 const APP_NAME = '健宠日记';
-const SLOGAN = '每天练一练，把它养大';
+const SLOGAN = '每天动一动，陪它慢慢长大';
 
 /* ============ 宠物形态（6 段成长线）—— 奶酥龙 ============ */
 /* c1 / c2 / tint 与 components/pet-view 的 CSS 变量保持一致，改这里要同步改组件 */
@@ -9,6 +9,8 @@ const STAGES = [
   {
     key: 'egg',
     name: '蛋',
+    title: '梦里的第一声哈欠',
+    trait: '等待破壳',
     minLevel: 1,
     emoji: '🥚',
     c1: '#FFF0C9',
@@ -19,6 +21,8 @@ const STAGES = [
   {
     key: 'baby',
     name: '幼体',
+    title: '奶香味的初次见面',
+    trait: '好奇心 +100',
     minLevel: 3,
     emoji: '🐣',
     c1: '#FFF0A8',
@@ -29,6 +33,8 @@ const STAGES = [
   {
     key: 'adult',
     name: '成体',
+    title: '会举哑铃的小龙',
+    trait: '你最可靠的运动搭子',
     minLevel: 6,
     emoji: '🐲',
     c1: '#FFE28A',
@@ -39,6 +45,8 @@ const STAGES = [
   {
     key: 'advance',
     name: '进阶体',
+    title: '迎风张开翅膀',
+    trait: '能量满格',
     minLevel: 11,
     emoji: '🐉',
     c1: '#FFD97A',
@@ -49,6 +57,8 @@ const STAGES = [
   {
     key: 'ultimate',
     name: '终极体',
+    title: '闪闪发光的自律家',
+    trait: '能量光环常驻',
     minLevel: 17,
     emoji: '✨',
     c1: '#FFCB52',
@@ -59,6 +69,8 @@ const STAGES = [
   {
     key: 'legend',
     name: '传说体',
+    title: '传说，是每天练出来的',
+    trait: '鎏金守护',
     minLevel: 26,
     emoji: '👑',
     c1: '#FFD98A',
@@ -92,7 +104,21 @@ const TASK_LIBRARY = [
   { id: 'run5k', name: '跑 5 公里', icon: '🏃', unit: '公里', target: 5, difficulty: 'hard' },
   { id: 'hiit20', name: 'HIIT 20 分钟', icon: '🔥', unit: '分钟', target: 20, difficulty: 'hard' },
   { id: 'swim30', name: '游泳 30 分钟', icon: '🏊', unit: '分钟', target: 30, difficulty: 'hard' },
-  { id: 'climb', name: '爬楼梯 15 层', icon: '🪜', unit: '层', target: 15, difficulty: 'normal' }
+  { id: 'climb', name: '爬楼梯 15 层', icon: '🪜', unit: '层', target: 15, difficulty: 'normal' },
+  { id: 'wallstand10', name: '靠墙站立 10 分钟', icon: '🧍', unit: '分钟', target: 10, difficulty: 'easy' },
+  { id: 'neck8', name: '肩颈舒展 8 分钟', icon: '💆', unit: '分钟', target: 8, difficulty: 'easy' },
+  { id: 'glute15', name: '臀桥 15 个', icon: '🦵', unit: '个', target: 15, difficulty: 'easy' },
+  { id: 'highknee30', name: '高抬腿 30 秒', icon: '🏃', unit: '秒', target: 30, difficulty: 'easy' },
+  { id: 'wallpush12', name: '靠墙俯卧撑 12 个', icon: '🙌', unit: '个', target: 12, difficulty: 'easy' },
+  { id: 'baduanjin12', name: '八段锦 12 分钟', icon: '🍃', unit: '分钟', target: 12, difficulty: 'easy' },
+  { id: 'dance15', name: '有氧舞蹈 15 分钟', icon: '💃', unit: '分钟', target: 15, difficulty: 'easy' },
+  { id: 'walk20', name: '快走 20 分钟', icon: '🚶‍♀️', unit: '分钟', target: 20, difficulty: 'normal' },
+  { id: 'cycle20', name: '骑行 20 分钟', icon: '🚴', unit: '分钟', target: 20, difficulty: 'normal' },
+  { id: 'yoga20', name: '舒缓瑜伽 20 分钟', icon: '🧘‍♀️', unit: '分钟', target: 20, difficulty: 'normal' },
+  { id: 'stairs10', name: '登阶 10 分钟', icon: '🪜', unit: '分钟', target: 10, difficulty: 'normal' },
+  { id: 'badminton30', name: '羽毛球 30 分钟', icon: '🏸', unit: '分钟', target: 30, difficulty: 'normal' },
+  { id: 'plank120', name: '平板支撑 120 秒', icon: '🧘', unit: '秒', target: 120, difficulty: 'hard' },
+  { id: 'longwalk90', name: '周末长距离徒步 90 分钟', icon: '🥾', unit: '分钟', target: 90, difficulty: 'hard' }
 ];
 
 /* ============ 计划模板 ============ */
@@ -182,6 +208,40 @@ const PLAN_TEMPLATES = [
       6: ['jump30'],
       7: ['stretch10']
     }
+  },
+  {
+    id: 'desk',
+    name: '办公室舒展',
+    icon: '🪴',
+    weeks: 3,
+    tag: '久坐友好',
+    desc: '每天 8–15 分钟，松开肩颈和髋部，给久坐的身体喘口气。',
+    days: {
+      1: ['neck8', 'wallstand10', 'stretch10'],
+      2: ['walk6000', 'baduanjin12'],
+      3: ['glute15', 'neck8', 'plank60'],
+      4: ['wallstand10', 'stretch10'],
+      5: ['wallpush12', 'highknee30', 'baduanjin12'],
+      6: ['walk8000', 'yoga20'],
+      7: ['stretch10', 'neck8']
+    }
+  },
+  {
+    id: 'weekend',
+    name: '周末活力派',
+    icon: '🏕️',
+    weeks: 4,
+    tag: '周末加量',
+    desc: '工作日轻量活动，周末去户外撒欢；会休息，也会尽兴。',
+    days: {
+      1: ['walk6000', 'neck8'],
+      2: ['stretch10'],
+      3: ['walk8000', 'plank60'],
+      4: ['cycle20'],
+      5: ['walk6000', 'baduanjin12'],
+      6: ['badminton30', 'stretch10'],
+      7: ['longwalk90', 'yoga20']
+    }
   }
 ];
 
@@ -196,7 +256,15 @@ const FOODS = [
   { id: 'f_bagel', name: '全麦贝果', icon: '🥯', price: 45, hunger: 40, mood: 8, rarity: 'R', desc: '碳水让人快乐。' },
   { id: 'f_protein', name: '蛋白粉', icon: '🥛', price: 60, hunger: 50, mood: 6, rarity: 'SR', desc: '一勺下去，肌肉在长。' },
   { id: 'f_seafood', name: '海鲜大餐', icon: '🦞', price: 120, hunger: 80, mood: 10, rarity: 'SR', desc: '它这辈子第一次吃到龙虾。' },
-  { id: 'f_cake', name: '生日蛋糕', icon: '🎂', price: 200, hunger: 100, mood: 30, rarity: 'SSR', desc: '只有生日或大突破才值得开一次。' }
+  { id: 'f_cake', name: '生日蛋糕', icon: '🎂', price: 200, hunger: 100, mood: 30, rarity: 'SSR', desc: '只有生日或大突破才值得开一次。' },
+  { id: 'f_banana', name: '元气香蕉', icon: '🍌', price: 18, hunger: 14, mood: 3, rarity: 'N', desc: '运动前的小补给，剥开就能吃。' },
+  { id: 'f_oat', name: '燕麦酸奶杯', icon: '🥣', price: 26, hunger: 18, mood: 4, rarity: 'N', desc: '燕麦、酸奶和一点莓果，清爽又顶饱。' },
+  { id: 'f_nuts', name: '每日坚果', icon: '🥜', price: 32, hunger: 22, mood: 4, rarity: 'N', desc: '一小把优质脂肪，香得它直眨眼。' },
+  { id: 'f_milk', name: '暖呼呼牛奶', icon: '🍼', price: 28, hunger: 18, mood: 8, rarity: 'R', desc: '训练后来一杯，暖胃又安神。' },
+  { id: 'f_berries', name: '莓果酸奶', icon: '🍓', price: 38, hunger: 20, mood: 12, rarity: 'R', desc: '酸酸甜甜，是它最爱的下午茶。' },
+  { id: 'f_bento', name: '元气便当', icon: '🍱', price: 55, hunger: 42, mood: 9, rarity: 'R', desc: '有菜有肉有主食，好好吃饭才有力气练。' },
+  { id: 'f_noodle', name: '番茄牛肉面', icon: '🍜', price: 65, hunger: 48, mood: 12, rarity: 'R', desc: '热腾腾的一大碗，疲惫都被治愈了。' },
+  { id: 'f_salmon', name: '香煎三文鱼', icon: '🐟', price: 70, hunger: 45, mood: 10, rarity: 'SR', desc: '外酥里嫩，补充蛋白质和好心情。' }
 ];
 
 /* ============ 服饰（纯外观 + 少量属性） ============ */
@@ -219,14 +287,24 @@ const CLOTHES = [
   { id: 'c_sunglass', name: '运动墨镜', icon: '🕶️', slot: 'accessory', price: 520, rarity: 'SR', coinBonus: 0.1, moodBonus: 15, desc: '跑在路上，谁都不认识你。' },
   { id: 'c_watch', name: '运动手表', icon: '⌚', slot: 'accessory', price: 660, rarity: 'SR', coinBonus: 0.12, moodBonus: 15, desc: '心率一超标就开始震。' },
   { id: 'c_belt', name: '冠军腰带', icon: '🏅', slot: 'accessory', price: 1200, rarity: 'SSR', coinBonus: 0.15, moodBonus: 25, desc: '给坚持满一个季度的人。' },
-  { id: 'c_space', name: '太空训练服', icon: '🚀', slot: 'coat', price: 1500, rarity: 'SSR', coinBonus: 0.15, moodBonus: 30, desc: '它说想去月球跑一次。' }
+  { id: 'c_space', name: '太空训练服', icon: '🚀', slot: 'coat', price: 1500, rarity: 'SSR', coinBonus: 0.15, moodBonus: 30, desc: '它说想去月球跑一次。' },
+  { id: 'c_beanie', name: '云朵针织帽', icon: '🧶', slot: 'hat', price: 160, rarity: 'N', coinBonus: 0, moodBonus: 6, desc: '软乎乎的云朵针织帽，冬天晨练也不怕风。' },
+  { id: 'c_scarf', name: '元气围巾', icon: '🧣', slot: 'accessory', price: 200, rarity: 'N', coinBonus: 0, moodBonus: 8, desc: '把暖意围在脖子上，出门更有精神。' },
+  { id: 'c_boots', name: '小雨靴', icon: '🥾', slot: 'shoes', price: 240, rarity: 'N', coinBonus: 0.03, moodBonus: 9, desc: '踩水坑专用，防滑又亮眼。' },
+  { id: 'c_glasses', name: '圆框眼镜', icon: '👓', slot: 'accessory', price: 280, rarity: 'R', coinBonus: 0.04, moodBonus: 10, desc: '斯文一点，也更像认真训练的小教练。' },
+  { id: 'c_beret', name: '奶油贝雷帽', icon: '🎨', slot: 'hat', price: 320, rarity: 'R', coinBonus: 0.04, moodBonus: 10, desc: '奶油色画家帽，随手一戴就有艺术气息。' },
+  { id: 'c_hoodie', name: '晨跑连帽卫衣', icon: '🧥', slot: 'coat', price: 380, rarity: 'R', coinBonus: 0.06, moodBonus: 12, desc: '宽松落肩设计，晨跑热身刚刚好。' },
+  { id: 'c_raincoat', name: '薄荷雨衣', icon: '🌂', slot: 'coat', price: 420, rarity: 'R', coinBonus: 0.07, moodBonus: 12, desc: '忽然下雨也不怕，轻薄透气的小雨衣。' },
+  { id: 'c_backpack', name: '补水小背包', icon: '🎒', slot: 'accessory', price: 460, rarity: 'SR', coinBonus: 0.1, moodBonus: 14, desc: '斜挎小水壶，运动时别忘了及时补水。' }
 ];
 
 /* 每月上新的限定款（示例，按自然月轮换） */
 const LIMITEDS = [
   { id: 'l_newyear', name: '限定·新春斗篷', icon: '🧧', slot: 'coat', price: 888, rarity: 'SSR', coinBonus: 0.15, moodBonus: 30, limited: true, desc: '新春限定，红色显白。' },
   { id: 'l_summer', name: '限定·夏日草帽', icon: '👒', slot: 'hat', price: 888, rarity: 'SSR', coinBonus: 0.15, moodBonus: 30, limited: true, desc: '夏日限定，带上就去海边。' },
-  { id: 'l_crown', name: '限定·王者皇冠', icon: '👑', slot: 'hat', price: 1888, rarity: 'SSR', coinBonus: 0.15, moodBonus: 40, limited: true, desc: '只有连续打卡 30 天的人配得上。' }
+  { id: 'l_crown', name: '限定·王者皇冠', icon: '👑', slot: 'hat', price: 1888, rarity: 'SSR', coinBonus: 0.15, moodBonus: 40, limited: true, desc: '只有连续打卡 30 天的人配得上。' },
+  { id: 'l_autumn', name: '限定·枫叶小披肩', icon: '🍁', slot: 'coat', price: 988, rarity: 'SSR', coinBonus: 0.15, moodBonus: 30, limited: true, desc: '秋日限定，把整片枫林披在肩上。' },
+  { id: 'l_cloud', name: '限定·云端睡衣', icon: '☁️', slot: 'coat', price: 788, rarity: 'SSR', coinBonus: 0.12, moodBonus: 25, limited: true, desc: '把软绵绵的云朵穿在身上，梦里也在长高。' }
 ];
 
 const RARITY = {
@@ -250,12 +328,21 @@ const ACHIEVEMENTS = [
   { id: 'a_min500', name: '五百分钟', icon: '⏱️', desc: '累计运动时长达到 500 分钟', cond: function (c) { return c.totalMinutes >= 500; } },
   { id: 'a_feed20', name: '饲养员', icon: '🍚', desc: '累计喂食 20 次', cond: function (c) { return c.feedCount >= 20; } },
   { id: 'a_wardrobe5', name: '衣柜初成', icon: '👗', desc: '拥有 5 件服饰', cond: function (c) { return c.clothesCount >= 5; } },
-  { id: 'a_wardrobe12', name: '穿搭达人', icon: '💃', desc: '集齐 12 件服饰', cond: function (c) { return c.clothesCount >= 12; } },
+  { id: 'a_wardrobe12', name: '穿搭达人', icon: '💃', desc: '拥有 12 件服饰', cond: function (c) { return c.clothesCount >= 12; } },
   { id: 'a_lv10', name: '十级健宠', icon: '🌟', desc: '宠物达到 Lv.10', cond: function (c) { return c.level >= 10; } },
   { id: 'a_lv26', name: '传说降临', icon: '🐉', desc: '把宠物养到传说体（Lv.26）', cond: function (c) { return c.level >= 26; } },
   { id: 'a_rich', name: '小有积蓄', icon: '💰', desc: '累计赚取 2000 金币', cond: function (c) { return c.totalEarned >= 2000; } },
   { id: 'a_perfect', name: '全勤一天', icon: '✅', desc: '同一天完成全部健身任务', cond: function (c) { return c.perfectDays >= 1; } },
-  { id: 'a_perfect7', name: '全勤七次', icon: '📅', desc: '累计 7 天完成全部任务', cond: function (c) { return c.perfectDays >= 7; } }
+  { id: 'a_perfect7', name: '全勤七次', icon: '📅', desc: '累计 7 天完成全部任务', cond: function (c) { return c.perfectDays >= 7; } },
+  { id: 'a_streak14', name: '半月之约', icon: '🌙', desc: '连续打卡 14 天', cond: function (c) { return c.bestStreak >= 14; } },
+  { id: 'a_task200', name: '两百次坚持', icon: '🧗', desc: '累计完成 200 个健身任务', cond: function (c) { return c.totalTasks >= 200; } },
+  { id: 'a_min1000', name: '千分钟旅程', icon: '🧭', desc: '累计运动时长达到 1000 分钟', cond: function (c) { return c.totalMinutes >= 1000; } },
+  { id: 'a_feed50', name: '金牌饲养员', icon: '🥣', desc: '累计喂食 50 次', cond: function (c) { return c.feedCount >= 50; } },
+  { id: 'a_touch100', name: '最佳拍档', icon: '💞', desc: '累计抚摸宠物 100 次', cond: function (c) { return (c.touchCount || 0) >= 100; } },
+  { id: 'a_wardrobe20', name: '百变衣橱', icon: '🎀', desc: '拥有 20 件服饰', cond: function (c) { return c.clothesCount >= 20; } },
+  { id: 'a_journal1', name: '落笔成篇', icon: '✍️', desc: '写下第一篇自己的成长手记', cond: function (c) { return (c.noteCount || 0) >= 1; } },
+  { id: 'a_journal10', name: '手记珍藏', icon: '📖', desc: '写下 10 篇自己的成长手记', cond: function (c) { return (c.noteCount || 0) >= 10; } },
+  { id: 'a_care7', name: '七日陪伴', icon: '🏡', desc: '累计 7 天完成今日陪伴清单', cond: function (c) { return (c.careDays || 0) >= 7; } }
 ];
 
 /* ============ 每次打卡结算的附加奖励 ============ */
@@ -270,8 +357,54 @@ const REWARD = {
   feedMoodGain: 3, // 每次喂食心情
   touchMoodGain: 1, // 抚摸心情
   touchCooldown: 3000, // 抚摸冷却（毫秒）
-  starvingCoinRate: 0.5 // 饱食度为 0 时金币减半
+  starvingCoinRate: 0.5, // 饱食度为 0 时金币减半
+  dailyCareCoin: 15, // 今日陪伴清单全部完成
+  dailyCareExp: 20
 };
+
+/* ============ 今日陪伴清单（只记录当天的温柔小事） ============ */
+const CARE_ITEMS = [
+  { key: 'checkin', icon: '🏃', title: '动一动', hint: '完成 1 次训练' },
+  { key: 'feed', icon: '🍙', title: '喂一喂', hint: '喂食 1 次' },
+  { key: 'touch', icon: '🤚', title: '摸摸它', hint: '和它互动 1 次' }
+];
+
+/* ============ 每日养宠 / 运动小贴士（按日期轮换） ============ */
+const TIPS = [
+  { tag: '热身', icon: '🌤️', title: '先热身再开练', text: '花 5 分钟活动肩、髋和脚踝，让身体慢慢进入状态，再开始正式训练。' },
+  { tag: '补水', icon: '💧', title: '别等口渴才喝水', text: '运动前、中、后都可以小口喝水；出汗多时，记得少量多次补充。' },
+  { tag: '久坐', icon: '🪑', title: '给身体一个起身信号', text: '每坐 40–60 分钟就站起来走两分钟，伸个懒腰，肩颈会轻松很多。' },
+  { tag: '恢复', icon: '🌿', title: '练完也值得被认真对待', text: '用 8–10 分钟做轻柔拉伸，呼吸放慢。今天的恢复，是明天的状态。' },
+  { tag: '睡眠', icon: '🌙', title: '睡好也是在训练', text: '尽量固定入睡时间，睡前一小时少刷手机。休息好了，奶酥龙也会更有精神。' },
+  { tag: '喂养', icon: '🍚', title: '饱食度别长期见底', text: '当奶酥龙饱食度低于 30，它会变得蔫蔫的。记得常备一点饭团或酸奶杯。' },
+  { tag: '心态', icon: '🫶', title: '断签不是失败', text: '连击会停，但等级和金币都在。回来完成一个小任务，你和它的故事就还在继续。' },
+  { tag: '力量', icon: '💪', title: '同一肌群隔天练', text: '力量训练后给肌肉 24–48 小时恢复。今天练腿，明天可以换成散步或上肢。' },
+  { tag: '体态', icon: '🧍', title: '走路时抬头松肩', text: '想象头顶有一根轻轻的线把你向上提，肩膀放松，步子自然就会轻快。' },
+  { tag: '新手', icon: '🌱', title: '从「简单」开始不丢人', text: '先选能轻松完成的难度，让身体习惯运动节奏，再一点点加量。' },
+  { tag: '安全', icon: '🚿', title: '大汗后先缓一缓', text: '高强度运动后先慢走、拉伸，等呼吸和心率平稳，再用温水洗澡。' },
+  { tag: '陪伴', icon: '🐾', title: '摸摸它，也是在照顾自己', text: '每天摸摸奶酥龙、写一句手记，给忙碌的一天留一个柔软的句点。' },
+  { tag: '计划', icon: '🗓️', title: '计划可以随时换', text: '计划页有 7 套模板。今天状态一般，就换成低压力的「习惯养成」也没关系。' },
+  { tag: '户外', icon: '🏕️', title: '周末去有风的地方', text: '快走、骑行或羽毛球都可以。把运动变成想做的事，比逼自己更容易坚持。' },
+  { tag: '饮食', icon: '🥗', title: '每餐都加一点蛋白质', text: '鸡蛋、牛奶、鱼、豆制品轮换着吃。好好吃饭，才有力气把日子过得闪闪发光。' },
+  { tag: '心情', icon: '✨', title: '别用运动惩罚自己', text: '运动是给身体的礼物，不是吃多了的惩罚。今天动 5 分钟，也值得被肯定。' }
+];
+
+/* ============ 成长手记：心情与每日提问 ============ */
+const JOURNAL_MOODS = [
+  { key: 'sunny', label: '元气满满', icon: '☀️', color: '#D58A15', bg: '#FFF4D7' },
+  { key: 'calm', label: '平静松弛', icon: '🍃', color: '#188E82', bg: '#E8FAF6' },
+  { key: 'miss', label: '有点想它', icon: '💌', color: '#D85A4C', bg: '#FFF0EC' },
+  { key: 'tired', label: '今天有点累', icon: '🌙', color: '#6657B8', bg: '#F0EDFF' }
+];
+
+const JOURNAL_PROMPTS = [
+  '今天完成了哪件让自己骄傲的小事？',
+  '今天有没有一个瞬间，让你觉得「动起来真好」？',
+  '奶酥龙今天做了什么，让你忍不住笑出来？',
+  '如果给今天的自己一个拥抱，你想说什么？',
+  '明天想和奶酥龙一起完成什么？',
+  '用三个词形容今天的状态吧。'
+];
 
 /* ============ 初始存档 ============ */
 const INITIAL = {
@@ -282,7 +415,7 @@ const INITIAL = {
 };
 
 const STORAGE_KEY = 'jianchong_diary_state_v1';
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 module.exports = {
   APP_NAME,
@@ -299,6 +432,10 @@ module.exports = {
   RARITY,
   ACHIEVEMENTS,
   REWARD,
+  CARE_ITEMS,
+  TIPS,
+  JOURNAL_MOODS,
+  JOURNAL_PROMPTS,
   INITIAL,
   STORAGE_KEY,
   SCHEMA_VERSION

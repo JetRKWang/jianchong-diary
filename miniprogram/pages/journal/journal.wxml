@@ -1,0 +1,125 @@
+<!-- pages/journal/journal.wxml —— 成长手记 -->
+<view class="page journal-page" wx:if="{{vm}}">
+
+  <!-- 手记封面 -->
+  <view class="jhero">
+    <view class="jhero__copy">
+      <view class="jhero__eyebrow">GROWTH JOURNAL</view>
+      <view class="jhero__title">成长手记</view>
+      <view class="jhero__sub">和{{vm.pet.name}}一起走过 {{vm.journal.daysTogether}} 天，把认真生活的瞬间留在这里。</view>
+      <view class="jhero__stats">
+        <view class="jhero__stat"><text class="jhero__num">{{vm.journal.entryCount}}</text><text class="jhero__unit">条记录</text></view>
+        <view class="jhero__sep"></view>
+        <view class="jhero__stat"><text class="jhero__num">{{vm.journal.noteCount}}</text><text class="jhero__unit">篇手写</text></view>
+        <view class="jhero__sep"></view>
+        <view class="jhero__stat"><text class="jhero__num">{{weekNotes}}</text><text class="jhero__unit">本周</text></view>
+      </view>
+    </view>
+    <view class="jhero__pet" bindtap="goPet">
+      <view class="jhero__pet-halo"></view>
+      <pet-view
+        class="jhero__pet-view"
+        stage-key="{{vm.pet.stageKey}}"
+        egg-id="{{vm.pet.eggId}}"
+        mood="{{vm.pet.mood}}"
+        hunger="{{vm.pet.hunger}}"
+        size="sm"
+        hat="{{vm.pet.hat}}"
+        coat="{{vm.pet.coat}}"
+        shoes="{{vm.pet.shoes}}"
+        accessory="{{vm.pet.accessory}}"
+      />
+    </view>
+    <view class="jhero__tape"></view>
+  </view>
+
+  <!-- 写一篇 -->
+  <view class="card jcomposer">
+    <view class="jcomposer__head">
+      <view>
+        <view class="section-kicker">TODAY'S NOTE</view>
+        <view class="card__title mt8">今天想记点什么？</view>
+      </view>
+      <view class="jcomposer__today" wx:if="{{todayNotes}}">今日已写 {{todayNotes}} 篇</view>
+      <view class="jcomposer__today jcomposer__today--empty" wx:else>今天还没写</view>
+    </view>
+
+    <view class="jprompt" bindtap="onNextPrompt">
+      <text class="jprompt__mark">“</text>
+      <text class="jprompt__text">{{prompt}}</text>
+      <text class="jprompt__next">换一个 ↻</text>
+    </view>
+
+    <view class="jmoods">
+      <view
+        class="jmood {{moodKey === item.key ? 'is-on' : ''}}"
+        style="{{moodKey === item.key ? 'background:' + item.bg + '; border-color:' + item.color + '; color:' + item.color : ''}}"
+        wx:for="{{moods}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onPickMood"
+      >
+        <text class="jmood__icon">{{item.icon}}</text>
+        <text class="jmood__label">{{item.label}}</text>
+      </view>
+    </view>
+
+    <view class="jinput-wrap">
+      <textarea
+        class="jinput"
+        value="{{content}}"
+        maxlength="120"
+        placeholder="{{prompt}}"
+        placeholder-class="jinput__ph"
+        auto-height="{{true}}"
+        disable-default-padding="{{true}}"
+        bindinput="onInput"
+      ></textarea>
+      <view class="jinput__count">{{charCount}} / 120</view>
+    </view>
+
+    <button class="btn btn--primary btn--block {{canSave ? '' : 'btn--disabled'}}" bindtap="onSave">
+      {{canSave ? '写进成长手记' : '写下一两句，就能收进时光轴'}}
+    </button>
+    <view class="jcomposer__hint">手记只保存在本机，可以随时删除自己写的内容</view>
+  </view>
+
+  <!-- 时光轴 -->
+  <view class="timeline-head">
+    <view>
+      <view class="section-kicker">TIMELINE</view>
+      <view class="card__title mt8">时光轴</view>
+    </view>
+    <view class="f24 t3">{{entries.length}} 个瞬间 · 最新在前</view>
+  </view>
+
+  <view class="timeline" wx:if="{{entries.length}}">
+    <view class="entry {{item.source === 'user' ? 'entry--user' : ''}}" wx:for="{{entries}}" wx:key="id">
+      <view class="entry__rail">
+        <view class="entry__dot entry__dot--{{item.source === 'user' ? 'user' : item.type}}">{{item.icon}}</view>
+        <view class="entry__line" wx:if="{{index < entries.length - 1}}"></view>
+      </view>
+      <view class="entry__card">
+        <view class="row--between entry__head">
+          <text class="entry__time">{{item.dateLabel}} · {{item.weekdayLabel}} · {{item.timeLabel}}</text>
+          <text class="entry__badge" wx:if="{{item.source === 'user'}}">我写的</text>
+        </view>
+        <view class="entry__title">{{item.title}}</view>
+        <view class="entry__text">{{item.text}}</view>
+        <view class="entry__foot" wx:if="{{item.moodLabel || item.source === 'user'}}">
+          <text class="entry__mood" wx:if="{{item.moodLabel}}" style="color: {{item.moodColor}}; background: {{item.moodBg}}">{{item.moodLabel}}</text>
+          <text class="entry__delete" wx:if="{{item.source === 'user'}}" data-id="{{item.id}}" bindtap="onDelete">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card empty" wx:else>
+    <text class="empty__emoji">📖</text>
+    还没有成长记录
+    <view class="jcomposer__hint mt8">先写下今天的第一篇手记吧</view>
+  </view>
+
+  <view class="journal-foot">— 健宠日记 · 把每一天的小小坚持，写成长长的陪伴 —</view>
+
+</view>

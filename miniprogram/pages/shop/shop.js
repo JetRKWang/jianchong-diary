@@ -16,7 +16,8 @@ function pageData(cat) {
     coins: vm.coins,
     cats: CATS,
     cat: cat || 'food',
-    items: view.shopList(store.state, cat || 'food')
+    items: view.shopList(store.state, cat || 'food'),
+    wardrobeCount: (store.state.pet.ownedClothes || []).length
   };
 }
 
@@ -94,5 +95,7 @@ Page({
     }
     util.toast('已换上「' + r.item.name + '」');
     this.refresh();
+    const pet = this.selectComponent('#shopPet');
+    if (pet && pet.bounce) pet.bounce();
   }
 });

@@ -1,45 +1,75 @@
-<!-- pages/achievement/achievement.wxml —— 成就与图鉴 -->
+<!-- pages/achievement/achievement.wxml —— 2D 形态图鉴与成就 -->
 <view class="page" wx:if="{{vm}}">
 
   <!-- 总览 -->
-  <view class="card card--tight sum">
-    <view class="sum__cell">
-      <view class="sum__num brand">{{unlocked}}/{{total}}</view>
-      <view class="sum__label f22 t3">成就</view>
-    </view>
-    <view class="sum__cell">
-      <view class="sum__num" style="color: var(--violet)">Lv.{{level}}</view>
-      <view class="sum__label f22 t3">当前等级</view>
-    </view>
-    <view class="sum__cell">
-      <view class="sum__num" style="color: var(--mint)">🔥{{vm.streak.best}}</view>
-      <view class="sum__label f22 t3">最佳连击</view>
+  <view class="album-head">
+    <view class="album-head__eyebrow">NAISU DRAGON · 2D COLLECTION</view>
+    <view class="album-head__title">奶酥龙成长图鉴</view>
+    <view class="album-head__sub">从裂开一条缝的蛋，到自带光环的传说体——每一段形态，都是你认真生活过的证据。</view>
+    <view class="album-stats">
+      <view class="album-stat">
+        <view class="album-stat__num">{{unlocked}}<text class="album-stat__unit">/{{total}}</text></view>
+        <view class="album-stat__label">成就</view>
+      </view>
+      <view class="album-stat">
+        <view class="album-stat__num">Lv.{{level}}</view>
+        <view class="album-stat__label">当前等级</view>
+      </view>
+      <view class="album-stat">
+        <view class="album-stat__num">{{gearOwned}}<text class="album-stat__unit">/{{gearTotal}}</text></view>
+        <view class="album-stat__label">已收集服饰</view>
+      </view>
     </view>
   </view>
 
-  <!-- 形态图鉴 -->
+  <!-- 2D 形态图鉴 -->
   <view class="card">
-    <view class="card__title mb16">形态图鉴 · 奶酥龙</view>
-    <view class="stgrid">
-      <view class="st {{item.unlocked ? 'is-open' : 'is-locked'}} {{item.current ? 'is-now' : ''}}" wx:for="{{gallery}}" wx:key="key">
-        <view class="st__emoji">{{item.unlocked ? item.emoji : '❓'}}</view>
-        <view class="st__name f26 bold">{{item.name}}</view>
-        <view class="st__lock f22">{{item.lockText}}</view>
+    <view class="card__head">
+      <view>
+        <view class="section-kicker">EVOLUTION</view>
+        <view class="card__title mt8">形态图鉴 · 奶酥龙</view>
+      </view>
+      <view class="tag tag--gold">6 段成长</view>
+    </view>
+
+    <view class="st {{item.unlocked ? 'is-open' : 'is-locked'}} {{item.current ? 'is-now' : ''}}" wx:for="{{gallery}}" wx:key="key">
+      <view class="st__art-wrap st__art-wrap--{{item.key}}">
+        <image class="st__art" src="{{item.art}}" mode="aspectFit" />
+        <view class="st__lockmark" wx:if="{{!item.unlocked}}">🔒</view>
+        <view class="st__now" wx:if="{{item.current}}">当前</view>
+      </view>
+      <view class="flex1 st__body">
+        <view class="row wrap">
+          <text class="st__name">{{item.name}}</text>
+          <text class="tag {{item.unlocked ? 'tag--gold' : 'tag--gray'}} st__level">{{item.unlocked ? 'Lv.' + item.minLevel + ' 已解锁' : 'Lv.' + item.minLevel + ' 解锁'}}</text>
+        </view>
+        <view class="st__title">{{item.title}}</view>
+        <view class="st__feature">{{item.feature}}</view>
+        <view class="st__trait" wx:if="{{item.unlocked}}">✦ {{item.trait}}</view>
       </view>
     </view>
   </view>
 
   <!-- 成就墙 -->
   <view class="card">
-    <view class="card__title mb16">成就墙</view>
-    <view class="ach {{item.unlocked ? 'is-open' : 'is-locked'}}" wx:for="{{wall}}" wx:key="id">
-      <view class="ach__icon">{{item.unlocked ? item.icon : '🔒'}}</view>
-      <view class="flex1" style="margin-left: 16rpx">
-        <view class="row--between">
-          <text class="f28 {{item.unlocked ? 'bold' : 't3'}}">{{item.name}}</text>
-          <text class="f22 t3" wx:if="{{item.unlockedAt}}">{{item.unlockedAt}}</text>
-        </view>
-        <view class="f22 t3 mt8">{{item.desc}}</view>
+    <view class="card__head">
+      <view>
+        <view class="section-kicker">ACHIEVEMENTS</view>
+        <view class="card__title mt8">成就墙</view>
+      </view>
+      <view class="f24 t3">{{unlocked}} / {{total}}</view>
+    </view>
+    <view class="bar mb24">
+      <view class="bar__fill fill--gold" style="width: {{unlocked * 100 / total}}%"></view>
+    </view>
+
+    <view class="achgrid">
+      <view class="ach {{item.unlocked ? 'is-open' : 'is-locked'}}" wx:for="{{wall}}" wx:key="id">
+        <view class="ach__icon">{{item.unlocked ? item.icon : '🔒'}}</view>
+        <view class="ach__name">{{item.name}}</view>
+        <view class="ach__desc">{{item.desc}}</view>
+        <view class="ach__date" wx:if="{{item.unlockedAt}}">{{item.unlockedAt}}</view>
+        <view class="ach__date ach__date--locked" wx:else>尚未解锁</view>
       </view>
     </view>
   </view>

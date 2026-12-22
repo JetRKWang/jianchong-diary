@@ -1,36 +1,47 @@
-<!-- pages/login/login.wxml —— 启动页 / 登录 -->
+<!-- pages/login/login.wxml —— 2D 奶酥龙启动页 / 新手引导 -->
 <view class="lg">
+  <view class="lg__deco lg__deco--a"></view>
+  <view class="lg__deco lg__deco--b"></view>
+  <view class="lg__deco lg__deco--c"></view>
 
   <view class="lg__hero">
-    <view class="lg__egg" style="{{eggStyle}}">
-      <view class="lg__spot a"></view>
-      <view class="lg__spot b"></view>
-      <view class="lg__spot c"></view>
-      <view class="lg__crack"></view>
+    <view class="lg__badge"><text class="lg__badge-dot"></text>2D 陪伴养成 · 每日成长手记</view>
+    <view class="lg__art-wrap">
+      <view class="lg__art-halo"></view>
+      <view class="lg__cloud lg__cloud--l">☁</view>
+      <view class="lg__cloud lg__cloud--r">☁</view>
+      <image class="lg__egg-art" src="{{eggArt}}" mode="aspectFit" />
+      <view class="lg__float lg__float--a">✦</view>
+      <view class="lg__float lg__float--b">♥</view>
+      <view class="lg__float lg__float--c">✦</view>
     </view>
     <view class="lg__brand">健宠日记</view>
-    <view class="lg__slogan">每天练一练，把它养大</view>
+    <view class="lg__slogan">每天动一动，陪它慢慢长大</view>
   </view>
 
   <view class="lg__panel">
-    <view class="lg__section">
-      <view class="lg__label">选一颗蛋，这是你们的开始</view>
-      <view class="lg__eggs">
-        <view
-          class="lg__opt {{eggIndex === index ? 'is-on' : ''}}"
-          wx:for="{{eggs}}"
-          wx:key="id"
-          data-index="{{index}}"
-          bindtap="onPickEgg"
-        >
-          <view class="lg__mini" style="background: {{item.c1}}; box-shadow: inset -8rpx -10rpx 0 {{item.c2}};"></view>
-          <view class="lg__optname">{{item.name}}</view>
-        </view>
+    <view class="lg__panel-head">
+      <view class="lg__panel-title">从一颗蛋开始</view>
+      <view class="lg__panel-sub">选一个你喜欢的奶酥蛋，破壳后会变成独一无二的 2D 奶酥龙</view>
+    </view>
+
+    <view class="lg__eggs">
+      <view
+        class="lg__opt {{eggIndex === index ? 'is-on' : ''}}"
+        wx:for="{{eggs}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onPickEgg"
+      >
+        <view class="lg__check" wx:if="{{eggIndex === index}}">✓</view>
+        <image class="lg__mini" src="{{item.art}}" mode="aspectFit" />
+        <view class="lg__optname">{{item.name}}</view>
+        <view class="lg__optdesc">{{item.desc}}</view>
       </view>
     </view>
 
     <view class="lg__section">
-      <view class="lg__label">给它起个名字</view>
+      <view class="lg__label">给未来的奶酥龙起个名字</view>
       <input
         class="lg__input"
         value="{{petName}}"
@@ -42,13 +53,13 @@
       <view class="lg__hint">之后可以在宠物屋改名</view>
     </view>
 
-    <view class="lg__section">
-      <view class="lg__label">怎么称呼你（可跳过）</view>
+    <view class="lg__section lg__section--last">
+      <view class="lg__label">怎么称呼你 <text class="lg__optional">选填</text></view>
       <input
         class="lg__input"
         value="{{nickName}}"
         maxlength="12"
-        placeholder="留空就用「训练家」"
+        placeholder="留空就叫你「训练家」"
         placeholder-class="lg__ph"
         bindinput="onNickName"
       />
@@ -56,8 +67,7 @@
   </view>
 
   <view class="lg__foot">
-    <button class="btn btn--primary btn--block" bindtap="onEnter">开始养它</button>
-    <view class="lg__tip">数据保存在本机，不需要注册账号</view>
+    <button class="btn btn--primary btn--block lg__enter" bindtap="onEnter">开始养它</button>
+    <view class="lg__tip">数据仅保存在本机 · 不需要注册账号 · 随时可以重新开始</view>
   </view>
-
 </view>

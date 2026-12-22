@@ -8,9 +8,10 @@
       data-index="{{index}}"
       bindtap="onTap"
     >
-      <view class="tb__icon">{{item.icon}}</view>
+      <view class="tb__icon-wrap">
+        <image class="tb__icon" src="{{selected === index ? item.iconOn : item.icon}}" mode="aspectFit" />
+      </view>
       <view class="tb__text">{{item.text}}</view>
-      <view class="tb__dot" wx:if="{{item.dot}}"></view>
     </view>
   </view>
   <view class="tb__safe"></view>

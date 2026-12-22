@@ -1,15 +1,25 @@
 <!-- pages/pet/pet.wxml —— 宠物屋 -->
 <view class="page" wx:if="{{vm}}">
 
-  <!-- 宠物 -->
-  <view class="card pet">
-    <view class="pet__top row--between">
+  <!-- 2D 宠物房 -->
+  <view class="room">
+    <view class="room__top row--between">
       <view class="tag tag--gold">{{vm.stage.emoji}} {{vm.stage.name}} · Lv.{{vm.level.level}}</view>
-      <view class="pet__rename f24 t3" bindtap="onRename">改名 ✏️</view>
+      <view class="room__rename" bindtap="onRename">改名 ✏️</view>
     </view>
-    <view class="pet__stage">
+
+    <view class="room__scene">
+      <view class="room__sun"></view>
+      <view class="room__cloud room__cloud--a"></view>
+      <view class="room__cloud room__cloud--b"></view>
+      <view class="room__butterfly">✦</view>
+      <view class="room__floor"></view>
+      <view class="room__rug"></view>
       <pet-view
+        id="petPageView"
+        class="room__pet"
         stage-key="{{vm.pet.stageKey}}"
+        egg-id="{{vm.pet.eggId}}"
         mood="{{vm.pet.mood}}"
         hunger="{{vm.pet.hunger}}"
         size="lg"
@@ -19,36 +29,55 @@
         accessory="{{vm.pet.accessory}}"
         bindtap="onTouchPet"
       />
-    </view>
-    <view class="pet__name bold f36">{{vm.pet.name}}</view>
-    <view class="f26 t2">{{vm.moodText}}</view>
-
-    <view class="pet__bar-row row">
-      <view class="f22 t3 pet__bar-label">经验</view>
-      <view class="bar flex1"><view class="bar__fill fill--gold" style="width: {{expPct}}%"></view></view>
-      <view class="f22 t3">{{vm.level.exp}}/{{vm.level.need}}</view>
-    </view>
-    <view class="pet__bar-row row">
-      <view class="f22 t3 pet__bar-label">饱食</view>
-      <view class="bar flex1"><view class="bar__fill fill--{{hungerCls}}" style="width: {{hungerPct}}%"></view></view>
-      <view class="f22 t3">{{vm.hunger.text}}</view>
-    </view>
-    <view class="pet__bar-row row">
-      <view class="f22 t3 pet__bar-label">心情</view>
-      <view class="bar flex1"><view class="bar__fill fill--{{moodCls}}" style="width: {{moodPct}}%"></view></view>
-      <view class="f22 t3">{{vm.pet.mood}}</view>
+      <view class="room__hint">和{{vm.pet.name}}待一会儿，轻点可以摸摸它</view>
     </view>
 
-    <view class="pet__unlock f22 t3">{{vm.stageUnlock.text}}</view>
+    <view class="room__name">{{vm.pet.name}}</view>
+    <view class="room__title">{{vm.stage.title}} · {{vm.stage.trait}}</view>
+    <view class="room__mood">{{vm.moodText}}</view>
 
-    <button class="btn btn--mint btn--block mt16" bindtap="onTouchPet">摸摸它</button>
+    <view class="room__stats">
+      <view class="pet__bar-row row">
+        <view class="f22 t3 pet__bar-label">经验</view>
+        <view class="bar flex1"><view class="bar__fill fill--gold" style="width: {{expPct}}%"></view></view>
+        <view class="f22 t3 pet__bar-num">{{vm.level.exp}}/{{vm.level.need}}</view>
+      </view>
+      <view class="pet__bar-row row">
+        <view class="f22 t3 pet__bar-label">饱食</view>
+        <view class="bar flex1"><view class="bar__fill fill--{{hungerCls}}" style="width: {{hungerPct}}%"></view></view>
+        <view class="f22 t3 pet__bar-num">{{vm.hunger.text}}</view>
+      </view>
+      <view class="pet__bar-row row">
+        <view class="f22 t3 pet__bar-label">心情</view>
+        <view class="bar flex1"><view class="bar__fill fill--{{moodCls}}" style="width: {{moodPct}}%"></view></view>
+        <view class="f22 t3 pet__bar-num">{{vm.pet.mood}}</view>
+      </view>
+    </view>
+
+    <view class="room__unlock">{{vm.stageUnlock.text}}</view>
+    <view class="room__actions">
+      <button class="btn btn--mint flex1" bindtap="onTouchPet">摸摸它</button>
+      <button class="btn btn--ghost flex1" bindtap="goJournal">成长手记</button>
+    </view>
+  </view>
+
+  <!-- 每日小贴士 -->
+  <view class="pet-tip">
+    <view class="pet-tip__icon">{{vm.dailyTip.icon}}</view>
+    <view class="flex1">
+      <view class="row"><text class="tag tag--mint">{{vm.dailyTip.tag}}</text><text class="pet-tip__title">{{vm.dailyTip.title}}</text></view>
+      <view class="pet-tip__text">{{vm.dailyTip.text}}</view>
+    </view>
   </view>
 
   <!-- 背包喂食 -->
   <view class="card">
     <view class="card__head">
-      <view class="card__title">背包 · 食物</view>
-      <view class="f24 t3">{{foods.length}} 种</view>
+      <view>
+        <view class="section-kicker">SNACK TIME</view>
+        <view class="card__title mt8">背包 · 食物</view>
+      </view>
+      <view class="f24 t3">{{foods.length}} 种 · <text class="brand" bindtap="goShop">去补货</text></view>
     </view>
     <view class="empty" wx:if="{{!foods.length}}">
       <text class="empty__emoji">🍽️</text>
@@ -60,16 +89,21 @@
         <view class="food__icon">{{item.icon}}</view>
         <view class="food__count">×{{item.count}}</view>
         <view class="food__name f22 ellipsis">{{item.name}}</view>
-        <view class="food__effect f22">+{{item.hunger}} 饱食</view>
+        <view class="food__effect f22">饱食 +{{item.hunger}}</view>
       </view>
     </view>
+    <view class="feednote">点一下食物就能喂给它，第一次喂食还会写进成长手记。</view>
   </view>
 
   <!-- 衣柜 -->
   <view class="card">
     <view class="card__head">
-      <view class="card__title">衣柜</view>
-      <view class="f24 t3">{{wardrobeCount}} / {{totalGear}} 件</view>
+      <view>
+        <view class="section-kicker">WARDROBE</view>
+        <view class="card__title mt8">衣柜</view>
+        <view class="card__sub">已拥有 {{wardrobeCount}} / {{totalGear}} 件 · 穿搭实时显示在上方</view>
+      </view>
+      <view class="wardrobe__badge">👗</view>
     </view>
     <view class="empty" wx:if="{{!wardrobe.length}}">
       <text class="empty__emoji">🧺</text>
@@ -77,16 +111,16 @@
       <button class="btn btn--soft btn--sm mt16" bindtap="goShop">去商店</button>
     </view>
     <view class="cloth" wx:for="{{wardrobe}}" wx:key="id">
-      <text class="cloth__icon">{{item.icon}}</text>
-      <view class="flex1" style="margin-left: 16rpx">
+      <view class="cloth__icon-wrap"><text class="cloth__icon">{{item.icon}}</text></view>
+      <view class="flex1" style="margin-left: 16rpx; min-width: 0;">
         <view class="row">
-          <text class="f28 bold">{{item.name}}</text>
+          <text class="f28 bold ellipsis">{{item.name}}</text>
           <text class="tag" style="margin-left: 12rpx; color: {{item.rarityColor}}; background: {{item.rarityBg}}">{{item.rarityLabel}}</text>
         </view>
         <view class="f22 t3 mt8">
-          <text wx:if="{{item.coinBonusText}}">{{item.coinBonusText}} </text>
-          <text wx:if="{{item.moodBonusText}}">{{item.moodBonusText}}</text>
-          <text wx:if="{{!item.coinBonusText && !item.moodBonusText}}">{{item.desc}}</text>
+          <text class="cloth__slot">{{item.slotLabel}}</text>
+          <text wx:if="{{item.coinBonusText}}"> · {{item.coinBonusText}} </text>
+          <text wx:if="{{item.moodBonusText}}"> · {{item.moodBonusText}}</text>
         </view>
       </view>
       <button

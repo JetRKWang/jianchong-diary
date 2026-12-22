@@ -1,8 +1,17 @@
 <!-- pages/stats/stats.wxml —— 统计 -->
 <view class="page" wx:if="{{cal}}">
 
+  <view class="st-head">
+    <view>
+      <view class="section-kicker">YOUR FOOTPRINTS</view>
+      <view class="st-head__title">每一步，都算数</view>
+      <view class="st-head__sub">数据只保存在本机，慢慢积累就是你的节奏。</view>
+    </view>
+    <view class="st-head__badge">📊</view>
+  </view>
+
   <!-- 总览 -->
-  <view class="card card--tight sum">
+  <view class="card card--tight sum stats-sum stats-sum--hero">
     <view class="sum__cell">
       <view class="sum__num brand">🔥{{streakCurrent}}</view>
       <view class="sum__label f22 t3">当前连击</view>
@@ -23,13 +32,43 @@
       <view class="sum__label f22 t3">完成任务</view>
     </view>
     <view class="sum__cell">
-      <view class="sum__num t1">{{minutesText}}</view>
+      <view class="sum__num sum__num--long t1">{{minutesText}}</view>
       <view class="sum__label f22 t3">累计运动</view>
     </view>
     <view class="sum__cell">
       <view class="sum__num" style="color: #D08800">{{perfectDays}}</view>
       <view class="sum__label f22 t3">全勤天数</view>
     </view>
+  </view>
+
+  <!-- 陪伴档案 -->
+  <view class="card">
+    <view class="card__head">
+      <view>
+        <view class="section-kicker">TOGETHER</view>
+        <view class="card__title mt8">陪伴档案</view>
+      </view>
+      <view class="tag tag--violet">一起走过 {{vm.journal.daysTogether}} 天</view>
+    </view>
+    <view class="care-stats">
+      <view class="care-stat">
+        <view class="care-stat__num">{{feedCount}}</view>
+        <view class="care-stat__label">投喂次数</view>
+      </view>
+      <view class="care-stat">
+        <view class="care-stat__num">{{touchCount}}</view>
+        <view class="care-stat__label">摸摸次数</view>
+      </view>
+      <view class="care-stat">
+        <view class="care-stat__num">{{careDays}}</view>
+        <view class="care-stat__label">陪伴打卡</view>
+      </view>
+      <view class="care-stat">
+        <view class="care-stat__num">{{journalStats.noteCount}}</view>
+        <view class="care-stat__label">手写手记</view>
+      </view>
+    </view>
+    <view class="stats-avg">平均每个打卡日运动 <text class="brand bold">{{avgMinutes}}</text> 分钟，按自己的节奏来就好。</view>
   </view>
 
   <!-- 热力图 -->

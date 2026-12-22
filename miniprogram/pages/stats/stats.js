@@ -7,6 +7,7 @@ const game = require('../../utils/game.js');
 function pageData() {
   const vm = view.build(store.state);
   const cal = view.calendar(store.state, 12);
+  const journal = view.journalStats(store.state);
   const s = store.state;
   return {
     vm: vm,
@@ -19,7 +20,12 @@ function pageData() {
     totalMinutes: s.stats.totalMinutes,
     totalEarned: s.wallet.totalEarned,
     perfectDays: game.perfectDays(s),
-    minutesText: util.formatMinutes(s.stats.totalMinutes)
+    minutesText: util.formatMinutes(s.stats.totalMinutes),
+    journalStats: journal,
+    feedCount: s.stats.feedCount,
+    touchCount: s.stats.touchCount,
+    careDays: s.stats.careDays || 0,
+    avgMinutes: s.streak.totalDays ? Math.round(s.stats.totalMinutes / s.streak.totalDays) : 0
   };
 }
 

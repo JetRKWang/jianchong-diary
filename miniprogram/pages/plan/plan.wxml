@@ -2,16 +2,19 @@
 <view class="page" wx:if="{{vm}}">
 
   <!-- 当前计划 -->
-  <view class="card now">
+  <view class="now">
     <view class="row--between mb16">
-      <view class="card__title">当前计划</view>
+      <view>
+        <view class="now__kicker">YOUR PLAN</view>
+        <view class="now__heading mt8">当前计划</view>
+      </view>
       <view class="tag tag--gold">{{plan.weeks}} 周</view>
     </view>
     <view class="row">
-      <text class="now__icon">{{plan.icon}}</text>
+      <view class="now__icon-wrap"><text class="now__icon">{{plan.icon}}</text></view>
       <view class="flex1" style="margin-left: 16rpx">
-        <view class="bold f32">{{plan.name}}</view>
-        <view class="f22 t3 mt8">{{plan.desc}}</view>
+        <view class="now__name">{{plan.name}}</view>
+        <view class="f22 now__desc mt8">{{plan.desc}}</view>
       </view>
     </view>
     <view class="bar mt24">
@@ -29,10 +32,16 @@
 
   <!-- 计划模板库 -->
   <view class="card">
-    <view class="card__title mb16">换一个计划</view>
+    <view class="row--between mb16">
+      <view>
+        <view class="section-kicker">TEMPLATES</view>
+        <view class="card__title mt8">换一个计划</view>
+      </view>
+      <view class="f22 t3">{{templates.length}} 套可选</view>
+    </view>
     <view class="tpl {{item.current ? 'is-current' : ''}}" wx:for="{{templates}}" wx:key="id">
       <view class="row">
-        <text class="tpl__icon">{{item.icon}}</text>
+        <view class="tpl__icon-wrap"><text class="tpl__icon">{{item.icon}}</text></view>
         <view class="flex1" style="margin-left: 16rpx">
           <view class="row">
             <text class="bold f28">{{item.name}}</text>

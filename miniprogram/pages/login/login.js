@@ -2,18 +2,18 @@
 const store = require('../../utils/store.js');
 const util = require('../../utils/util.js');
 
-// 三颗蛋只是「外观种子」，不改变数值，后续可以做成限定款初始外观
+// 三颗蛋是 2D 初始外观，不改变数值；蛋壳颜色会保留到破壳前。
 const EGGS = [
-  { id: 'egg_classic', name: '奶黄', c1: '#FFF0C9', c2: '#EFD9A2' },
-  { id: 'egg_milk', name: '奶白', c1: '#FFFAF0', c2: '#F0E4CE' },
-  { id: 'egg_gold', name: '奶金', c1: '#FFE6A8', c2: '#EFC96B' }
+  { id: 'egg_classic', name: '奶黄', desc: '经典奶酥', art: '/assets/pets/egg_classic_normal.png' },
+  { id: 'egg_milk', name: '奶白', desc: '白桃奶盖', art: '/assets/pets/egg_milk_normal.png' },
+  { id: 'egg_gold', name: '奶金', desc: '金灿灿', art: '/assets/pets/egg_gold_normal.png' }
 ];
 
 Page({
   data: {
     eggs: EGGS,
     eggIndex: 0,
-    eggStyle: '',
+    eggArt: EGGS[0].art,
     petName: '小酥',
     nickName: ''
   },
@@ -27,19 +27,14 @@ Page({
     if (store.state.pet.name && store.state.pet.name !== '小健') {
       this.setData({ petName: store.state.pet.name });
     }
-    this.syncEgg();
-  },
-
-  syncEgg() {
-    const e = EGGS[this.data.eggIndex];
-    this.setData({
-      eggStyle: 'background:' + e.c1 + '; box-shadow: inset -14rpx -18rpx 0 ' + e.c2 + ', 0 24rpx 50rpx rgba(232, 163, 61, 0.22);'
-    });
+    // 如果之前选过蛋但还没完成登录，保留上次的选择
+    const saved = EGGS.findIndex(function (e) { return e.id === store.state.pet.eggId; });
+    if (saved > 0) this.setData({ eggIndex: saved, eggArt: EGGS[saved].art });
   },
 
   onPickEgg(e) {
-    this.setData({ eggIndex: Number(e.currentTarget.dataset.index) });
-    this.syncEgg();
+    const idx = Number(e.currentTarget.dataset.index) || 0;
+    this.setData({ eggIndex: idx, eggArt: EGGS[idx].art });
     util.haptic();
   },
 
