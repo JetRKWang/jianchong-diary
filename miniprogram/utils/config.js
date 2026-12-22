@@ -1,7 +1,7 @@
 // utils/config.js —— 全局配置表（策划数值都收在这里，改数值不用动逻辑）
 
 const APP_NAME = '健宠日记';
-const SLOGAN = '每天动一动，陪它慢慢长大';
+const SLOGAN = '带上奶酥龙，一起动起来';
 
 /* ============ 宠物形态（6 段成长线）—— 奶酥龙 ============ */
 /* c1 / c2 / tint 与 components/pet-view 的 CSS 变量保持一致，改这里要同步改组件 */
@@ -406,6 +406,66 @@ const JOURNAL_PROMPTS = [
   '用三个词形容今天的状态吧。'
 ];
 
+/* ============ 3.0 账号资料选项 ============ */
+const AVATARS = [
+  { key: 'bear', emoji: '🐻', name: '能量小熊', bg: '#FFE2B8' },
+  { key: 'fox', emoji: '🦊', name: '元气小狐', bg: '#FFD3BE' },
+  { key: 'rabbit', emoji: '🐰', name: '奶糖兔兔', bg: '#F7E2F0' },
+  { key: 'panda', emoji: '🐼', name: '竹林熊猫', bg: '#E3F1E7' },
+  { key: 'cat', emoji: '🐱', name: '橘猫教练', bg: '#FFE9B7' },
+  { key: 'dog', emoji: '🐶', name: '小狗跑者', bg: '#DDEBFF' },
+  { key: 'frog', emoji: '🐸', name: '活力青蛙', bg: '#DDF5D0' },
+  { key: 'koala', emoji: '🐨', name: '松弛考拉', bg: '#E9E2FA' }
+];
+
+const GOALS = [
+  { key: 'fat_loss', label: '减脂轻身', icon: '🔥' },
+  { key: 'build_muscle', label: '增肌塑形', icon: '💪' },
+  { key: 'stay_fit', label: '保持活力', icon: '⚡' },
+  { key: 'build_habit', label: '养成习惯', icon: '🌱' }
+];
+
+/* ============ 社区话题 ============ */
+// category 用于推荐页快捷筛选：fitness=健身话题，pet=奶酥龙与陪伴
+const TOPICS = [
+  { id: 'today_done', name: '今日练了吗', icon: '💪', category: 'fitness', color: '#FF5E3A', bg: '#FFE8DF',
+    desc: '完成比完美更重要，今天动了哪一下？' },
+  { id: 'newbie', name: '新手起跑线', icon: '🌱', category: 'fitness', color: '#158B7B', bg: '#DFF7F1',
+    desc: '从零开始也不丢人，一起慢慢变强。' },
+  { id: 'gym', name: '撸铁日常', icon: '🏋️', category: 'fitness', color: '#4D5CCB', bg: '#E8EBFF',
+    desc: '重量、组数、动作细节，认真训练的人都发光。' },
+  { id: 'running', name: '跑起来', icon: '🏃', category: 'fitness', color: '#2277C9', bg: '#E1F0FF',
+    desc: '三公里、五公里，或者只是下楼走一圈。' },
+  { id: 'eat_well', name: '健身吃什么', icon: '🥗', category: 'fitness', color: '#2E8B57', bg: '#E2F5E7',
+    desc: '好好吃饭不是奖励，是训练的一部分。' },
+  { id: 'stretch', name: '拉伸与恢复', icon: '🧘', category: 'fitness', color: '#7759C9', bg: '#EEE7FF',
+    desc: '休息和拉伸不是偷懒，是下一次出发的准备。' },
+  { id: 'show_pet', name: '晒晒我的奶酥龙', icon: '🐉', category: 'pet', color: '#C37B12', bg: '#FFF0C9',
+    desc: '晒出它的新形态、新穿搭和今天的小表情。' },
+  { id: 'pet_daily', name: '带宠运动', icon: '🐾', category: 'pet', color: '#D35455', bg: '#FFE5E3',
+    desc: '它负责卖萌，你负责坚持，一起把日子过可爱。' }
+];
+
+const TOPIC_CATEGORIES = [
+  { key: 'all', label: '全部话题' },
+  { key: 'fitness', label: '健身话题' },
+  { key: 'pet', label: '奶酥龙与陪伴' }
+];
+
+/* ============ 云开发配置 ============
+ * 默认留空 = 自动使用「本机体验社区」：有示例用户和帖子，可完整演示发帖 / 点赞 / 评论，
+ * 但数据只在当前手机本地。要真正让多人互相看到内容，请创建微信云开发环境，
+ * 将环境 ID 填到 envId，并部署 cloudfunctions/api（步骤见 README）。
+ */
+const CLOUD = {
+  envId: '',
+  functionName: 'api'
+};
+
+const POST_MAX = 500;
+const COMMENT_MAX = 200;
+const POST_IMAGE_MAX = 3;
+
 /* ============ 初始存档 ============ */
 const INITIAL = {
   coins: 120,
@@ -415,7 +475,7 @@ const INITIAL = {
 };
 
 const STORAGE_KEY = 'jianchong_diary_state_v1';
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 module.exports = {
   APP_NAME,
@@ -436,6 +496,14 @@ module.exports = {
   TIPS,
   JOURNAL_MOODS,
   JOURNAL_PROMPTS,
+  AVATARS,
+  GOALS,
+  TOPICS,
+  TOPIC_CATEGORIES,
+  CLOUD,
+  POST_MAX,
+  COMMENT_MAX,
+  POST_IMAGE_MAX,
   INITIAL,
   STORAGE_KEY,
   SCHEMA_VERSION

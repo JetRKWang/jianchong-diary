@@ -1,0 +1,116 @@
+<!-- pages/post-create/post-create.wxml —— 发布社区动态 -->
+<view class="page compose-page" wx:if="{{pet}}">
+
+  <view class="compose-head">
+    <view class="compose-eyebrow">SHARE YOUR MOMENT</view>
+    <view class="compose-title">分享此刻</view>
+    <view class="compose-sub">一段训练心得，一只认真卖萌的奶酥龙，都值得被同好看见。</view>
+  </view>
+
+  <view class="compose-card">
+    <view class="field-head">
+      <text class="field-label">选一个话题</text>
+      <text class="field-tip">必选</text>
+    </view>
+    <view class="topic-grid">
+      <view
+        wx:for="{{topics}}"
+        wx:key="id"
+        class="topic-tile {{topicId === item.id ? 'is-on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onPickTopic"
+      >
+        <text class="topic-tile__icon">{{item.icon}}</text>
+        <text class="topic-tile__name">{{item.name}}</text>
+        <text class="topic-tile__check" wx:if="{{topicId === item.id}}">✓</text>
+      </view>
+    </view>
+    <view class="topic-desc">
+      <text>{{topicDesc}}</text>
+    </view>
+
+    <view class="field-head field-head--gap">
+      <text class="field-label">说点什么</text>
+      <text class="field-tip">{{charCount}} / {{maxLength}}</text>
+    </view>
+    <view class="compose-input-wrap">
+      <textarea
+        class="compose-input"
+        value="{{content}}"
+        maxlength="{{maxLength}}"
+        placeholder="今天练了什么？有什么新体会？或者，奶酥龙又做了什么可爱的事……"
+        placeholder-class="compose-ph"
+        auto-height="{{true}}"
+        disable-default-padding="{{true}}"
+        bindinput="onInput"
+      ></textarea>
+    </view>
+  </view>
+
+  <view class="compose-card">
+    <view class="field-head">
+      <text class="field-label">带上你的此刻</text>
+      <text class="field-tip">可选 · 让分享更有温度</text>
+    </view>
+
+    <view class="attach-pet {{attachPet ? 'is-on' : ''}}" bindtap="onTogglePet">
+      <view class="attach-pet__art">
+        <pet-view
+          stage-key="{{pet.stageKey}}"
+          egg-id="{{pet.eggId}}"
+          mood="{{pet.mood}}"
+          hunger="80"
+          size="sm"
+          animate="{{true}}"
+          hat="{{pet.hat}}"
+          coat="{{pet.coat}}"
+          shoes="{{pet.shoes}}"
+          accessory="{{pet.accessory}}"
+        />
+      </view>
+      <view class="flex1 attach-copy">
+        <view class="attach-title">带上「{{pet.name}}」<text class="attach-state">{{attachPet ? '已附带' : '不附带'}}</text></view>
+        <view class="attach-sub">{{pet.stageName}} · Lv.{{pet.level}} · {{pet.stageTitle}}</view>
+        <view class="attach-hint">动态里会展示它的 2D 形象和当前穿搭</view>
+      </view>
+    </view>
+
+    <view class="attach-workout {{attachWorkout ? 'is-on' : ''}} {{workout ? '' : 'is-disabled'}}" bindtap="onToggleWorkout">
+      <view class="attach-workout__icon">⚡</view>
+      <view class="flex1">
+        <view class="attach-title">带上今日运动<text class="attach-state">{{workout ? (attachWorkout ? '已附带' : '不附带') : '暂无训练'}}</text></view>
+        <view class="attach-sub">{{todaySummary}}</view>
+      </view>
+      <view class="attach-workout__check" wx:if="{{attachWorkout}}">✓</view>
+    </view>
+  </view>
+
+  <view class="compose-card">
+    <view class="field-head">
+      <text class="field-label">添加图片</text>
+      <text class="field-tip">{{images.length}} / {{maxImages}} · 清晰的照片会让故事更好看</text>
+    </view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image class="image-item__img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreviewImage" />
+        <view class="image-item__remove" data-index="{{index}}" catchtap="onRemoveImage">×</view>
+      </view>
+      <view class="image-add" wx:if="{{images.length < maxImages}}" bindtap="onChooseImage">
+        <text class="image-add__plus">＋</text>
+        <text class="image-add__text">添加照片</text>
+      </view>
+    </view>
+    <view class="compose-note">
+      <text class="compose-note__icon">{{isCloud ? '☁️' : '📴'}}</text>
+      <text>{{isCloud ? '发布后会同步到云社区，其他同好可以看到、点赞和评论。' : '当前为本机体验社区：发布后只有这台手机能看到；配置云开发后可多人共享。'}}</text>
+    </view>
+  </view>
+
+  <view class="compose-foot">
+    <button class="btn btn--primary btn--block compose-submit" disabled="{{!canSubmit || submitting}}" bindtap="onPublish">
+      {{submitting ? '正在发布…' : '发布到社区'}}
+    </button>
+    <view class="compose-foot__tip">友善分享 · 量力而行 · 不泄露个人隐私</view>
+  </view>
+
+</view>

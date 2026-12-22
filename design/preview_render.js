@@ -39,9 +39,20 @@ global.wx = {
 };
 const store = require(path.join(MP, 'utils/store.js'));
 const game = require(path.join(MP, 'utils/game.js'));
+const view = require(path.join(MP, 'utils/view.js'));
 const util = require(path.join(MP, 'utils/util.js'));
 const CONFIG = require(path.join(MP, 'utils/config.js'));
 const debug = require(path.join(MP, 'utils/debug.js'));
+let backend = require(path.join(MP, 'utils/backend.js'));
+
+function resetCommunityForPreview() {
+  mem.delete('jianchong_community_local_v3');
+  ['utils/backend.js', 'utils/local-community.js'].forEach(function (rel) {
+    delete require.cache[require.resolve(path.join(MP, rel))];
+  });
+  backend = require(path.join(MP, 'utils/backend.js'));
+  backend.setRemote(false);
+}
 
 function loadPage(rel) {
   const full = path.join(MP, rel);
@@ -74,10 +85,20 @@ function setHistoryPattern() {
   });
 }
 
-function prepareDemoState() {
+async function prepareDemoState() {
+  resetCommunityForPreview();
+  const account = await backend.call('login', {});
+  const accountUser = await backend.call('updateProfile', {
+    nickName: '小桃', avatar: 'fox', goal: 'stay_fit',
+    bio: '每天动一动，和奶酥龙一起慢慢变好。'
+  });
   store.resetAll();
   store.drainEvents();
-  store.finishLogin({ petName: '小酥', nickName: '小桃', eggId: 'egg_gold' });
+  store.finishLogin({
+    uid: account.user.uid, nickName: accountUser.nickName, avatar: accountUser.avatar,
+    goal: accountUser.goal, bio: accountUser.bio,
+    petName: '小酥', eggId: 'egg_gold', cloud: false
+  });
   store.state.createdAt = Date.now() - 33 * 86400000;
   debug.fillHistory(26);
   debug.streak(12);
@@ -138,6 +159,23 @@ function prepareDemoState() {
   store.state.stats.shopCount = 18;
   store.commit(function () {});
   store.drainEvents();
+  const finalState = store.state;
+  await backend.call('toggleFollow', { userId: 'u_lizi' });
+  await backend.call('toggleFollow', { userId: 'u_yunduo' });
+  await backend.call('createPost', {
+    topicId: 'show_pet',
+    content: '今天给小酥换上了新春斗篷和贝雷帽。它站在窗边认真看夕阳的样子，像一颗会发光的小元宝。',
+    images: [],
+    pet: view.petSnapshot(finalState),
+    workout: view.workoutSnapshot(finalState)
+  });
+  const hot = await backend.call('listPosts', { tab: 'recommend', page: 0, pageSize: 10 });
+  const fav = (hot.items || []).filter(function (p) { return p.id === 'p_demo_pet'; })[0];
+  if (fav) {
+    await backend.call('toggleLike', { postId: fav.id });
+    await backend.call('toggleFavorite', { postId: fav.id });
+  }
+  return finalState;
 }
 
 // ---------------------------------------------------------------------------
@@ -275,6 +313,25 @@ function renderPetView(node, scope) {
 }
 
 const TAG_MAP = { view: 'div', text: 'span', button: 'button', image: 'img', input: 'input', textarea: 'textarea', 'scroll-view': 'div' };
+let postCardTree = null;
+function renderPostCard(node, scope) {
+  if (!postCardTree) {
+    postCardTree = parseWxml(fs.readFileSync(path.join(MP, 'components/post-card/index.wxml'), 'utf8'));
+  }
+  const post = evalExpr(stripBraces(node.attrs.post || '{{null}}'), scope);
+  if (!post) return '';
+  const showFollow = node.attrs['show-follow'] != null ? !!evalExpr(stripBraces(node.attrs['show-follow']), scope) : true;
+  const st = game.stageOf(Number(post.pet && post.pet.level) || 1);
+  const compScope = {
+    post: post,
+    showFollow: showFollow,
+    petStageName: post.pet ? st.name : '',
+    petStageTitle: post.pet ? (st.title || '') : ''
+  };
+  const hostClass = evalString(node.attrs.class || '', scope);
+  return '<div class="post-card-host ' + hostClass + '">' + renderChildren(postCardTree.children, compScope, {}) + '</div>';
+}
+
 function renderChildren(children, scope, ctx) {
   let out = '';
   let branch = { seen: false, matched: false };
@@ -323,6 +380,7 @@ function renderElement(node, scope, ctx) {
   const tag = node.tag;
   if (tag === 'block') return renderChildren(node.children, scope, ctx);
   if (tag === 'pet-view') return renderPetView(node, scope);
+  if (tag === 'post-card') return renderPostCard(node, scope);
   const a = node.attrs || {};
   const attrs = [];
   const textareaValue = tag === 'textarea' ? (a.value != null ? evalString(a.value, scope) : '') : '';
@@ -368,6 +426,7 @@ function loadCss(pageWxss) {
     fs.readFileSync(path.join(MP, 'app.wxss'), 'utf8'),
     fs.readFileSync(path.join(MP, pageWxss), 'utf8'),
     fs.readFileSync(path.join(MP, 'components/pet-view/index.wxss'), 'utf8'),
+    fs.readFileSync(path.join(MP, 'components/post-card/index.wxss'), 'utf8'),
     fs.readFileSync(path.join(MP, 'custom-tab-bar/index.wxss'), 'utf8')
   ];
   return parts.map(convertCss).join('\n');
@@ -376,25 +435,30 @@ const PREVIEW_CSS = `
 html, body { margin: 0; padding: 0; background: #E6D9CC; }
 body { min-width: 375px; }
 *, *::before, *::after { animation: none !important; transition: none !important; }
-.phone { position: relative; width: 375px; min-height: 100vh; margin: 0 auto; overflow: hidden; background: #FFF8F0; }
+.phone { position: relative; width: 375px; min-height: 100vh; margin: 0 auto; overflow: hidden; background: #F4F0E6; }
 .wx-status { height: 22px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 22px; font-weight: 700; color: #3A2E27; }
 .wx-nav { position: relative; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #332A25; border-bottom: 1px solid rgba(100,70,40,.05); }
 .wx-nav__back { position: absolute; left: 12px; top: 0; line-height: 44px; font-size: 29px; font-weight: 300; }
-.wx-nav__caps { position: absolute; right: 10px; top: 9px; width: 74px; height: 25px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid rgba(0,0,0,.12); border-radius: 14px; font-size: 14px; line-height: 1; color: #332A25; background: rgba(255,255,255,.5); }
-.wx-nav__caps i { display: block; width: 4px; height: 4px; border-radius: 50%; background: #3A2E27; }
-.wx-nav__caps b { display: block; width: 13px; height: 13px; border: 2px solid #3A2E27; border-radius: 50%; box-sizing: border-box; }
-.tb { position: absolute !important; bottom: 0 !important; }
+.wx-nav__caps { position: absolute; right: 10px; top: 9px; width: 74px; height: 25px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid currentColor; border-radius: 14px; font-size: 14px; line-height: 1; color: inherit; background: rgba(255,255,255,.25); opacity: .9; }
+.wx-nav__caps i { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.wx-nav__caps b { display: block; width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+.tb { position: absolute !important; bottom: 8px !important; }
 .tb__safe { height: 0 !important; }
+.compose-fab { position: absolute !important; bottom: 76px !important; }
+.comment-bar { position: absolute !important; }
 .phone img { max-width: 100%; }
 button { font-family: inherit; -webkit-appearance: none; appearance: none; }
 input, textarea { font-family: inherit; }
 input:focus, textarea:focus { outline: none; }
+input { border: none; background: transparent; }
 textarea { border: none; background: transparent; resize: none; padding: 0; box-sizing: border-box; }
 `;
 
 function renderNav(cfg) {
-  return '<div class="wx-status" style="background:' + cfg.bg + '"><span>9:41</span><span>100%</span></div>' +
-    '<div class="wx-nav" style="background:' + cfg.bg + '">' +
+  const navBg = cfg.navBg || cfg.bg;
+  const colorStyle = cfg.navLight ? ';color:#F8F7EC' : '';
+  return '<div class="wx-status" style="background:' + navBg + colorStyle + '"><span>9:41</span><span>100%</span></div>' +
+    '<div class="wx-nav" style="background:' + navBg + colorStyle + '">' +
     (cfg.back ? '<span class="wx-nav__back">‹</span>' : '') +
     '<span>' + escapeHtml(cfg.title) + '</span>' +
     '<span class="wx-nav__caps"><i></i><i></i><i></i><b></b></span></div>';
@@ -403,9 +467,9 @@ function renderTabbar(selected, bg) {
   if (selected == null) return '';
   const list = [
     ['/assets/tabbar/home', '首页'], ['/assets/tabbar/plan', '计划'],
-    ['/assets/tabbar/pet', '宠物屋'], ['/assets/tabbar/shop', '商店']
+    ['/assets/tabbar/community', '社区'], ['/assets/tabbar/pet', '宠物屋'], ['/assets/tabbar/me', '我的']
   ];
-  return '<div class="tb" style="background:' + bg + '"><div class="tb__inner">' + list.map(function (x, i) {
+  return '<div class="tb"><div class="tb__inner">' + list.map(function (x, i) {
     return '<div class="tb__item ' + (i === selected ? 'is-on' : '') + '"><div class="tb__icon-wrap"><img class="tb__icon" src="' +
       assetUrl(x[0] + (i === selected ? '-on' : '') + '.png') + '"></div><div class="tb__text">' + x[1] + '</div></div>';
   }).join('') + '</div><div class="tb__safe"></div></div>';
@@ -427,42 +491,82 @@ function buildHtml(cfg, page, pageData) {
 // ---------------------------------------------------------------------------
 const SCENARIOS = [
   {
-    name: '01-login', title: '健宠日记', bg: '#FFF6EA', back: false,
+    name: '01-login-account', title: '健宠日记', bg: '#173E36', back: false, navLight: true,
     js: 'pages/login/login.js',
-    setup() {
+    async setup() {
+      resetCommunityForPreview();
       store.resetAll(); store.drainEvents();
       const p = loadPage('pages/login/login.js'); p.onLoad();
-      p.onPickEgg({ currentTarget: { dataset: { index: 1 } } });
+      p.onPickAvatar({ currentTarget: { dataset: { key: 'fox' } } });
+      p.onPickGoal({ currentTarget: { dataset: { key: 'stay_fit' } } });
+      p.onNickInput({ detail: { value: '小桃' } });
       return p;
     }
   },
-  { name: '02-home', title: '健宠日记', bg: '#FFF8F0', back: false, selected: 0, js: 'pages/index/index.js', setup: demoPage },
-  { name: '03-pet-room', title: '宠物屋', bg: '#FFF8F0', back: false, selected: 2, js: 'pages/pet/pet.js', setup: demoPage },
   {
-    name: '04-shop', title: '商店', bg: '#FFF8F0', back: false, selected: 3,
-    js: 'pages/shop/shop.js',
-    setup() { const p = demoPage(); p.refresh('gear'); return p; }
+    name: '02-login-pet', title: '健宠日记', bg: '#173E36', back: false, navLight: true,
+    js: 'pages/login/login.js',
+    async setup() {
+      resetCommunityForPreview();
+      store.resetAll(); store.drainEvents();
+      const p = loadPage('pages/login/login.js'); p.onLoad();
+      p.onPickAvatar({ currentTarget: { dataset: { key: 'fox' } } });
+      p.onPickGoal({ currentTarget: { dataset: { key: 'stay_fit' } } });
+      p.onNickInput({ detail: { value: '小桃' } });
+      p.onNext();
+      p.onPickEgg({ currentTarget: { dataset: { index: 2 } } });
+      p.onPetName({ detail: { value: '小酥' } });
+      return p;
+    }
   },
+  { name: '03-home', title: '健宠日记', bg: '#F4F0E6', back: false, selected: 0, js: 'pages/index/index.js', setup: demoPage },
+  { name: '04-community', title: '同好社区', bg: '#F4F0E6', back: false, selected: 2, js: 'pages/community/community.js', setup: demoPage },
   {
-    name: '05-journal', title: '成长手记', bg: '#FFF8F0', back: true,
+    name: '05-post-create', title: '发布动态', bg: '#F4F0E6', back: true, js: 'pages/post-create/post-create.js',
+    async setup() {
+      return prepareThen('pages/post-create/post-create.js', { topicId: 'today_done' }, async function (p) {
+        p.onInput({ detail: { value: '今天第一次完整做完一组训练，小酥在旁边开心地转圈。想问问大家：你们都是怎么把运动变成习惯的？' } });
+        p.onToggleWorkout();
+      });
+    }
+  },
+  { name: '06-post-detail', title: '动态详情', bg: '#F4F0E6', back: true, js: 'pages/post-detail/post-detail.js',
+    async setup() { return prepareThen('pages/post-detail/post-detail.js', { id: 'p_demo_pet' }); } },
+  { name: '07-me', title: '我的', bg: '#F4F0E6', navBg: '#173E36', back: false, selected: 4, navLight: true, js: 'pages/me/me.js', setup: demoPage },
+  { name: '08-user', title: '同好主页', bg: '#F4F0E6', navBg: '#173E36', back: true, navLight: true, js: 'pages/user/user.js',
+    async setup() { return prepareThen('pages/user/user.js', { uid: 'u_yunduo' }); } },
+  { name: '09-profile-edit', title: '编辑资料', bg: '#F4F0E6', back: true, js: 'pages/profile-edit/profile-edit.js', setup: demoPage },
+  { name: '10-my-content', title: '我的内容', bg: '#F4F0E6', back: true, js: 'pages/my-content/my-content.js',
+    async setup() { return prepareThen('pages/my-content/my-content.js', { tab: 'posts' }); } },
+  { name: '11-pet-room', title: '宠物屋', bg: '#F4F0E6', back: false, selected: 3, js: 'pages/pet/pet.js', setup: demoPage },
+  { name: '12-plan', title: '计划', bg: '#F4F0E6', back: false, selected: 1, js: 'pages/plan/plan.js', setup: demoPage },
+  { name: '13-shop', title: '补给商店', bg: '#F4F0E6', back: true, js: 'pages/shop/shop.js',
+    async setup() { return prepareThen('pages/shop/shop.js', null, async function (p) { p.refresh('gear'); await sleep(40); }); } },
+  {
+    name: '14-journal', title: '成长手记', bg: '#F4F0E6', back: true,
     js: 'pages/journal/journal.js',
-    setup() {
-      const p = demoPage();
-      p.setData({ content: '', charCount: 0, canSave: false, promptIndex: 2 });
-      p.refresh();
-      return p;
+    async setup() {
+      return prepareThen('pages/journal/journal.js', null, async function (p) {
+        p.setData({ content: '', charCount: 0, canSave: false, promptIndex: 2 });
+        p.refresh();
+      });
     }
   },
-  { name: '06-achievement', title: '成就与图鉴', bg: '#FFF8F0', back: true, js: 'pages/achievement/achievement.js', setup: demoPage },
-  { name: '07-plan', title: '计划', bg: '#FFF8F0', back: false, selected: 1, js: 'pages/plan/plan.js', setup: demoPage },
-  { name: '08-checkin', title: '打卡', bg: '#FFF8F0', back: true, js: 'pages/checkin/checkin.js', setup: demoPage },
-  { name: '09-stats', title: '统计', bg: '#FFF8F0', back: true, js: 'pages/stats/stats.js', setup: demoPage }
+  { name: '15-achievement', title: '成就与图鉴', bg: '#F4F0E6', back: true, js: 'pages/achievement/achievement.js', setup: demoPage },
+  { name: '16-checkin', title: '打卡', bg: '#F4F0E6', back: true, js: 'pages/checkin/checkin.js', setup: demoPage },
+  { name: '17-stats', title: '统计', bg: '#F4F0E6', back: true, js: 'pages/stats/stats.js', setup: demoPage }
 ];
-function demoPage() {
-  prepareDemoState();
-  const p = loadPage(CURRENT_CFG.js);
-  p.onLoad(); p.onShow();
+async function prepareThen(js, options, after) {
+  await prepareDemoState();
+  const p = loadPage(js);
+  if (p.onLoad) p.onLoad(options || {});
+  if (p.onShow) p.onShow();
+  await sleep(220);
+  if (after) await after(p);
   return p;
+}
+async function demoPage() {
+  return prepareThen(CURRENT_CFG.js);
 }
 // 让 demoPage 知道当前场景
 let CURRENT_CFG = null;
@@ -571,7 +675,12 @@ async function main() {
   console.log('== 生成页面预览 HTML ==');
   for (const cfg of SCENARIOS) {
     CURRENT_CFG = cfg;
-    const page = cfg.setup();
+    const page = await cfg.setup();
+    if (process.env.PREVIEW_DEBUG) {
+      console.log('  data', cfg.name, 'posts=' + (page.data.posts ? page.data.posts.length : '-'),
+        'latest=' + (page.data.latestPosts ? page.data.latestPosts.length : '-'),
+        'ids=' + ((page.data.posts || page.data.latestPosts || []).map(function (p) { return p.id + '/' + p.authorId; }).join(',')));
+    }
     const html = buildHtml(cfg, page, page.data);
     const out = path.join(PREVIEW_DIR, cfg.name + '.html');
     fs.writeFileSync(out, html, 'utf8');

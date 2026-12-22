@@ -160,6 +160,16 @@ function findGear(id) {
   return null;
 }
 
+function findTopic(id) {
+  for (let i = 0; i < CONFIG.TOPICS.length; i++) if (CONFIG.TOPICS[i].id === id) return CONFIG.TOPICS[i];
+  return null;
+}
+
+function findAvatar(key) {
+  for (let i = 0; i < CONFIG.AVATARS.length; i++) if (CONFIG.AVATARS[i].key === key) return CONFIG.AVATARS[i];
+  return CONFIG.AVATARS[0];
+}
+
 function allGear() {
   return CONFIG.CLOTHES.concat(CONFIG.LIMITEDS);
 }
@@ -321,7 +331,8 @@ function buildHeatmap(state, weeks) {
     if (rec && rec.tasks && rec.tasks.length) {
       const done = rec.tasks.filter(function (t) { return t.done; }).length;
       const ratio = done / rec.tasks.length;
-      level = ratio >= 1 ? 4 : ratio >= 0.66 ? 3 : ratio >= 0.34 ? 2 : 1;
+      // 一条都没完成不算「已打卡」：ratio = 0 保持 0 档，避免热力图虚增打卡天数（DD-05②）。
+      level = ratio === 0 ? 0 : ratio >= 1 ? 4 : ratio >= 0.66 ? 3 : ratio >= 0.34 ? 2 : 1;
     } else if (rec && rec.standalone && rec.standalone.length) {
       level = 2;
     }
@@ -354,6 +365,8 @@ module.exports = {
   findFood: findFood,
   findGear: findGear,
   allGear: allGear,
+  findTopic: findTopic,
+  findAvatar: findAvatar,
   instantiateTask: instantiateTask,
   buildDailyTasks: buildDailyTasks,
   planProgress: planProgress,

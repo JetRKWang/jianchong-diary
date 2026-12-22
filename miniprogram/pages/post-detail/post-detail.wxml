@@ -1,0 +1,90 @@
+<!-- pages/post-detail/post-detail.wxml —— 动态详情 & 评论 -->
+<view class="detail-page">
+
+  <view wx:if="{{loading}}" class="detail-loading">
+    <view class="detail-skeleton">
+      <view class="ds ds--avatar"></view>
+      <view class="ds ds--title"></view>
+      <view class="ds ds--line"></view>
+      <view class="ds ds--line ds--mid"></view>
+      <view class="ds ds--block"></view>
+    </view>
+    <view class="detail-loading__text">正在加载同好的分享…</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="detail-error">
+    <view class="detail-error__icon">🛰️</view>
+    <view class="detail-error__title">没有找到这条动态</view>
+    <view class="detail-error__text">{{error}}</view>
+    <button class="btn btn--primary btn--sm mt16" bindtap="onRetry">再试一次</button>
+  </view>
+
+  <view wx:else class="page detail-content">
+    <view class="detail-kicker">COMMUNITY MOMENT · 同好分享</view>
+
+    <post-card
+      post="{{post}}"
+      show-follow="{{true}}"
+      bind:open="onFocusComment"
+      bind:author="onAuthor"
+      bind:follow="onFollowPost"
+      bind:like="onLikePost"
+      bind:favorite="onFavoritePost"
+      bind:comment="onFocusComment"
+    />
+
+    <view wx:if="{{post.isMine}}" class="detail-owner">
+      <view class="detail-owner__label">这是你发布的动态</view>
+      <view class="detail-owner__delete" bindtap="onDeletePost">删除动态</view>
+    </view>
+
+    <view class="comments-head">
+      <view class="comments-head__title">评论 <text>{{comments.length}}</text></view>
+      <view class="comments-head__hint">友善交流，给彼此一点力量</view>
+    </view>
+
+    <view wx:if="{{!comments.length}}" class="comments-empty">
+      <view class="comments-empty__icon">💬</view>
+      <view class="comments-empty__title">还没有人留言</view>
+      <view class="comments-empty__text">来做第一个回应的人吧。</view>
+    </view>
+
+    <view wx:else class="comment-list">
+      <view class="comment" wx:for="{{comments}}" wx:key="id">
+        <view class="comment__avatar" style="background: {{item.author.avatarMeta.bg}}" data-uid="{{item.authorId}}" bindtap="onAuthorFromComment">{{item.author.avatarMeta.emoji}}</view>
+        <view class="comment__body">
+          <view class="comment__top">
+            <text class="comment__name" data-uid="{{item.authorId}}" bindtap="onAuthorFromComment">{{item.author.nickName}}</text>
+            <text class="comment__time">{{item.timeLabel}}</text>
+          </view>
+          <view class="comment__text">{{item.content}}</view>
+          <view class="comment__tools">
+            <text class="comment__reply" data-name="{{item.author.nickName}}" bindtap="onReply">回复</text>
+            <text wx:if="{{item.isMine}}" class="comment__delete" data-id="{{item.id}}" bindtap="onDeleteComment">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-bottom-space"></view>
+  </view>
+
+  <view wx:if="{{post}}" class="comment-bar">
+    <view class="comment-bar__inner">
+      <input
+        class="comment-bar__input"
+        value="{{input}}"
+        placeholder="{{replyTo ? '回复 ' + replyTo + '…' : '说点友善的话…'}}"
+        placeholder-class="comment-bar__ph"
+        maxlength="200"
+        confirm-type="send"
+        focus="{{inputFocus}}"
+        adjust-position="{{true}}"
+        bindinput="onInput"
+        bindconfirm="onSend"
+      />
+      <button class="comment-bar__send {{input ? 'is-on' : ''}}" disabled="{{!input || sending}}" bindtap="onSend">{{sending ? '…' : '发送'}}</button>
+    </view>
+  </view>
+
+</view>

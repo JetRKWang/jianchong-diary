@@ -190,6 +190,90 @@ function journalStats(state) {
   };
 }
 
+/** 社区时间：刚刚 / n 分钟前 / n 小时前 / 昨天 / 日期 */
+function socialTime(ts) {
+  const now = Date.now();
+  const t = Number(ts) || now;
+  const diff = Math.max(0, now - t);
+  if (diff < 60000) return '刚刚';
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' 分钟前';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' 小时前';
+  if (diff < 172800000) return '昨天';
+  if (diff < 604800000) return Math.floor(diff / 86400000) + ' 天前';
+  const d = new Date(t);
+  const nowD = new Date(now);
+  return (d.getFullYear() === nowD.getFullYear() ? '' : d.getFullYear() + '年') +
+    (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+/** 给后端返回的帖子补上话题样式、作者头像与相对时间 */
+function decoratePost(post) {
+  const p = Object.assign({}, post || {});
+  const topic = game.findTopic(p.topicId) || {
+    id: p.topicId || 'today_done', name: '健宠日常', icon: '✨', category: 'fitness',
+    color: '#4E5B54', bg: '#EEF2EC', desc: ''
+  };
+  const author = Object.assign({ nickName: '微信用户', avatar: 'bear', bio: '', goal: 'build_habit' }, p.author || {});
+  const av = game.findAvatar(author.avatar);
+  author.avatarMeta = av;
+  return Object.assign(p, {
+    topic: topic,
+    author: author,
+    timeLabel: socialTime(p.createdAt),
+    images: Array.isArray(p.images) ? p.images : [],
+    liked: !!p.liked,
+    favorited: !!p.favorited,
+    isFollowing: !!p.isFollowing,
+    isMine: !!p.isMine
+  });
+}
+
+/** 评论展示模型：作者头像与相对时间 */
+function decorateComment(comment) {
+  const c = Object.assign({}, comment || {});
+  const author = Object.assign({ nickName: '微信用户', avatar: 'bear', bio: '', goal: 'build_habit' }, c.author || {});
+  author.avatarMeta = game.findAvatar(author.avatar);
+  return Object.assign(c, { author: author, timeLabel: socialTime(c.createdAt) });
+}
+
+/** 发帖时附带的奶酥龙快照（不需要上传用户隐私数据） */
+function petSnapshot(state) {
+  const pet = state.pet;
+  const stage = game.stageOf(pet.level);
+  return {
+    name: pet.name,
+    stageKey: pet.stageKey,
+    stageName: stage.name,
+    stageTitle: stage.title || '',
+    level: pet.level,
+    mood: pet.mood,
+    eggId: pet.eggId || 'egg_classic',
+    hat: pet.hat || '',
+    coat: pet.coat || '',
+    shoes: pet.shoes || '',
+    accessory: pet.accessory || ''
+  };
+}
+
+/** 发帖时附带的今日训练快照；今天没有完成训练时返回 null */
+function workoutSnapshot(state) {
+  const t = state.today || {};
+  const done = (t.tasks || []).filter(function (x) { return x.done; });
+  const standalone = t.standalone || [];
+  if (!done.length && !standalone.length) return null;
+  const items = [];
+  done.slice(0, 3).forEach(function (x) { items.push(x.name); });
+  standalone.slice(0, 2).forEach(function (x) { items.push(x.name + ' · ' + x.minutes + ' 分钟'); });
+  return {
+    title: '今日训练',
+    doneCount: done.length + standalone.length,
+    totalCount: (t.tasks || []).length + standalone.length,
+    minutes: Math.round(t.minutes || 0),
+    items: items.slice(0, 4),
+    date: t.date || util.todayStr()
+  };
+}
+
 /** 完整首页/通用视图模型 */
 function build(state) {
   refreshDerived(state);
@@ -389,6 +473,11 @@ module.exports = {
   careInfo: careInfo,
   journalList: journalList,
   journalStats: journalStats,
+  socialTime: socialTime,
+  decoratePost: decoratePost,
+  decorateComment: decorateComment,
+  petSnapshot: petSnapshot,
+  workoutSnapshot: workoutSnapshot,
   build: build,
   inventoryFoods: inventoryFoods,
   gearView: gearView,

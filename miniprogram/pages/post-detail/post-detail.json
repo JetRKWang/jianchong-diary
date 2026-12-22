@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "动态详情",
+  "navigationBarBackgroundColor": "#F4F0E6",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F4F0E6",
+  "usingComponents": {
+    "post-card": "/components/post-card/index"
+  }
+}

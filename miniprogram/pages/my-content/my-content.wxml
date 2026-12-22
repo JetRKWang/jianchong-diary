@@ -1,0 +1,48 @@
+<!-- pages/my-content/my-content.wxml —— 我的动态 / 收藏 -->
+<view class="page mycontent-page">
+
+  <view class="mc-head">
+    <view class="mc-eyebrow">MY COLLECTION</view>
+    <view class="mc-title">{{activeTab === 'posts' ? '我的动态' : '我的收藏'}}</view>
+    <view class="mc-sub">认真生活过的痕迹，都在这里。</view>
+  </view>
+
+  <view class="mc-tabs">
+    <view class="mc-tab {{activeTab === 'posts' ? 'is-on' : ''}}" data-key="posts" bindtap="onTapTab">我的动态</view>
+    <view class="mc-tab {{activeTab === 'favorites' ? 'is-on' : ''}}" data-key="favorites" bindtap="onTapTab">我的收藏</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="mc-loading">正在整理你的收藏夹…</view>
+
+  <view wx:elif="{{error}}" class="mc-state">
+    <view class="mc-state__icon">🛰️</view>
+    <view class="mc-state__title">加载失败</view>
+    <view class="mc-state__text">{{error}}</view>
+    <button class="btn btn--primary btn--sm mt16" bindtap="load">重新加载</button>
+  </view>
+
+  <view wx:elif="{{!posts.length}}" class="mc-state">
+    <view class="mc-state__icon">{{activeTab === 'posts' ? '📝' : '🔖'}}</view>
+    <view class="mc-state__title">{{activeTab === 'posts' ? '还没有发布动态' : '收藏夹还是空的'}}</view>
+    <view class="mc-state__text">{{activeTab === 'posts' ? '把今天的训练或奶酥龙的新造型分享给同好吧。' : '在社区遇到喜欢的内容，点一下「收藏」就能在这里找到。'}}</view>
+    <button wx:if="{{activeTab === 'posts'}}" class="btn btn--primary btn--sm mt16" bindtap="goCreate">发布第一条动态</button>
+    <button wx:else class="btn btn--primary btn--sm mt16" bindtap="goCommunity">去社区逛逛</button>
+  </view>
+
+  <view wx:else>
+    <view class="mc-count">{{total}} 条内容</view>
+    <post-card
+      wx:for="{{posts}}"
+      wx:key="id"
+      post="{{item}}"
+      show-follow="{{activeTab === 'favorites'}}"
+      bind:open="onOpenPost"
+      bind:author="onAuthor"
+      bind:follow="onFollowPost"
+      bind:like="onLikePost"
+      bind:favorite="onFavoritePost"
+      bind:comment="onOpenPost"
+    />
+  </view>
+
+</view>

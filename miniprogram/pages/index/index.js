@@ -1,7 +1,10 @@
-// pages/index/index.js —— 首页
+// pages/index/index.js —— 3.0 首页
+const backend = require('../../utils/backend.js');
 const store = require('../../utils/store.js');
 const view = require('../../utils/view.js');
 const util = require('../../utils/util.js');
+const game = require('../../utils/game.js');
+const CONFIG = require('../../utils/config.js');
 
 function barCls(v, warnAt, dangerAt) {
   if (v <= dangerAt) return 'danger';
@@ -11,13 +14,17 @@ function barCls(v, warnAt, dangerAt) {
 
 function pageData() {
   const vm = view.build(store.state);
+  const u = store.state.user || {};
+  let goal = CONFIG.GOALS[0];
+  CONFIG.GOALS.forEach(function (g) { if (g.key === u.goal) goal = g; });
   return {
     vm: vm,
+    avatarMeta: game.findAvatar(u.avatar),
+    goalMeta: goal,
     hungerPct: vm.pet.hunger,
     moodPct: vm.pet.mood,
     hungerCls: barCls(vm.pet.hunger, 30, 0),
     moodCls: barCls(vm.pet.mood, 60, 30),
-    recent: view.recent7(store.state),
     expPct: vm.level.percent
   };
 }
@@ -25,12 +32,15 @@ function pageData() {
 Page({
   data: {
     vm: null,
+    avatarMeta: { emoji: '🐻', bg: '#FFE2B8' },
+    goalMeta: { icon: '🌱', label: '养成习惯' },
     hungerPct: 0,
     moodPct: 0,
     hungerCls: 'ok',
     moodCls: 'ok',
-    recent: [],
-    expPct: 0
+    expPct: 0,
+    hotPosts: [],
+    hotLoading: true
   },
 
   onLoad() {
@@ -51,6 +61,25 @@ Page({
     this.checkEvents();
     const tb = typeof this.getTabBar === 'function' && this.getTabBar();
     if (tb) tb.setData({ selected: 0 });
+    this.loadHotPosts();
+  },
+
+  onPullDownRefresh() {
+    this.refresh();
+    this.loadHotPosts().then(function () { wx.stopPullDownRefresh(); });
+  },
+
+  loadHotPosts() {
+    const that = this;
+    this.setData({ hotLoading: true });
+    return backend.call('listPosts', { tab: 'recommend', page: 0, pageSize: 2 }).then(function (res) {
+      that.setData({
+        hotPosts: (res.items || []).map(function (p) { return view.decoratePost(p); }),
+        hotLoading: false
+      });
+    }).catch(function () {
+      that.setData({ hotPosts: [], hotLoading: false });
+    });
   },
 
   /** 消费事件队列：断签用「可恢复」语气，不说责备话；新成就一起展示。 */
@@ -99,16 +128,11 @@ Page({
     this.checkEvents();
   },
 
-  /** 今日陪伴清单上的小入口：运动去打卡，喂食去宠物屋，摸摸直接互动 */
   onCareTap(e) {
     const key = e.currentTarget.dataset.key;
-    if (key === 'checkin') {
-      this.goCheckin();
-    } else if (key === 'feed') {
-      wx.switchTab({ url: '/pages/pet/pet' });
-    } else if (key === 'touch') {
-      this.onTouchPet();
-    }
+    if (key === 'checkin') this.goCheckin();
+    else if (key === 'feed') wx.switchTab({ url: '/pages/pet/pet' });
+    else if (key === 'touch') this.onTouchPet();
   },
 
   onClaimCare() {
@@ -138,28 +162,29 @@ Page({
           content: r.stageChanged ? '它换上了新的 2D 形象，快去宠物屋看看它吧。' : '每一次好好照顾它，都会变成看得见的成长。',
           confirmText: '去看看',
           cancelText: '稍后',
-          success(res) {
-            if (res.confirm) wx.switchTab({ url: '/pages/pet/pet' });
-          }
+          success(res) { if (res.confirm) wx.switchTab({ url: '/pages/pet/pet' }); }
         });
       }, 650);
     }
     that.checkEvents();
   },
 
-  goCheckin() {
-    wx.navigateTo({ url: '/pages/checkin/checkin' });
+  onHotPost(e) {
+    const id = e.currentTarget.dataset.id;
+    if (id) wx.navigateTo({ url: '/pages/post-detail/post-detail?id=' + id });
   },
 
-  goStats() {
-    wx.navigateTo({ url: '/pages/stats/stats' });
-  },
+  goCheckin() { wx.navigateTo({ url: '/pages/checkin/checkin' }); },
+  goStats() { wx.navigateTo({ url: '/pages/stats/stats' }); },
+  goAchieve() { wx.navigateTo({ url: '/pages/achievement/achievement' }); },
+  goJournal() { wx.navigateTo({ url: '/pages/journal/journal' }); },
+  goShop() { wx.navigateTo({ url: '/pages/shop/shop' }); },
+  goPlan() { wx.switchTab({ url: '/pages/plan/plan' }); },
+  goCommunity() { wx.switchTab({ url: '/pages/community/community' }); },
+  goCreate() { wx.navigateTo({ url: '/pages/post-create/post-create' }); },
+  goMe() { wx.switchTab({ url: '/pages/me/me' }); },
 
-  goAchieve() {
-    wx.navigateTo({ url: '/pages/achievement/achievement' });
-  },
-
-  goJournal() {
-    wx.navigateTo({ url: '/pages/journal/journal' });
+  onShareAppMessage() {
+    return { title: '健宠日记 · 一起打卡，一起养奶酥龙', path: '/pages/login/login' };
   }
 });

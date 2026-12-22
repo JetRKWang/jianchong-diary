@@ -1,0 +1,130 @@
+<!-- pages/me/me.wxml —— 我的主页 / 账号中心 -->
+<view class="me-page" wx:if="{{vm && user}}">
+
+  <!-- 深绿账号封面 -->
+  <view class="me-hero">
+    <view class="me-hero__grid"></view>
+    <view class="me-hero__deco me-hero__deco--a"></view>
+    <view class="me-hero__deco me-hero__deco--b"></view>
+    <view class="me-hero__top">
+      <view class="me-hero__eyebrow">MY SPACE · 我的主页</view>
+      <view class="me-hero__edit" bindtap="onEditProfile">编辑资料 ✎</view>
+    </view>
+    <view class="me-hero__profile">
+      <view class="me-avatar" style="background: {{avatarMeta.bg}}">{{avatarMeta.emoji}}</view>
+      <view class="flex1 me-identity">
+        <view class="me-name">{{user.nickName}}</view>
+        <view class="me-badges">
+          <text class="me-badge me-badge--lime">{{goalMeta.icon}} {{goalMeta.label}}</text>
+          <text class="me-badge">{{isCloud ? '☁ 云账号' : '◉ 本机账号'}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="me-bio">{{user.bio ? user.bio : '还没有写简介，点「编辑资料」介绍一下自己吧。'}}</view>
+    <view class="me-stats">
+      <view class="me-stat" bindtap="onMyPosts"><view class="me-stat__num">{{user.postCount}}</view><view class="me-stat__label">动态</view></view>
+      <view class="me-stat"><view class="me-stat__num">{{user.likesReceived}}</view><view class="me-stat__label">获赞</view></view>
+      <view class="me-stat"><view class="me-stat__num">{{user.followingCount}}</view><view class="me-stat__label">关注</view></view>
+      <view class="me-stat"><view class="me-stat__num">{{user.followerCount}}</view><view class="me-stat__label">粉丝</view></view>
+    </view>
+  </view>
+
+  <view class="me-body">
+
+    <!-- 训练档案 -->
+    <view class="me-training">
+      <view class="me-training__head">
+        <view>
+          <view class="me-kicker">MY TRAINING</view>
+          <view class="me-training__title">我的训练档案</view>
+        </view>
+        <view class="me-training__tag">连续打卡 {{vm.streak.current}} 天</view>
+      </view>
+      <view class="me-training__cols">
+        <view class="me-training__col">
+          <view class="me-training__num">{{vm.pet.name}}</view>
+          <view class="me-training__label">{{vm.stage.name}} · Lv.{{vm.level.level}}</view>
+        </view>
+        <view class="me-training__col">
+          <view class="me-training__num">{{vm.today.doneCount}}/{{vm.today.totalCount}}</view>
+          <view class="me-training__label">今日训练进度</view>
+        </view>
+        <view class="me-training__col">
+          <view class="me-training__num">{{vm.journal.entryCount}}</view>
+          <view class="me-training__label">成长手记瞬间</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷功能 -->
+    <view class="me-tools">
+      <view class="me-tool" bindtap="goJournal">
+        <view class="me-tool__icon me-tool__icon--violet">✍️</view>
+        <view class="me-tool__label">成长手记</view>
+      </view>
+      <view class="me-tool" bindtap="goAchievement">
+        <view class="me-tool__icon me-tool__icon--gold">🏆</view>
+        <view class="me-tool__label">成就图鉴</view>
+      </view>
+      <view class="me-tool" bindtap="goShop">
+        <view class="me-tool__icon me-tool__icon--lime">🛍️</view>
+        <view class="me-tool__label">补给商店</view>
+      </view>
+      <view class="me-tool" bindtap="goStats">
+        <view class="me-tool__icon me-tool__icon--blue">📊</view>
+        <view class="me-tool__label">运动统计</view>
+      </view>
+    </view>
+
+    <!-- 账号入口 -->
+    <view class="me-links">
+      <view class="me-link" bindtap="onMyPosts">
+        <view class="me-link__icon">🗂️</view>
+        <view class="flex1"><view class="me-link__title">我的动态</view><view class="me-link__sub">训练心得和奶酥龙分享</view></view>
+        <view class="me-link__value">{{user.postCount}} 条 ›</view>
+      </view>
+      <view class="me-link" bindtap="onFavorites">
+        <view class="me-link__icon">🔖</view>
+        <view class="flex1"><view class="me-link__title">我的收藏</view><view class="me-link__sub">收藏的健身干货和可爱瞬间</view></view>
+        <view class="me-link__value">查看 ›</view>
+      </view>
+      <view class="me-link" bindtap="onAccountHelp">
+        <view class="me-link__icon">☁️</view>
+        <view class="flex1"><view class="me-link__title">账号与云同步</view><view class="me-link__sub">{{isCloud ? '云端社区已连接，和同好真实交流' : '本机体验账号，配置云开发后可多人互动'}}</view></view>
+        <view class="me-link__value">详情 ›</view>
+      </view>
+    </view>
+
+    <!-- 最近动态 -->
+    <view class="me-section-head">
+      <view>
+        <view class="me-kicker">MY MOMENTS</view>
+        <view class="me-section-title">最近动态</view>
+      </view>
+      <view class="me-section-more" bindtap="onMyPosts">全部动态 ›</view>
+    </view>
+
+    <view wx:if="{{latestPosts.length}}" class="me-posts">
+      <post-card
+        wx:for="{{latestPosts}}"
+        wx:key="id"
+        post="{{item}}"
+        show-follow="{{false}}"
+        bind:open="onOpenPost"
+        bind:like="onLikePost"
+        bind:favorite="onFavoritePost"
+      />
+    </view>
+
+    <view wx:else class="me-empty">
+      <view class="me-empty__icon">📝</view>
+      <view class="me-empty__title">还没有发布动态</view>
+      <view class="me-empty__text">分享今天的训练或奶酥龙的新造型，让同好认识你。</view>
+      <button class="btn btn--primary btn--sm mt16" bindtap="goCreate">发布第一条动态</button>
+    </view>
+
+    <view class="me-logout" bindtap="onLogout">退出登录</view>
+    <view class="me-footer">健宠日记 3.0 · 把坚持和可爱都留在这里</view>
+  </view>
+
+</view>

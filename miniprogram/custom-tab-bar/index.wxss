@@ -1,64 +1,54 @@
-/* custom-tab-bar/index.wxss —— 奶咖色胶囊导航 */
+/* custom-tab-bar/index.wxss —— 3.0 深绿浮动胶囊导航 */
 .tb {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: calc(16rpx + env(safe-area-inset-bottom));
   z-index: 900;
-  background: rgba(255, 253, 249, 0.97);
-  border-top: 2rpx solid #F3EAE0;
-  box-shadow: 0 -8rpx 28rpx rgba(113, 79, 49, 0.06);
+  background: #173E36;
+  border-radius: 38rpx;
+  border: 2rpx solid rgba(221, 242, 111, 0.16);
+  box-shadow: 0 16rpx 34rpx rgba(11, 39, 31, 0.35);
+  overflow: hidden;
 }
 .tb__inner {
   display: flex;
-  height: 112rpx;
-  padding: 0 18rpx;
+  height: 108rpx;
+  padding: 0 12rpx;
   box-sizing: border-box;
 }
-.tb__safe {
-  height: env(safe-area-inset-bottom);
-  background: rgba(255, 253, 249, 0.97);
-}
+.tb__safe { height: 0; }
 .tb__item {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4rpx;
+  gap: 2rpx;
   position: relative;
   transition: transform 0.12s ease;
 }
 .tb__item:active { transform: scale(0.94); }
 .tb__icon-wrap {
-  width: 76rpx;
-  height: 60rpx;
+  width: 72rpx;
+  height: 54rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 30rpx;
+  border-radius: 24rpx;
   transition: background 0.18s ease, transform 0.18s ease;
 }
-.tb__icon {
-  width: 48rpx;
-  height: 48rpx;
-  display: block;
-  transition: transform 0.18s ease;
-}
+.tb__icon { width: 44rpx; height: 44rpx; display: block; }
 .tb__text {
-  font-size: 21rpx;
-  color: #A89A8D;
-  font-weight: 500;
-  line-height: 1.2;
-  transition: color 0.15s ease;
+  font-size: 19rpx;
+  line-height: 1.25;
+  color: #9DB2A7;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .tb__item.is-on .tb__icon-wrap {
-  background: #FFF0E9;
+  background: rgba(221, 242, 111, 0.15);
+  transform: translateY(-2rpx);
 }
-.tb__item.is-on .tb__icon {
-  transform: translateY(-2rpx) scale(1.06);
-}
-.tb__item.is-on .tb__text {
-  color: #FF6B4A;
-  font-weight: 700;
-}
+.tb__item.is-on .tb__text { color: #DDF26F; font-weight: 800; }

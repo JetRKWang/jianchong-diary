@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "同好社区",
+  "navigationBarBackgroundColor": "#F4F0E6",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F4F0E6",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "post-card": "/components/post-card/index"
+  }
+}

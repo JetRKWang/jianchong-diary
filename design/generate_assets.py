@@ -31,6 +31,7 @@ MP = ROOT / "miniprogram"
 PET_DIR = MP / "assets" / "pets"
 GEAR_DIR = MP / "assets" / "gear"
 TAB_DIR = MP / "assets" / "tabbar"
+COMMUNITY_DIR = MP / "assets" / "community"
 DOC_DIR = ROOT / "docs" / "assets"
 
 W = H = 600
@@ -143,6 +144,21 @@ def ellipse_pts(cx, cy, rx, ry, deg=0.0, n=42):
     return rotate(raw, (cx, cy), deg) if deg else raw
 
 
+def rounded_rect_pts(x0, y0, x1, y1, radius, n=9):
+    """Closed rounded-rectangle outline (clockwise), used for rotated rectangles."""
+    r = min(radius, (x1 - x0) / 2, (y1 - y0) / 2)
+    pts = []
+    corners = [
+        (x1 - r, y0 + r, -90, 0), (x1 - r, y1 - r, 0, 90),
+        (x0 + r, y1 - r, 90, 180), (x0 + r, y0 + r, 180, 270),
+    ]
+    for cx, cy, a0, a1 in corners:
+        for i in range(n + 1):
+            a = math.radians(a0 + (a1 - a0) * i / n)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
 def star4(cx, cy, r, fill, outline=None, width=3.5, inner=0.30, deg=0.0):
     pts = []
     for i in range(8):
@@ -213,7 +229,12 @@ class Canvas:
             draw.ellipse(box, outline=outline if len(outline) == 4 else rgba(outline),
                          width=max(1, round(width * self.s)))
 
-    def rounded_rect(self, x0, y0, x1, y1, radius, fill=None, outline=None, width: float = OUTLINE):
+    def rounded_rect(self, x0, y0, x1, y1, radius, fill=None, outline=None, width: float = OUTLINE, deg: float = 0.0):
+        if deg:
+            pts = rounded_rect_pts(x0, y0, x1, y1, radius)
+            pts = rotate(pts, ((x0 + x1) / 2, (y0 + y1) / 2), deg)
+            self.polygon(pts, fill=fill, outline=outline, width=width)
+            return
         draw = ImageDraw.Draw(self.im)
         box = [x0 * self.s, y0 * self.s, x1 * self.s, y1 * self.s]
         rad = radius * self.s
@@ -1324,21 +1345,209 @@ def make_tab_icons():
         for cx, cy, rx, ry in ((24, 45, 8.5, 10), (39, 28, 8.5, 10), (59, 28, 8.5, 10), (73, 45, 8.5, 10)):
             c.ellipse(cx, cy, rx, ry, fill=col)
 
-    def shop(c, col):
-        # a friendly shopping cart: handle, basket and two chunky wheels
-        c.line([(13, 25), (26, 25), (35, 61), (75, 61)], col, 6.6)
-        c.polygon([(28, 37), (83, 37), (75, 56), (36, 56)], fill=None, outline=col, width=6.4)
-        c.line([(40, 42), (43, 51)], col, 4.8)
-        c.line([(55, 42), (55, 51)], col, 4.8)
-        c.line([(69, 42), (65, 51)], col, 4.8)
-        c.ellipse(41, 77, 6.2, 6.2, fill=col)
-        c.ellipse(70, 77, 6.2, 6.2, fill=col)
+    def community(c, col):
+        # two friendly silhouettes: a little fitness club
+        c.ellipse(35, 33, 13, 13, fill=col)
+        c.rounded_rect(16, 49, 55, 86, 17, fill=col)
+        c.ellipse(67, 41, 11, 11, fill=col)
+        c.rounded_rect(51, 55, 84, 86, 14, fill=col)
 
-    for key, fn in (("home", home), ("plan", plan), ("pet", pet), ("shop", shop)):
-        for suffix, col in (("", "#B9AA9C"), ("-on", "#FF6B4A")):
+    def me(c, col):
+        c.ellipse(48, 48, 36, 36, outline=col, width=6.4)
+        c.ellipse(48, 37, 12, 12, fill=col)
+        c.rounded_rect(29, 53, 67, 75, 15, fill=col)
+
+    for old in TAB_DIR.glob("*.png"):
+        old.unlink()
+    for key, fn in (("home", home), ("plan", plan), ("community", community), ("pet", pet), ("me", me)):
+        for suffix, col in (("", "#9DB2A7"), ("-on", "#DDF26F")):
             canvas = Canvas(96, 96, scale=4)
             fn(canvas, col)
             canvas.save(TAB_DIR / f"{key}{suffix}.png")
+
+
+# ---------------------------------------------------------------------------
+# 社区风景 / 训练 / 轻食配图（体验社区示范动态用）
+# ---------------------------------------------------------------------------
+def make_community_images():
+    COMMUNITY_DIR.mkdir(parents=True, exist_ok=True)
+    W_, H_ = 960, 560
+
+    # 1) 晨跑河岸 ---------------------------------------------------------------
+    c = Canvas(W_, H_, scale=1)
+    for y0, col in ((0, "#FFD5A2"), (110, "#FFD9AA"), (210, "#FFE6BD"), (300, "#FFF0D4")):
+        c.polygon([(0, y0), (W_, y0), (W_, H_), (0, H_)], fill=col)
+    c.ellipse(750, 172, 78, 78, fill=rgba("#FFF6C2", 180))
+    c.ellipse(750, 172, 48, 48, fill="#FFE06A")
+    c.ellipse(120, 110, 100, 26, fill=rgba("#FFFFFF", 130))
+    c.ellipse(200, 95, 72, 28, fill=rgba("#FFFFFF", 150))
+    c.ellipse(800, 80, 82, 24, fill=rgba("#FFFFFF", 115))
+    c.polygon(catmull([(0, 350), (130, 285), (270, 318), (420, 270), (610, 318), (790, 280), (960, 310), (960, 560), (0, 560)], True, 16),
+              fill="#7EB598")
+    c.polygon(catmull([(0, 392), (150, 345), (310, 382), (490, 330), (680, 368), (830, 338), (960, 364), (960, 560), (0, 560)], True, 16),
+              fill="#46856E")
+    # 河面
+    c.polygon(catmull([(470, 354), (650, 340), (960, 360), (960, 434), (705, 408), (520, 400), (410, 382)], True, 14), fill="#6AC9CC")
+    for y, x0, ln in ((368, 590, 130), (384, 650, 180), (400, 520, 115)):
+        c.line([(x0, y), (x0 + ln, y - 3)], rgba("#D6F5F0", 185), 5)
+    # 跑道
+    road = catmull([(60, 580), (150, 450), (270, 390), (430, 386), (590, 430), (660, 580)], True, 14)
+    c.polygon(road, fill="#F7E4C0")
+    c.line(catmull([(120, 580), (205, 460), (320, 414), (445, 410), (590, 466), (635, 580)], False, 14), "#FF6543", 7)
+    # 远处树
+    for tx, ty, r in ((80, 330, 42), (165, 318, 32), (880, 332, 46), (805, 340, 28)):
+        c.rounded_rect(tx - 6, ty, tx + 6, ty + 70, 5, fill="#315345")
+        c.ellipse(tx, ty, r, r * 1.12, fill="#235C4A")
+        c.ellipse(tx - r * 0.2, ty - r * 0.22, r * 0.52, r * 0.42, fill=rgba("#4EA180", 170))
+    # 跑步的人（简化扁平运动插画）
+    c.ellipse(725, 496, 200, 23, fill=rgba("#153E35", 45))
+    # 后腿
+    c.line([(470, 360), (535, 420), (520, 496)], INK, 33)
+    c.line([(470, 360), (535, 420), (520, 496)], "#284D61", 23)
+    c.rounded_rect(502, 482, 561, 506, 11, fill="#DDF26F", outline=INK, width=6)
+    # 前腿
+    c.line([(470, 360), (410, 408), (355, 390)], INK, 33)
+    c.line([(470, 360), (410, 408), (355, 390)], "#284D61", 23)
+    c.rounded_rect(313, 375, 370, 402, 13, fill="#DDF26F", outline=INK, width=6, deg=8)
+    # 躯干
+    c.line([(478, 302), (470, 364)], INK, 53)
+    c.line([(478, 302), (470, 364)], "#FF6543", 39)
+    # 手臂
+    c.line([(473, 310), (535, 294), (565, 258)], INK, 27)
+    c.line([(473, 310), (535, 294), (565, 258)], "#F6C58F", 17)
+    c.ellipse(568, 253, 12, 12, fill="#F6C58F", outline=INK, width=5)
+    c.line([(462, 314), (414, 324), (388, 352)], INK, 27)
+    c.line([(462, 314), (414, 324), (388, 352)], "#F6C58F", 17)
+    c.ellipse(384, 354, 12, 12, fill="#F6C58F", outline=INK, width=5)
+    # 头 + 帽子
+    c.ellipse(486, 261, 29, 31, fill="#F6C58F", outline=INK, width=6)
+    c.ellipse(498, 263, 4, 4, fill=INK)
+    c.rounded_rect(460, 231, 515, 253, 11, fill="#DDF26F", outline=INK, width=5)
+    c.line([(480, 230), (480, 216), (504, 222)], INK, 6)
+    # 运动轨迹与飞鸟
+    c.line([(630, 302), (675, 292)], rgba("#FFFFFF", 190), 5)
+    c.line([(615, 318), (660, 307)], rgba("#FFFFFF", 160), 4)
+    c.line([(585, 222), (596, 214), (606, 220)], "#315345", 4)
+    c.line([(615, 202), (625, 194), (636, 200)], "#315345", 4)
+    c.save(COMMUNITY_DIR / "post_run.png")
+
+    # 2) 撸铁日常 ---------------------------------------------------------------
+    c = Canvas(W_, H_, scale=1)
+    c.polygon([(0, 0), (W_, 0), (W_, H_), (0, H_)], fill="#173E36")
+    c.ellipse(485, 286, 320, 300, fill=rgba("#DDF26F", 35))
+    c.ellipse(485, 290, 234, 222, outline=rgba("#DDF26F", 80), width=4)
+    for x in range(44, W_, 70):
+        for y in range(36, H_, 70):
+            c.ellipse(x, y, 3, 3, fill=rgba("#DDF26F", 45))
+    c.ellipse(486, 478, 280, 30, fill=rgba("#08251E", 120))
+    # 杠杆
+    c.line([(286, 292), (674, 292)], INK, 40, rounded=True)
+    c.line([(286, 292), (674, 292)], "#D4DDD8", 26, rounded=True)
+    # 杠铃片
+    for x0, x1, col, inner in ((196, 266, "#FF6543", "#B53E25"), (266, 304, "#F6B84D", "#BC7C16"),
+                              (656, 694, "#F6B84D", "#BC7C16"), (694, 764, "#FF6543", "#B53E25")):
+        c.rounded_rect(x0, 184, x1, 400, 24, fill=col, outline=INK, width=8)
+        c.rounded_rect(x0 + 17, 214, x1 - 17, 370, 13, fill=inner, outline=None)
+    c.line([(220, 198), (245, 198)], rgba("#FFE8DB", 180), 7)
+    c.line([(721, 198), (744, 198)], rgba("#FFE8DB", 180), 7)
+    # 闪光符号
+    for x, y, r, col in ((168, 126, 16, "#DDF26F"), (802, 150, 12, "#F6B84D"), (814, 396, 20, "#DDF26F"), (150, 420, 10, "#FF8D6E")):
+        c.polygon(star4(x, y, r, col, None, 0, 0.27)[0], fill=col)
+    c.save(COMMUNITY_DIR / "post_gym.png")
+
+    # 3) 公园带宠散步 -----------------------------------------------------------
+    c = Canvas(W_, H_, scale=1)
+    for y0, col in ((0, "#BFE8F5"), (170, "#D1EEF7"), (300, "#F1F6DE"), (390, "#D9EDCB")):
+        c.polygon([(0, y0), (W_, y0), (W_, H_), (0, H_)], fill=col)
+    c.ellipse(790, 132, 74, 74, fill="#FFE37D")
+    c.ellipse(130, 126, 95, 28, fill=rgba("#FFFFFF", 175))
+    c.ellipse(230, 105, 76, 32, fill=rgba("#FFFFFF", 165))
+    c.ellipse(746, 226, 92, 28, fill=rgba("#FFFFFF", 105))
+    c.polygon(catmull([(0, 350), (220, 290), (430, 328), (620, 306), (820, 330), (960, 302), (960, 560), (0, 560)], True, 14), fill="#8FCBAA")
+    for tx, ty, r, trunkx in ((100, 285, 96, 100), (258, 320, 67, 258), (806, 280, 92, 806), (900, 342, 59, 900)):
+        c.rounded_rect(trunkx - 12, ty + 30, trunkx + 12, ty + 220, 10, fill="#7B5A3A")
+        c.ellipse(tx, ty, r, r * 0.95, fill="#3C8A67")
+        c.ellipse(tx - r * 0.2, ty - r * 0.15, r * 0.55, r * 0.48, fill="#71B995")
+        c.ellipse(tx - r * 0.5, ty + r * 0.15, r * 0.35, r * 0.32, fill="#286C54")
+    # 弯曲步道
+    path = catmull([(180, 590), (270, 470), (420, 404), (490, 375), (560, 410), (700, 470), (790, 590)], True, 14)
+    c.polygon(path, fill="#F6E4BD")
+    # 草地纹理
+    for x, y in ((350, 490), (610, 505), (745, 410), (310, 392), (884, 480)):
+        c.line([(x - 8, y), (x - 4, y - 14)], "#457C62", 4)
+        c.line([(x, y), (x + 3, y - 17)], "#457C62", 4)
+    # 奶酥龙（带宠散步的主角）
+    pet = Image.open(PET_DIR / "pet_advance_happy.png").convert("RGBA").resize((250, 250), Image.Resampling.LANCZOS)
+    c.im.alpha_composite(pet, (460, 252))
+    # 牵绳和主人剪影
+    c.line(catmull([(530, 350), (600, 408), (690, 390), (730, 330)], False, 16), "#C05B3D", 6)
+    # 主人
+    c.ellipse(740, 280, 26, 28, fill="#F5C794", outline=INK, width=6)
+    c.ellipse(750, 281, 3, 3, fill=INK)
+    c.line([(728, 316), (716, 398)], INK, 71)
+    c.line([(728, 316), (716, 398)], "#6E5AE8", 55)
+    c.line([(716, 398), (700, 464), (674, 486)], INK, 29)
+    c.line([(716, 398), (700, 464), (674, 486)], "#314B61", 19)
+    c.line([(716, 398), (746, 450), (782, 470)], INK, 29)
+    c.line([(716, 398), (746, 450), (782, 470)], "#314B61", 19)
+    c.line([(738, 324), (704, 340), (732, 374)], INK, 23)
+    c.line([(738, 324), (704, 340), (732, 374)], "#F5C794", 14)
+    c.line([(715, 384), (740, 420)], "#DDF26F", 8)
+    # 路边爪印
+    for px, py, rot in ((350, 500, -15), (398, 470, -10), (440, 452, -4), (403, 430, 10)):
+        dots = [(px, py + 6)]
+        for dx, dy in ((-15, -8), (-5, -16), (7, -16), (16, -7)):
+            dots.append((px + dx, py + dy))
+        for dx, dy in dots:
+            c.ellipse(dx, dy, 5, 6.5, fill=rgba("#A35B39", 150))
+    c.save(COMMUNITY_DIR / "post_walk.png")
+
+    # 4) 训练日便当 -------------------------------------------------------------
+    c = Canvas(W_, H_, scale=1)
+    c.polygon([(0, 0), (W_, 0), (W_, H_), (0, H_)], fill="#F5B099")
+    c.ellipse(480, 315, 382, 224, fill="#F9D8B8", outline="#DFA579", width=8)
+    c.ellipse(480, 290, 302, 184, fill="#FFFDF7", outline=INK, width=8)
+    c.ellipse(480, 300, 272, 158, fill="#F8F1E4")
+    # 糙米饭
+    c.ellipse(355, 304, 114, 82, fill="#D9B883", outline=INK, width=6, deg=-10)
+    for rx, ry in ((320, 280), (360, 266), (295, 316), (345, 306), (386, 322), (407, 292), (330, 342), (365, 340)):
+        c.ellipse(rx, ry, 14, 7, fill="#F0D6A8", deg=-24)
+    # 鸡胸切片
+    for i in range(4):
+        x = 492 + i * 38
+        y = 272 + i * 11
+        c.rounded_rect(x, y, x + 76, y + 32, 15, fill="#E8A464", outline=INK, width=5, deg=14)
+        c.line([(x + 14, y + 16), (x + 55, y + 1)], rgba("#FFE3BE", 175), 4)
+    # 西兰花
+    for bx, by, col, dark in ((609, 345, "#4BA266", "#286B49"), (666, 316, "#56AE6A", "#2A7250"), (706, 355, "#44935D", "#245F43")):
+        c.rounded_rect(bx - 7, by + 6, bx + 7, by + 47, 7, fill="#88BB70")
+        c.ellipse(bx, by, 35, 28, fill=col, outline=INK, width=5)
+        c.ellipse(bx - 10, by - 7, 8, 7, fill=rgba("#A9E1A1", 170))
+        c.ellipse(bx + 13, by + 5, 6, 5, fill=dark)
+    # 溏心蛋
+    c.ellipse(520, 360, 60, 43, fill="#FFFAEF", outline=INK, width=5, deg=-9)
+    c.ellipse(527, 357, 28, 26, fill="#FFC84D", outline="#D38F20", width=4)
+    c.ellipse(520, 350, 7, 5, fill=rgba("#FFF4C5", 200))
+    # 小番茄
+    for sx, sy, rr in ((605, 394, 16), (645, 405, 13)):
+        c.ellipse(sx, sy, rr, rr, fill="#F0644E", outline=INK, width=4)
+        c.ellipse(sx - 4, sy - 5, 4, 3, fill=rgba("#FFFFFF", 150))
+    # 水杯 & 餐叉
+    c.rounded_rect(72, 114, 182, 256, 26, fill="#CDEFF0", outline=INK, width=8)
+    c.rounded_rect(82, 126, 172, 153, 12, fill="#E8FBF8")
+    c.ellipse(127, 194, 26, 26, fill="#F8DE6F", outline="#D4A332", width=4)
+    for i in range(3):
+        c.line([(120 + i * 7, 188), (125 + i * 5, 200)], "#F8DE6F", 3)
+    c.line([(848, 150), (848, 420)], INK, 16)
+    c.rounded_rect(835, 420, 861, 500, 11, fill="#E3DDD2", outline=INK, width=5)
+    for dx in (-24, -8, 8, 24):
+        c.line([(848 + dx, 136), (848 + dx, 206)], INK, 7)
+        c.line([(848 + dx, 136), (848 + dx, 206)], "#E3DDD2", 3)
+    # 餐巾 + 小叶子
+    c.line([(756, 438), (822, 488)], rgba("#FFF1D9", 200), 6)
+    c.line([(788, 452), (824, 436)], "#3A8A61", 6)
+    c.ellipse(824, 435, 13, 7, fill="#60B780", deg=25)
+    c.save(COMMUNITY_DIR / "post_bento.png")
 
 
 # ---------------------------------------------------------------------------
@@ -1407,7 +1616,7 @@ def make_gear_preview(out_dir: Path, gear_ids: Sequence[str]):
 # Entry point
 # ---------------------------------------------------------------------------
 def main():
-    for p in (PET_DIR, GEAR_DIR, TAB_DIR, DOC_DIR):
+    for p in (PET_DIR, GEAR_DIR, TAB_DIR, COMMUNITY_DIR, DOC_DIR):
         p.mkdir(parents=True, exist_ok=True)
 
     # Pet sprites: 6 classic eggs + 5 dragon stages x 3 moods, plus two egg variants.
@@ -1430,14 +1639,17 @@ def main():
         c.save(GEAR_DIR / f"{gid}.png")
 
     make_tab_icons()
+    make_community_images()
     make_pets_preview(DOC_DIR)
     make_gear_preview(DOC_DIR, list(GEAR_DRAWERS))
     pet_bytes = sum(f.stat().st_size for f in PET_DIR.glob("*.png"))
     gear_bytes = sum(f.stat().st_size for f in GEAR_DIR.glob("*.png"))
     tab_bytes = sum(f.stat().st_size for f in TAB_DIR.glob("*.png"))
+    community_bytes = sum(f.stat().st_size for f in COMMUNITY_DIR.glob("*.png"))
     print(f"pets: {len(list(PET_DIR.glob('*.png')))} files / {pet_bytes / 1024:.1f} KB")
     print(f"gear: {len(list(GEAR_DIR.glob('*.png')))} files / {gear_bytes / 1024:.1f} KB")
     print(f"tab:  {len(list(TAB_DIR.glob('*.png')))} files / {tab_bytes / 1024:.1f} KB")
+    print(f"community art: {len(list(COMMUNITY_DIR.glob('*.png')))} files / {community_bytes / 1024:.1f} KB")
 
 
 if __name__ == "__main__":

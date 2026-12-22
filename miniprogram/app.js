@@ -1,12 +1,14 @@
 // app.js —— 健宠日记 全局入口
 const store = require('./utils/store.js');
 const CONFIG = require('./utils/config.js');
+const backend = require('./utils/backend.js');
 
 App({
   globalData: {
     launchAt: Date.now(),
-    // 云开发开关：在「设置」里打开后，store 会把数据同步到云数据库
-    cloudReady: false
+    // 3.0：配置 utils/config.js 的 CLOUD.envId 后，账号与社区走云函数 api
+    cloudReady: false,
+    cloudMode: 'local'
   },
 
   onLaunch() {
@@ -16,21 +18,26 @@ App({
     // 1. 初始化本地数据（首次进入会写入一份全新存档）
     store.init();
 
-    // 2. 可选：初始化云开发。未配置环境 ID 时自动跳过，不影响本地体验
+    // 2. 初始化账号 / 社区后端：配置了云环境走云函数，否则自动使用本机体验社区
     const settings = store.state.settings || {};
-    if (settings.useCloud && settings.cloudEnv && wx.cloud) {
+    const envId = String(CONFIG.CLOUD.envId || (settings.useCloud ? settings.cloudEnv : '') || '').trim();
+    let remote = false;
+    if (envId && wx.cloud) {
       try {
-        wx.cloud.init({ env: settings.cloudEnv, traceUser: true });
+        wx.cloud.init({ env: envId, traceUser: true });
         this.globalData.cloudReady = true;
+        remote = true;
       } catch (err) {
-        console.warn('[健宠日记] 云开发初始化失败，已降级为本地存储', err);
+        console.warn('[健宠日记] 云开发初始化失败，账号与社区已降级为本机体验模式', err);
       }
     }
+    backend.setRemote(remote);
+    this.globalData.cloudMode = remote ? 'cloud' : 'local';
 
     // 3. 记录一次「打开行为」，用于计算宠物饱食度衰减与断签
     store.tick();
 
-    console.log(`[${CONFIG.APP_NAME}] 启动完成，当前宠物体态：`, store.state.pet.stageKey);
+    console.log(`[${CONFIG.APP_NAME}] 启动完成，当前宠物体态：`, store.state.pet.stageKey, '| 社区模式：', this.globalData.cloudMode);
   },
 
   onShow() {

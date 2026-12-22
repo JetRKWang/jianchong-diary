@@ -1,5 +1,5 @@
 {
-  "description": "健宠日记 2.0 —— 健身打卡 + 2D 奶酥龙养成 + 成长手记 微信小程序",
+  "description": "健宠日记 3.0 —— 健身打卡 + 2D 奶酥龙养成 + 账号与运动同好社区 微信小程序",
   "miniprogramRoot": "miniprogram/",
   "cloudfunctionRoot": "cloudfunctions/",
   "compileType": "miniprogram",
@@ -88,6 +88,24 @@
         {
           "name": "成长手记",
           "pathName": "pages/journal/journal",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "同好社区",
+          "pathName": "pages/community/community",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "我的主页",
+          "pathName": "pages/me/me",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "发布动态",
+          "pathName": "pages/post-create/post-create",
           "query": "",
           "scene": null
         },

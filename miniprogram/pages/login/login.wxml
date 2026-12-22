@@ -1,73 +1,134 @@
-<!-- pages/login/login.wxml —— 2D 奶酥龙启动页 / 新手引导 -->
-<view class="lg">
-  <view class="lg__deco lg__deco--a"></view>
-  <view class="lg__deco lg__deco--b"></view>
-  <view class="lg__deco lg__deco--c"></view>
+<!-- pages/login/login.wxml —— 3.0 账号创建 / 登录 & 领养奶酥龙 -->
+<view class="login-page">
 
-  <view class="lg__hero">
-    <view class="lg__badge"><text class="lg__badge-dot"></text>2D 陪伴养成 · 每日成长手记</view>
-    <view class="lg__art-wrap">
-      <view class="lg__art-halo"></view>
-      <view class="lg__cloud lg__cloud--l">☁</view>
-      <view class="lg__cloud lg__cloud--r">☁</view>
-      <image class="lg__egg-art" src="{{eggArt}}" mode="aspectFit" />
-      <view class="lg__float lg__float--a">✦</view>
-      <view class="lg__float lg__float--b">♥</view>
-      <view class="lg__float lg__float--c">✦</view>
-    </view>
-    <view class="lg__brand">健宠日记</view>
-    <view class="lg__slogan">每天动一动，陪它慢慢长大</view>
-  </view>
-
-  <view class="lg__panel">
-    <view class="lg__panel-head">
-      <view class="lg__panel-title">从一颗蛋开始</view>
-      <view class="lg__panel-sub">选一个你喜欢的奶酥蛋，破壳后会变成独一无二的 2D 奶酥龙</view>
-    </view>
-
-    <view class="lg__eggs">
-      <view
-        class="lg__opt {{eggIndex === index ? 'is-on' : ''}}"
-        wx:for="{{eggs}}"
-        wx:key="id"
-        data-index="{{index}}"
-        bindtap="onPickEgg"
-      >
-        <view class="lg__check" wx:if="{{eggIndex === index}}">✓</view>
-        <image class="lg__mini" src="{{item.art}}" mode="aspectFit" />
-        <view class="lg__optname">{{item.name}}</view>
-        <view class="lg__optdesc">{{item.desc}}</view>
+  <view class="login-hero">
+    <view class="login-hero__orb login-hero__orb--a"></view>
+    <view class="login-hero__orb login-hero__orb--b"></view>
+    <view class="login-brand">
+      <view class="login-brand__mark">🐾</view>
+      <view>
+        <view class="login-brand__name">健宠日记</view>
+        <view class="login-brand__ver">3.0 · 运动同好社区</view>
       </view>
     </view>
+    <view class="login-headline">动起来，<view>把生活养得闪闪发光。</view></view>
+    <view class="login-sub">健身打卡 · 2D 奶酥龙养成 · 和同好分享每一次坚持</view>
+    <view class="login-pets">
+      <image class="login-pet login-pet--a" src="/assets/pets/pet_baby_happy.png" mode="aspectFit" />
+      <image class="login-pet login-pet--c" src="/assets/pets/pet_advance_normal.png" mode="aspectFit" />
+      <image class="login-pet login-pet--b" src="/assets/pets/pet_legend_happy.png" mode="aspectFit" />
+    </view>
+    <view class="login-tags">
+      <text class="login-tag">✓ 2D 成长宠物</text>
+      <text class="login-tag">✓ 健身打卡</text>
+      <text class="login-tag">✓ 同好社区</text>
+    </view>
+  </view>
 
-    <view class="lg__section">
-      <view class="lg__label">给未来的奶酥龙起个名字</view>
+  <view class="login-sheet">
+    <view class="login-progress">
+      <view class="login-progress__item {{step === 1 ? 'is-on' : 'is-done'}}"><text>1</text><view>账号</view></view>
+      <view class="login-progress__line {{step === 2 ? 'is-on' : ''}}"></view>
+      <view class="login-progress__item {{step === 2 ? 'is-on' : ''}}"><text>2</text><view>奶酥龙</view></view>
+    </view>
+
+    <!-- 第一步：账号资料 -->
+    <block wx:if="{{step === 1}}">
+      <view class="login-title">创建你的运动账号</view>
+      <view class="login-desc">不用手机号注册，选一个头像、取个名字，就能拥有自己的健宠主页。</view>
+
+      <view class="login-label">选一个代表你的头像</view>
+      <view class="avatar-grid">
+        <view
+          wx:for="{{avatars}}"
+          wx:key="key"
+          class="avatar-option {{avatarKey === item.key ? 'is-on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onPickAvatar"
+        >
+          <view class="avatar-option__face" style="background: {{item.bg}}">{{item.emoji}}</view>
+          <view class="avatar-option__name">{{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="login-label login-label--gap">怎么称呼你</view>
+      <view class="login-input-wrap">
+        <text class="login-input-prefix">@</text>
+        <input
+          class="login-input"
+          value="{{nickName}}"
+          maxlength="16"
+          placeholder="给自己取个昵称（必填）"
+          placeholder-class="login-ph"
+          bindinput="onNickInput"
+        />
+      </view>
+
+      <view class="login-label login-label--gap">你现在的运动目标</view>
+      <view class="goal-grid">
+        <view
+          wx:for="{{goals}}"
+          wx:key="key"
+          class="goal-option {{goalKey === item.key ? 'is-on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onPickGoal"
+        >
+          <text class="goal-option__icon">{{item.icon}}</text>
+          <text class="goal-option__label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="login-mode {{isCloud ? 'is-cloud' : ''}}">
+        <text class="login-mode__dot"></text>
+        <text>{{isCloud ? '云社区已连接：登录后会同步你的账号资料' : '体验模式：全部功能可用，账号与社区数据先保存在本机'}}</text>
+      </view>
+
+      <button class="btn btn--primary btn--block login-next" bindtap="onNext">下一步 · 领养奶酥龙 →</button>
+    </block>
+
+    <!-- 第二步：选蛋 & 起名 -->
+    <block wx:else>
+      <view class="login-title">选一颗蛋，开始你们的陪伴</view>
+      <view class="login-desc">这是 {{nickName}} 的专属奶酥龙。破壳后，它会陪你打卡、一起长大。</view>
+
+      <view class="egg-preview">
+        <view class="egg-preview__glow"></view>
+        <image class="egg-preview__img" src="{{eggArt}}" mode="aspectFit" />
+        <view class="egg-preview__label">{{eggs[eggIndex].name}} · {{eggs[eggIndex].desc}}</view>
+      </view>
+
+      <view class="egg-grid">
+        <view
+          wx:for="{{eggs}}"
+          wx:key="id"
+          class="egg-option {{eggIndex === index ? 'is-on' : ''}}"
+          data-index="{{index}}"
+          bindtap="onPickEgg"
+        >
+          <image class="egg-option__img" src="{{item.art}}" mode="aspectFit" />
+          <view class="egg-option__name">{{item.name}}</view>
+          <view class="egg-option__desc">{{item.desc}}</view>
+          <view class="egg-option__tick" wx:if="{{eggIndex === index}}">✓</view>
+        </view>
+      </view>
+
+      <view class="login-label login-label--gap">给未来的奶酥龙起个名字</view>
       <input
-        class="lg__input"
+        class="login-input login-input--plain"
         value="{{petName}}"
         maxlength="8"
-        placeholder="最多 8 个字"
-        placeholder-class="lg__ph"
+        placeholder="比如：小酥（最多 8 个字）"
+        placeholder-class="login-ph"
         bindinput="onPetName"
       />
-      <view class="lg__hint">之后可以在宠物屋改名</view>
-    </view>
 
-    <view class="lg__section lg__section--last">
-      <view class="lg__label">怎么称呼你 <text class="lg__optional">选填</text></view>
-      <input
-        class="lg__input"
-        value="{{nickName}}"
-        maxlength="12"
-        placeholder="留空就叫你「训练家」"
-        placeholder-class="lg__ph"
-        bindinput="onNickName"
-      />
-    </view>
+      <button class="btn btn--primary btn--block login-next" disabled="{{submitting}}" bindtap="onEnter">
+        {{submitting ? '正在准备账号…' : (isCloud ? '微信一键登录 · 开始养它' : '创建账号 · 开始养它')}}
+      </button>
+      <view class="login-back" bindtap="onBack">← 返回上一步改资料</view>
+    </block>
+
+    <view class="login-foot">账号只用于同步昵称、发帖与互动 · 不收集手机号</view>
   </view>
 
-  <view class="lg__foot">
-    <button class="btn btn--primary btn--block lg__enter" bindtap="onEnter">开始养它</button>
-    <view class="lg__tip">数据仅保存在本机 · 不需要注册账号 · 随时可以重新开始</view>
-  </view>
 </view>

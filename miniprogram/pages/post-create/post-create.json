@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "发布动态",
+  "navigationBarBackgroundColor": "#F4F0E6",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F4F0E6",
+  "usingComponents": {
+    "pet-view": "/components/pet-view/index"
+  }
+}

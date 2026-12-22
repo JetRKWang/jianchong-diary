@@ -1,0 +1,69 @@
+<!-- pages/user/user.wxml —— 同好主页 -->
+<view class="user-page">
+
+  <view wx:if="{{loading}}" class="user-loading">正在拜访这位同好…</view>
+
+  <view wx:elif="{{error}}" class="page user-error">
+    <view class="user-error__icon">🛰️</view>
+    <view class="user-error__title">没有找到这位同好</view>
+    <view class="user-error__text">{{error}}</view>
+    <button class="btn btn--primary btn--sm mt16" bindtap="load">再试一次</button>
+  </view>
+
+  <view wx:else>
+    <view class="user-hero">
+      <view class="user-hero__shape user-hero__shape--a"></view>
+      <view class="user-hero__shape user-hero__shape--b"></view>
+      <view class="user-hero__eyebrow">COMMUNITY FRIEND · 同好主页</view>
+      <view class="user-hero__main">
+        <view class="user-avatar" style="background: {{avatarMeta.bg}}">{{avatarMeta.emoji}}</view>
+        <view class="flex1 user-main-info">
+          <view class="user-name">{{profile.user.nickName}}</view>
+          <view class="user-badges">
+            <text class="user-badge user-badge--lime">{{goalMeta.icon}} {{goalMeta.label}}</text>
+            <text class="user-badge">加入 {{profile.user.createdAt ? '健宠社区' : '健宠社区'}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="user-bio">{{profile.user.bio ? profile.user.bio : '这位同好还没有写简介，先看看 TA 的分享吧。'}}</view>
+      <view class="user-stats">
+        <view class="user-stat"><view class="user-stat__num">{{profile.user.postCount}}</view><view class="user-stat__label">动态</view></view>
+        <view class="user-stat"><view class="user-stat__num">{{profile.user.likesReceived}}</view><view class="user-stat__label">获赞</view></view>
+        <view class="user-stat"><view class="user-stat__num">{{profile.user.followingCount}}</view><view class="user-stat__label">关注</view></view>
+        <view class="user-stat"><view class="user-stat__num">{{profile.user.followerCount}}</view><view class="user-stat__label">粉丝</view></view>
+      </view>
+      <view wx:if="{{!profile.isMine}}" class="user-follow {{profile.isFollowing ? 'is-following' : ''}}" bindtap="onFollow">
+        {{followPending ? '处理中…' : (profile.isFollowing ? '已关注 · 为 TA 加油' : '+ 关注 TA')}}
+      </view>
+      <view wx:else class="user-follow user-follow--self" bindtap="onEditSelf">这是我的主页 · 去个人中心</view>
+    </view>
+
+    <view class="user-content">
+      <view class="user-section-head">
+        <view>
+          <view class="user-kicker">SHARES & MOMENTS</view>
+          <view class="user-section-title">TA 的分享</view>
+        </view>
+        <view class="user-count">{{posts.length}} 条</view>
+      </view>
+
+      <view wx:if="{{!posts.length}}" class="user-empty">
+        <view class="user-empty__icon">🌱</view>
+        <view class="user-empty__title">TA 还没有发布动态</view>
+        <view class="user-empty__text">关注一下，等 TA 下次分享训练和奶酥龙吧。</view>
+      </view>
+
+      <post-card
+        wx:for="{{posts}}"
+        wx:key="id"
+        post="{{item}}"
+        show-follow="{{false}}"
+        bind:open="onOpenPost"
+        bind:like="onLikePost"
+        bind:favorite="onFavoritePost"
+        bind:comment="onCommentPost"
+      />
+    </view>
+  </view>
+
+</view>
