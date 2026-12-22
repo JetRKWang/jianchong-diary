@@ -147,11 +147,16 @@ function escapeHtml(v) {
   return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function parseWxml(src) {
-  src = src.replace(/<!--[\s\S]*?-->/g, '');
   const root = { type: 'root', tag: '#root', attrs: {}, children: [] };
   const stack = [root];
   let i = 0;
   while (i < src.length) {
+    if (src.startsWith('<!--', i)) {
+      const commentEnd = src.indexOf('-->', i + 4);
+      if (commentEnd < 0) throw new Error('Unclosed WXML comment');
+      i = commentEnd + 3;
+      continue;
+    }
     if (src[i] === '<') {
       let j = i + 1, quote = null;
       for (; j < src.length; j++) {
