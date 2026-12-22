@@ -14,6 +14,10 @@ let subscribers = [];
 
 /* ==================== 存档结构 ==================== */
 
+function freshCare() {
+  return { checkin: false, feed: 0, touch: 0, giftClaimed: false };
+}
+
 function defaultState() {
   const now = Date.now();
   const today = util.todayStr();
@@ -72,7 +76,8 @@ function defaultState() {
       expEarned: 0,
       minutes: 0,
       perfectRewarded: false,
-      streakRewarded: []
+      streakRewarded: [],
+      care: freshCare()
     },
 
     history: {}, // { 'YYYY-MM-DD': { tasks, standalone, coin, exp, minutes } }
@@ -86,13 +91,15 @@ function defaultState() {
     },
 
     achievements: {}, // { achievementId: unlockTimestamp }
+    journal: [], // 成长手记：自动记录 + 用户手写，最多保留最近 240 条
 
     stats: {
       totalTasks: 0,
       totalMinutes: 0,
       feedCount: 0,
       touchCount: 0,
-      shopCount: 0
+      shopCount: 0,
+      careDays: 0
     },
 
     settings: {
@@ -129,6 +136,11 @@ function migrate(old) {
   merged.stats = Object.assign({}, base.stats, old.stats || {});
   merged.settings = Object.assign({}, base.settings, old.settings || {});
   merged.inventory = Object.assign({}, base.inventory, old.inventory || {});
+  merged.today.care = Object.assign(freshCare(), (old.today && old.today.care) || {});
+  merged.journal = Array.isArray(old.journal) ? old.journal.slice(-240) : [];
+  if (!Array.isArray(merged.today.streakRewarded)) merged.today.streakRewarded = [];
+  if (!Array.isArray(merged.today.tasks)) merged.today.tasks = [];
+  if (!Array.isArray(merged.today.standalone)) merged.today.standalone = [];
   if (!merged.pet.ownedClothes) merged.pet.ownedClothes = [];
   if (!merged.pet.wornOnce) merged.pet.wornOnce = {};
   if (!merged.plan.overrides) merged.plan.overrides = {};
@@ -147,6 +159,32 @@ function persist() {
     console.error('[store] 写入存档失败', e);
     util.toast('存档写入失败，请检查存储空间');
   }
+}
+
+/* ==================== 成长手记 ==================== */
+
+/**
+ * 往成长手记追加一条记录。自动记录与用户手写共用一条时间线。
+ * source: 'auto'（打卡、喂养、进化等）| 'user'（用户亲手写下）
+ */
+function addJournal(s, entry) {
+  if (!Array.isArray(s.journal)) s.journal = [];
+  const now = Date.now();
+  const record = Object.assign({
+    id: util.uid('j'),
+    at: now,
+    date: util.dateStr(new Date(now)),
+    source: 'auto',
+    type: 'note',
+    icon: '✨',
+    title: '',
+    text: '',
+    moodKey: '',
+    refUid: ''
+  }, entry);
+  s.journal.push(record);
+  if (s.journal.length > 240) s.journal = s.journal.slice(-240);
+  return record;
 }
 
 /* ==================== 生命周期 ==================== */
@@ -251,7 +289,8 @@ function rollDate() {
     expEarned: 0,
     minutes: 0,
     perfectRewarded: false,
-    streakRewarded: []
+    streakRewarded: [],
+    care: freshCare()
   };
   return true;
 }
@@ -271,6 +310,14 @@ function finishLogin(payload) {
     if (payload.eggId) s.pet.eggId = payload.eggId;
     s.today.tasks = game.buildDailyTasks(s, s.today.date);
     s.pet.lastDecayAt = Date.now();
+    if (!s.journal || !s.journal.length) {
+      addJournal(s, {
+        type: 'begin',
+        icon: '🥚',
+        title: '你好，我是' + s.pet.name,
+        text: '从一颗蛋开始，我们的成长手记翻开了第一页。每天动一动，陪你慢慢长大。'
+      });
+    }
   });
 }
 
@@ -376,6 +423,23 @@ function completeTask(uid) {
     s.today.minutes += estimateMinutes(task);
 
     const ci = registerCheckin();
+    s.today.care = s.today.care || freshCare();
+    s.today.care.checkin = true;
+    addJournal(s, {
+      type: 'checkin',
+      icon: task.icon || '✅',
+      title: '完成「' + task.name + '」',
+      text: '为今天攒下 ' + coin + ' 金币和 ' + exp + ' 点经验，' + s.pet.name + '也为你骄傲。',
+      refUid: task.uid
+    });
+    if (ci.milestone) {
+      addJournal(s, {
+        type: 'milestone',
+        icon: '🔥',
+        title: '连续打卡 ' + ci.milestone.days + ' 天',
+        text: '坚持被认真记下了：额外收获 ' + ci.milestone.coin + ' 金币、' + ci.milestone.exp + ' 经验。'
+      });
+    }
 
     // 全勤奖励
     let perfect = null;
@@ -395,8 +459,23 @@ function completeTask(uid) {
       };
       if (r.levelUps.length === 0) {
         r.levelUps = pr.levelUps;
-        r.stageChanged = pr.stageChanged;
       }
+      if (pr.stageChanged) r.stageChanged = true;
+      addJournal(s, {
+        type: 'milestone',
+        icon: '🎯',
+        title: '今日全勤',
+        text: '今天的任务全部完成，额外收获 ' + CONFIG.REWARD.perfectDayCoin + ' 金币。'
+      });
+    }
+    if (r.stageChanged) {
+      const st = game.stageOf(s.pet.level);
+      addJournal(s, {
+        type: 'evolve',
+        icon: '🌟',
+        title: s.pet.name + '进化成了「' + st.name + '」',
+        text: st.title + '。新的 2D 形态已经换好，去宠物屋看看它吧。'
+      });
     }
 
     result = {
@@ -437,6 +516,10 @@ function undoTask(uid) {
     s.today.expEarned = Math.max(0, s.today.expEarned - exp);
     s.today.minutes = Math.max(0, s.today.minutes - estimateMinutes(task));
     s.today.perfectRewarded = false;
+    // 撤销任务时，同步撤下这条自动生成的打卡手记；其他奖励仍按既有规则处理。
+    s.journal = (s.journal || []).filter(function (x) {
+      return !(x.source === 'auto' && x.refUid === uid && x.type === 'checkin');
+    });
   });
   return { ok: true };
 }
@@ -560,6 +643,31 @@ function logWorkout(payload) {
     s.today.minutes += minutes;
 
     const ci = registerCheckin();
+    s.today.care = s.today.care || freshCare();
+    s.today.care.checkin = true;
+    addJournal(s, {
+      type: 'workout',
+      icon: record.icon,
+      title: '自由训练 · ' + record.name,
+      text: '认认真真动了 ' + minutes + ' 分钟，收获 ' + coin + ' 金币和 ' + exp + ' 点经验。'
+    });
+    if (ci.milestone) {
+      addJournal(s, {
+        type: 'milestone',
+        icon: '🔥',
+        title: '连续打卡 ' + ci.milestone.days + ' 天',
+        text: '坚持被认真记下了：额外收获 ' + ci.milestone.coin + ' 金币、' + ci.milestone.exp + ' 经验。'
+      });
+    }
+    if (r.stageChanged) {
+      const st = game.stageOf(s.pet.level);
+      addJournal(s, {
+        type: 'evolve',
+        icon: '🌟',
+        title: s.pet.name + '进化成了「' + st.name + '」',
+        text: st.title + '。新的 2D 形态已经换好，去宠物屋看看它吧。'
+      });
+    }
     result = {
       ok: true,
       coin: coin,
@@ -592,6 +700,17 @@ function feedPet(foodId) {
     s.pet.hunger = util.clamp(s.pet.hunger + food.hunger, 0, 100);
     s.pet.mood = util.clamp(s.pet.mood + food.mood + CONFIG.REWARD.feedMoodGain, 0, 100);
     s.stats.feedCount += 1;
+    s.today.care = s.today.care || freshCare();
+    const firstFeedToday = !s.today.care.feed;
+    s.today.care.feed = (s.today.care.feed || 0) + 1;
+    if (firstFeedToday) {
+      addJournal(s, {
+        type: 'feed',
+        icon: food.icon || '🍙',
+        title: '投喂了「' + food.name + '」',
+        text: '吃饱饱，才有力气继续探索世界。今天的' + s.pet.name + '看起来更圆了一点点。'
+      });
+    }
     result = {
       ok: true,
       food: food,
@@ -613,14 +732,114 @@ function touchPet() {
   commit(function (s) {
     s.pet.__lastTouch = now;
     const lines = ['它眯起眼睛蹭了蹭你的手', '它原地转了一圈', '它好像有点开心', '它举起小爪子碰了碰你'];
+    const line = lines[Math.floor(Math.random() * lines.length)];
+    s.today.care = s.today.care || freshCare();
+    const firstTouchToday = !s.today.care.touch;
+    s.today.care.touch = (s.today.care.touch || 0) + 1;
+    if (firstTouchToday) {
+      addJournal(s, {
+        type: 'touch',
+        icon: '🫶',
+        title: '收到一个暖暖的蹭蹭',
+        text: line + '。' + s.pet.name + '把今天份的想念交给你啦。'
+      });
+    }
     result = {
       ok: true,
       mood: (s.pet.mood = util.clamp(s.pet.mood + CONFIG.REWARD.touchMoodGain, 0, 100)),
-      line: lines[Math.floor(Math.random() * lines.length)]
+      line: line
     };
     s.stats.touchCount += 1;
   });
   return result;
+}
+
+/* ==================== 今日陪伴礼 ==================== */
+
+function claimCareGift() {
+  if (!ready) init();
+  const today = state.today || {};
+  const care = today.care || freshCare();
+  const checked = !!(care.checkin ||
+    (today.tasks || []).some(function (x) { return x.done; }) ||
+    (today.standalone || []).length);
+  if (care.giftClaimed) return { ok: false, msg: '今天的陪伴礼已经领过啦' };
+  if (!(checked && care.feed > 0 && care.touch > 0)) {
+    return { ok: false, msg: '还有陪伴小事没完成哦' };
+  }
+
+  let result = null;
+  commit(function (s) {
+    s.today.care = s.today.care || freshCare();
+    s.today.care.checkin = true;
+    s.today.care.giftClaimed = true;
+    const coin = CONFIG.REWARD.dailyCareCoin;
+    const exp = CONFIG.REWARD.dailyCareExp;
+    grantCoins(coin, '今日陪伴礼');
+    const r = game.grantExp(s, exp);
+    s.today.coinEarned = (s.today.coinEarned || 0) + coin;
+    s.today.expEarned = (s.today.expEarned || 0) + exp;
+    s.stats.careDays = (s.stats.careDays || 0) + 1;
+    addJournal(s, {
+      type: 'care',
+      icon: '🎁',
+      title: '今天的陪伴，满分',
+      text: '动一动、喂一喂、摸摸它全部完成，' + s.pet.name + '送你 ' + coin + ' 金币和 ' + exp + ' 点经验。'
+    });
+    if (r.stageChanged) {
+      const st = game.stageOf(s.pet.level);
+      addJournal(s, {
+        type: 'evolve',
+        icon: '🌟',
+        title: s.pet.name + '进化成了「' + st.name + '」',
+        text: st.title + '。新的 2D 形态已经换好，去宠物屋看看它吧。'
+      });
+    }
+    result = {
+      ok: true,
+      coin: coin,
+      exp: exp,
+      levelUps: r.levelUps,
+      stageChanged: r.stageChanged,
+      stageKey: s.pet.stageKey
+    };
+  });
+  return result;
+}
+
+/* ==================== 手写成长手记 ==================== */
+
+function addJournalNote(payload) {
+  if (!ready) init();
+  const text = String((payload && payload.text) || '').trim().slice(0, 120);
+  if (!text) return { ok: false, msg: '先写下一两句今天的心情吧' };
+  let mood = CONFIG.JOURNAL_MOODS[1];
+  for (let i = 0; i < CONFIG.JOURNAL_MOODS.length; i++) {
+    if (CONFIG.JOURNAL_MOODS[i].key === (payload && payload.moodKey)) mood = CONFIG.JOURNAL_MOODS[i];
+  }
+  let saved = null;
+  commit(function (s) {
+    saved = addJournal(s, {
+      source: 'user',
+      type: 'note',
+      icon: mood.icon,
+      title: '手记 · ' + mood.label,
+      text: text,
+      moodKey: mood.key
+    });
+  });
+  return { ok: true, record: saved };
+}
+
+function deleteJournalNote(id) {
+  if (!ready) init();
+  const found = (state.journal || []).filter(function (x) { return x.id === id; })[0];
+  if (!found) return { ok: false, msg: '这篇手记已经不见啦' };
+  if (found.source !== 'user') return { ok: false, msg: '自动成长记录会好好保留' };
+  commit(function (s) {
+    s.journal = (s.journal || []).filter(function (x) { return x.id !== id; });
+  });
+  return { ok: true };
 }
 
 /* ==================== 商店 ==================== */
@@ -764,6 +983,9 @@ module.exports = {
 
   feedPet: feedPet,
   touchPet: touchPet,
+  claimCareGift: claimCareGift,
+  addJournalNote: addJournalNote,
+  deleteJournalNote: deleteJournalNote,
 
   buyItem: buyItem,
   equip: equip,

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="健宠日记 —— 健身打卡 + 电子宠物养成微信小程序。每天练一练，把奶酥龙养大。">
-  <title>健宠日记 · 每天练一练，把它养大</title>
+  <meta name="description" content="健宠日记 2.0 —— 健身打卡 + 2D 奶酥龙养成 + 成长手记 微信小程序。每天练一练，把奶酥龙养大。">
+  <title>健宠日记 2.0 · 每天练一练，把它养大</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A5%9A%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -207,61 +207,143 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 26px 24px 22px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow);
       text-align: center;
     }
 
-    .pet-avatar {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 10px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      font-size: 4.6rem;
-      background:
-        radial-gradient(circle at 32% 26%, #fff6d6 0 28%, transparent 30%),
-        linear-gradient(145deg, #ffe28a, #ffb627);
-      box-shadow: inset -8px -10px 0 rgba(201, 154, 32, 0.24), 0 16px 28px rgba(232, 163, 61, 0.22);
+    .showcase-frame {
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff6ec;
+      aspect-ratio: 3 / 4;
+    }
+
+    .showcase-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
     }
 
     .pet-card h2 {
-      margin: 0;
-      font-size: 1.28rem;
+      margin: 14px 0 4px;
+      font-size: 1.18rem;
     }
 
     .pet-meta {
-      margin: 4px 0 18px;
+      margin: 0 0 6px;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
-
-    .meter { text-align: left; margin-top: 10px; }
-    .meter-label {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-    .meter-track {
-      height: 9px;
-      margin-top: 5px;
-      border-radius: 999px;
-      background: #f4ece4;
-      overflow: hidden;
-    }
-    .meter-fill { height: 100%; border-radius: inherit; }
-    .fill-gold { width: 86%; background: linear-gradient(90deg, #ffd24d, #ffb627); }
-    .fill-brand { width: 92%; background: linear-gradient(90deg, #ff9a6f, #ff6b4a); }
-    .fill-mint { width: 78%; background: linear-gradient(90deg, #7be0d4, #17a79a); }
 
     .pet-foot {
-      margin: 16px 0 0;
+      margin: 6px 0 0;
       color: var(--muted);
       font-size: 0.8rem;
+    }
+
+    .wide-shot {
+      margin: 0 0 22px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .wide-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .wide-shot figcaption {
+      padding: 12px 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.05);
+    }
+
+    .shot a { display: block; text-decoration: none; color: inherit; }
+
+    .shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 750 / 1400;
+      object-fit: cover;
+      object-position: top center;
+      background: #fff6ec;
+    }
+
+    .shot figcaption {
+      padding: 10px 14px 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .shot figcaption span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .asset-card {
+      display: block;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 8px 22px rgba(106, 69, 36, 0.05);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .asset-card:hover { transform: translateY(-2px); border-color: #e6c8af; color: var(--brand-dark); }
+
+    .asset-card img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      object-position: center;
+      background: #fff6ec;
+    }
+
+    .asset-card span {
+      display: block;
+      padding: 11px 16px 13px;
+      font-weight: 800;
+      font-size: 0.92rem;
     }
 
     .section { padding: 70px 0; }
@@ -570,6 +652,7 @@
       <a class="brand" href="#top">🥚 健宠日记</a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#features">核心功能</a>
+        <a href="#showcase">截图预览</a>
         <a href="#growth">成长形态</a>
         <a href="#pages">页面一览</a>
         <a href="#stack">技术栈</a>
@@ -584,17 +667,18 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">原生微信小程序 · 健身打卡 × 电子宠物</p>
+          <p class="eyebrow">原生微信小程序 · 健宠日记 2.0 · 健身打卡 × 2D 电子宠物</p>
           <h1>每天练一练，<br><span class="accent">把它养大。</span></h1>
           <p class="lead">
-            「健宠日记」把健身打卡和宠物养成装进一款轻量小程序：完成训练获得金币与经验，
-            陪伴宠物「奶酥龙」从一颗蛋一路进化到传说体。数据只保存在本机，无需注册账号，也没有后端依赖。
+            「健宠日记 2.0」把健身打卡和 2D 宠物养成装进一款轻量小程序：完成训练获得金币与经验，
+            陪伴 2D 奶酥龙从一颗蛋一路进化到传说体，还能用「成长手记」与「今日陪伴礼」记录每一天。
+            数据只保存在本机，无需注册账号，也没有后端依赖。
           </p>
           <ul class="badges" aria-label="项目特点">
             <li>原生 WXML / WXSS / JS</li>
             <li>wx.Storage 本地存储</li>
-            <li>6 段宠物形态</li>
-            <li>MIT 开源</li>
+            <li>2D 精灵系统 · 6 形态 × 3 表情</li>
+            <li>v0.2.0 · MIT 开源</li>
           </ul>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/JetRKWang/jianchong-diary" rel="noopener">查看 GitHub 仓库</a>
@@ -602,23 +686,13 @@
           </div>
         </div>
 
-        <aside class="pet-card" aria-label="宠物形象示意">
-          <div class="pet-avatar" aria-hidden="true">🐉</div>
-          <h2>奶酥龙</h2>
-          <p class="pet-meta">传说体 · Lv.26 · 通体鎏金</p>
-          <div class="meter">
-            <div class="meter-label"><span>经验</span><span>86%</span></div>
-            <div class="meter-track"><div class="meter-fill fill-gold"></div></div>
+        <aside class="pet-card" aria-label="健宠日记 2.0 首页预览">
+          <div class="showcase-frame">
+            <img src="screenshots/02-home-top.png" width="750" height="1688" alt="健宠日记 2.0 首页：2D 奶酥龙、今日训练与陪伴清单">
           </div>
-          <div class="meter">
-            <div class="meter-label"><span>饱食</span><span>92%</span></div>
-            <div class="meter-track"><div class="meter-fill fill-brand"></div></div>
-          </div>
-          <div class="meter">
-            <div class="meter-label"><span>心情</span><span>78%</span></div>
-            <div class="meter-track"><div class="meter-fill fill-mint"></div></div>
-          </div>
-          <p class="pet-foot">示意图：实际状态随你的打卡与照顾而变化</p>
+          <h2>健宠日记 2.0</h2>
+          <p class="pet-meta">2D 奶酥龙精灵系统 · 成长手记 · 今日陪伴礼</p>
+          <p class="pet-foot">静态预览图；实际效果以微信开发者工具 / 真机为准</p>
         </aside>
       </div>
     </section>
@@ -626,52 +700,87 @@
     <section id="features" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-kicker">Features</p>
-          <h2>核心功能</h2>
-          <p>围绕「打卡 → 获得奖励 → 照顾宠物」的闭环设计，全部基于本机存档运行。</p>
+          <p class="section-kicker">Features · v0.2.0</p>
+          <h2>核心功能与 2.0 新内容</h2>
+          <p>围绕「打卡 → 获得奖励 → 照顾宠物 → 记录成长」的闭环设计，全部基于本机存档运行。</p>
         </div>
         <div class="grid">
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🥚</div>
-            <h3>首次引导</h3>
-            <p>挑选一颗蛋（奶黄 / 奶白 / 奶金外观），给宠物起名并填写称呼，直接开始养成。</p>
+            <div class="card-icon" aria-hidden="true">🐉</div>
+            <h3>2D 奶酥龙精灵系统</h3>
+            <p>6 段成长形态各有独立轮廓、翅膀、犄角与配色，并有普通 / 开心 / 低落或饥饿 3 种表情，由心情与饱食度自动驱动；保留奶黄 / 奶白 / 奶金 3 款蛋壳。</p>
           </article>
           <article class="card">
-            <div class="card-icon" aria-hidden="true">🏠</div>
-            <h3>首页</h3>
-            <p>查看宠物形象、等级、经验 / 饱食 / 心情、今日训练进度、连击与最近 7 天完成情况，点击宠物可以抚摸。</p>
+            <div class="card-icon" aria-hidden="true">📖</div>
+            <h3>成长手记（新增页面）</h3>
+            <p>自动记下开局、打卡、自由训练、首次投喂 / 抚摸、陪伴礼、连击里程碑、全勤与形态进化；也可以亲手写下 4 种心情、120 字以内的手记，本地最多保留最近 240 条。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎁</div>
+            <h3>今日陪伴清单与陪伴礼</h3>
+            <p>首页「动一动 / 喂一喂 / 摸摸它」三件小事全部完成后，每天可领取 1 次陪伴礼（+15 金币 / +20 经验），跨天自动重置，累计天数计入陪伴档案。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">👕</div>
+            <h3>2D 服饰叠穿与试穿台</h3>
+            <p>25 套服饰（20 件常驻 + 5 件限定）提供透明图层，按帽子 / 上装 / 鞋子 / 配饰 4 个槽位实时叠在宠物身上；蛋形态下会提示破壳后再穿搭。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">✅</div>
-            <h3>打卡</h3>
-            <p>完成或撤销今日任务，从 15 个动作的任务库快速添加，也可以自建动作或记录自由训练。</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">🗓️</div>
-            <h3>计划</h3>
-            <p>5 套计划模板按星期生成每日任务：新手塑形、燃脂减重、居家徒手、跑步进阶、习惯养成，可随时切换。</p>
+            <h3>打卡与计划</h3>
+            <p>完成任务、撤销或移除；任务库扩充到 29 个动作，支持自建动作与自由训练；7 套计划模板按星期生成每日任务：新手塑形、燃脂减重、居家徒手、跑步进阶、习惯养成、办公室舒展、周末活力派。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">🐣</div>
             <h3>宠物屋</h3>
-            <p>给宠物改名、抚摸、喂食背包里的 10 种食物，并在衣柜中穿戴或脱下帽子、上装、鞋子与配饰。</p>
+            <p>在 2D 宠物房场景中查看状态、改名、抚摸，给宠物喂食 18 种食物，并在 25 件衣柜中实时试穿、穿戴或脱下服饰。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">🛍️</div>
             <h3>商店</h3>
-            <p>用打卡赚来的金币购买食物、12 件常驻服饰和 3 件限定款；部分服饰提供金币或心情加成。</p>
+            <p>带 2D 试穿台的食物 / 服饰 / 限定分类；用打卡赚来的金币购买商品，部分服饰提供金币或心情加成，金币不足时引导去打卡。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">🏆</div>
-            <h3>成就与图鉴</h3>
-            <p>17 项成就组成的成就墙，以及奶酥龙 6 段形态图鉴，记录坚持的每一步。</p>
+            <h3>成就与 2D 图鉴</h3>
+            <p>26 项成就组成的成就墙（新增落笔成篇、手记珍藏、七日陪伴、最佳拍档等），以及带真实 2D 图像的 6 段形态图鉴，锁定态灰化显示。</p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">📊</div>
-            <h3>统计</h3>
-            <p>当前与最佳连击、打卡天数、完成任务数、累计运动时长、全勤天数，以及近 12 周打卡热力图。</p>
+            <h3>统计与陪伴档案</h3>
+            <p>当前与最佳连击、打卡天数、完成任务数、累计运动时长、全勤天数、近 12 周打卡热力图，以及投喂 / 抚摸次数、陪伴打卡天数、手写篇数与日均分钟数。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">💡</div>
+            <h3>每日小贴士与旧存档迁移</h3>
+            <p>新增 16 条每日小贴士；旧版 v1 存档沿用原存储 key 并自动补齐新字段（schema v2），宠物、金币与已完成任务不会丢失。</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Showcase</p>
+          <h2>2.0 展示图与页面截图</h2>
+          <p>以下为根据真实 WXML / WXSS 与页面数据生成的静态预览，点击截图可查看完整长图。</p>
+        </div>
+        <figure class="wide-shot">
+          <a href="preview-showcase.png"><img src="preview-showcase.png" width="1920" height="1280" loading="lazy" alt="健宠日记 2.0 展示总览图"></a>
+          <figcaption>健宠日记 2.0 展示总览：2D 奶酥龙精灵、服饰叠穿、成长手记与主要页面。</figcaption>
+        </figure>
+        <ul class="shots">
+          <li><figure class="shot"><a href="screenshots/01-login.png"><img src="screenshots/01-login-top.png" width="750" height="1688" loading="lazy" alt="登录 / 选蛋页截图"><figcaption>登录 / 选蛋<span>三颗 2D 蛋壳与品牌区</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/02-home.png"><img src="screenshots/02-home-top.png" width="750" height="1688" loading="lazy" alt="首页截图"><figcaption>首页<span>2D 奶酥龙、今日训练与陪伴清单</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/03-pet-room.png"><img src="screenshots/03-pet-room-top.png" width="750" height="1688" loading="lazy" alt="宠物屋截图"><figcaption>宠物屋<span>2D 宠物房、喂食与衣柜试穿</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/04-shop.png"><img src="screenshots/04-shop-top.png" width="750" height="1688" loading="lazy" alt="商店截图"><figcaption>商店 / 试穿台<span>食物、服饰与限定分类</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/05-journal.png"><img src="screenshots/05-journal-top.png" width="750" height="1688" loading="lazy" alt="成长手记截图"><figcaption>成长手记<span>自动时间线与手写手记</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/06-achievement.png"><img src="screenshots/06-achievement-top.png" width="750" height="1688" loading="lazy" alt="成就与 2D 图鉴截图"><figcaption>成就与 2D 图鉴<span>26 项成就与六段形态图鉴</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/07-plan.png"><img src="screenshots/07-plan-top.png" width="750" height="1688" loading="lazy" alt="计划页截图"><figcaption>计划<span>7 套计划模板与周期进度</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/08-checkin.png"><img src="screenshots/08-checkin-top.png" width="750" height="1688" loading="lazy" alt="打卡页截图"><figcaption>打卡<span>任务库、自建动作与自由训练</span></figcaption></a></figure></li>
+          <li><figure class="shot"><a href="screenshots/09-stats.png"><img src="screenshots/09-stats-top.png" width="750" height="1688" loading="lazy" alt="统计页截图"><figcaption>统计<span>热力图与陪伴档案</span></figcaption></a></figure></li>
+        </ul>
       </div>
     </section>
 
@@ -680,7 +789,7 @@
         <div class="section-head">
           <p class="section-kicker">Growth</p>
           <h2>奶酥龙的 6 段成长形态</h2>
-          <p>完成任务积累经验提升等级，达到对应门槛后自动进化，新形态会随着等级继续成长。</p>
+          <p>完成任务积累经验提升等级，达到对应门槛后自动进化。2.0 为每段形态重绘了原创扁平插画风 2D 精灵，每段各有普通 / 开心 / 低落或饥饿 3 种表情（共 24 张透明 PNG，含 3 款蛋壳），并支持 25 套服饰按槽位叠加。</p>
         </div>
         <div class="stages">
           <article class="stage" style="--stage-color:#B98B2E; --stage-soft:#FFF6E2;">
@@ -714,6 +823,10 @@
             <p>通体鎏金，双层光环加身。只有最自律的人才养得出来。</p>
           </article>
         </div>
+        <div class="asset-grid">
+          <a class="asset-card" href="assets/pets-preview.png"><img src="assets/pets-preview.png" width="1920" height="1127" loading="lazy" alt="24 张宠物精灵总览"><span>宠物精灵总览 · 6 形态 × 3 表情 + 蛋壳</span></a>
+          <a class="asset-card" href="assets/gear-preview.png"><img src="assets/gear-preview.png" width="1500" height="1742" loading="lazy" alt="25 套 2D 服饰叠加层总览"><span>服饰叠加总览 · 25 套透明装备图层</span></a>
+        </div>
       </div>
     </section>
 
@@ -721,8 +834,8 @@
       <div class="container">
         <div class="section-head">
           <p class="section-kicker">Pages</p>
-          <h2>页面一览</h2>
-          <p>底部自定义导航栏包含首页、计划、宠物屋、商店 4 个入口；打卡、成就与统计从首页等位置进入。</p>
+          <h2>页面一览（共 9 个页面）</h2>
+          <p>底部自定义导航栏包含首页、计划、宠物屋、商店 4 个入口；打卡、成就与统计、成长手记从首页等位置进入。</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -730,14 +843,15 @@
               <tr><th scope="col">页面</th><th scope="col">路径</th><th scope="col">说明</th></tr>
             </thead>
             <tbody>
-              <tr><td>登录 / 引导</td><td><code>miniprogram/pages/login/</code></td><td>选蛋外观、起名，完成本地初始化</td></tr>
-              <tr><td>首页</td><td><code>miniprogram/pages/index/</code></td><td>宠物状态、今日训练、连击、最近 7 天</td></tr>
-              <tr><td>打卡</td><td><code>miniprogram/pages/checkin/</code></td><td>今日任务、任务库、自建动作、自由训练</td></tr>
-              <tr><td>计划</td><td><code>miniprogram/pages/plan/</code></td><td>当前计划进度与计划模板切换</td></tr>
-              <tr><td>宠物屋</td><td><code>miniprogram/pages/pet/</code></td><td>宠物互动、喂食、衣柜穿戴</td></tr>
-              <tr><td>商店</td><td><code>miniprogram/pages/shop/</code></td><td>食物、服饰、限定商品购买</td></tr>
-              <tr><td>成就与图鉴</td><td><code>miniprogram/pages/achievement/</code></td><td>形态图鉴与成就墙</td></tr>
-              <tr><td>统计</td><td><code>miniprogram/pages/stats/</code></td><td>连击与累计数据、近 12 周打卡热力图</td></tr>
+              <tr><td>登录 / 引导</td><td><code>miniprogram/pages/login/</code></td><td>2D 蛋壳选择、起名，完成本地初始化</td></tr>
+              <tr><td>首页</td><td><code>miniprogram/pages/index/</code></td><td>2D 奶酥龙主卡、今日训练、今日陪伴清单、连击与近 7 天、手记入口、每日贴士、快捷入口</td></tr>
+              <tr><td>打卡</td><td><code>miniprogram/pages/checkin/</code></td><td>今日任务、29 个动作的任务库、自建动作、自由训练</td></tr>
+              <tr><td>计划</td><td><code>miniprogram/pages/plan/</code></td><td>7 套计划模板、当前计划进度与切换</td></tr>
+              <tr><td>宠物屋</td><td><code>miniprogram/pages/pet/</code></td><td>2D 宠物房、互动、喂食、25 件衣柜实时试穿</td></tr>
+              <tr><td>商店</td><td><code>miniprogram/pages/shop/</code></td><td>2D 试穿台，食物 / 服饰 / 限定分类购买</td></tr>
+              <tr><td>成长手记</td><td><code>miniprogram/pages/journal/</code></td><td>2.0 新增：自动成长时间线、手写手记、每日提示问题与删除手写记录</td></tr>
+              <tr><td>成就与图鉴</td><td><code>miniprogram/pages/achievement/</code></td><td>26 项成就墙与带 2D 图像的 6 段形态图鉴</td></tr>
+              <tr><td>统计</td><td><code>miniprogram/pages/stats/</code></td><td>连击与累计数据、近 12 周打卡热力图、陪伴档案</td></tr>
             </tbody>
           </table>
         </div>
@@ -749,17 +863,19 @@
         <div class="section-head">
           <p class="section-kicker">Tech Stack</p>
           <h2>技术栈与目录结构</h2>
-          <p>零第三方依赖，克隆后即可用微信开发者工具打开；不含后端服务与云函数。</p>
+          <p>零第三方依赖，克隆后即可用微信开发者工具打开；不含后端服务与云函数，主包约 745 KB（上限 2 MB）。</p>
         </div>
         <div class="two-col">
           <div class="card">
             <h3>实现要点</h3>
             <ul class="check-list">
-              <li><strong>原生微信小程序：</strong>WXML / WXSS / JavaScript，自定义组件 <code>components/pet-view</code> 负责 6 段形态与服饰渲染。</li>
-              <li><strong>本地存储：</strong>使用 <code>wx.Storage</code> 保存完整存档，存储键 <code>jianchong_diary_state_v1</code>，结构版本 1。</li>
-              <li><strong>无后端：</strong>当前没有服务端与云函数实现；<code>app.js</code> 中预留的可选云开发分支默认关闭。</li>
-              <li><strong>时间结算：</strong>离线饱食度衰减、跨天归档与断签惩罚（连击清零、心情 -15，等级与金币不受影响）。</li>
-              <li><strong>调试通道：</strong>开发者工具 Console 中可通过 <code>getApp().debug</code> 调整等级、金币或重置存档。</li>
+              <li><strong>原生微信小程序：</strong>WXML / WXSS / JavaScript；自定义组件 <code>components/pet-view</code> 负责 2D 精灵切换、25 套服饰叠加与抚摸弹跳动效。</li>
+              <li><strong>2D 资产：</strong><code>miniprogram/assets/</code> 内置 24 张宠物精灵、25 张服饰叠加层与 8 张导航图标，全部为项目程序化绘制的原创 PNG。</li>
+              <li><strong>本地存储：</strong>使用 <code>wx.Storage</code> 保存完整存档，存储键仍为 <code>jianchong_diary_state_v1</code>，schema 版本升至 2；旧 v1 存档进入时自动补齐 <code>journal</code>、<code>today.care</code>、<code>stats.careDays</code> 等字段。</li>
+              <li><strong>无后端：</strong>没有服务端、云函数或外部网络请求；<code>app.json</code> 已移除未实际使用的位置权限声明。</li>
+              <li><strong>时间结算：</strong>离线饱食度衰减、跨天归档与断签惩罚（连击清零、心情 -15，等级与金币不受影响）；陪伴清单与陪伴礼每日重置。</li>
+              <li><strong>调试通道：</strong>开发者工具 Console 中可通过 <code>getApp().debug</code> 调用 <code>maxLevel(28)</code>、<code>coins(5000)</code>、<code>ownAll()</code>、<code>reset()</code> 等方法。</li>
+              <li><strong>设计与文档资产：</strong><code>design/</code> 提供素材生成、预览渲染与展示图脚本；<code>docs/</code> 存放文档站、展示图、截图与素材总览。</li>
             </ul>
           </div>
           <pre aria-label="项目目录结构"><span class="highlight">.</span>
@@ -769,26 +885,29 @@
 │   ├── dependabot.yml           <span class="comment"># GitHub Actions 依赖更新</span>
 │   ├── CODEOWNERS
 │   └── PULL_REQUEST_TEMPLATE.md
+├── design/
+│   ├── generate_assets.py       <span class="comment"># 2D 精灵 / 服饰 / 导航图标生成器</span>
+│   ├── preview_render.js        <span class="comment"># 基于真实 WXML 的预览渲染器</span>
+│   └── make_docs_images.py      <span class="comment"># 展示图与首屏裁切</span>
 ├── docs/
-│   └── index.html               <span class="comment"># 本项目文档站</span>
+│   ├── index.html               <span class="comment"># 本项目文档站</span>
+│   ├── preview-showcase.png     <span class="comment"># 2.0 展示总览图</span>
+│   ├── screenshots/             <span class="comment"># 9 个页面预览截图</span>
+│   └── assets/                  <span class="comment"># 宠物 &amp; 服饰素材总览</span>
 ├── miniprogram/
 │   ├── app.js / app.json / app.wxss
-│   ├── components/pet-view/     <span class="comment"># 宠物形象组件</span>
+│   ├── assets/
+│   │   ├── pets/                <span class="comment"># 24 张宠物精灵（透明 PNG）</span>
+│   │   ├── gear/                <span class="comment"># 25 张服饰叠加层</span>
+│   │   └── tabbar/              <span class="comment"># 8 张导航图标</span>
+│   ├── components/pet-view/     <span class="comment"># 2D 宠物组件</span>
 │   ├── custom-tab-bar/          <span class="comment"># 自定义底部导航</span>
 │   ├── pages/                   <span class="comment"># login / index / checkin / plan</span>
-│   │                            <span class="comment"># pet / shop / achievement / stats</span>
-│   ├── utils/
-│   │   ├── config.js            <span class="comment"># 数值与文案配置</span>
-│   │   ├── store.js             <span class="comment"># 存档状态与业务动作</span>
-│   │   ├── game.js              <span class="comment"># 成长 / 奖励 / 规则</span>
-│   │   ├── view.js              <span class="comment"># 视图模型与统计聚合</span>
-│   │   ├── util.js              <span class="comment"># 日期与提示封装</span>
-│   │   └── debug.js             <span class="comment"># 调试通道</span>
-│   └── sitemap.json
+│   │                            <span class="comment"># pet / shop / journal / achievement / stats</span>
+│   └── utils/                   <span class="comment"># config / store / game / view / util / debug</span>
 ├── project.config.json          <span class="comment"># 开发者工具项目配置</span>
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md</pre>
+├── CHANGELOG.md / CONTRIBUTING.md / LICENSE / README.md
+└── .gitignore</pre>
         </div>
       </div>
     </section>
@@ -803,13 +922,16 @@
         <ol class="steps">
           <li><strong>安装微信开发者工具</strong>，选择「导入项目」。</li>
           <li><strong>项目目录选择仓库根目录</strong>（包含 <code>project.config.json</code> 的目录），不要只选 <code>miniprogram/</code>。</li>
-          <li><strong>确认 AppID：</strong>配置中公开的 AppID 为 <code>wxf8fe12347ccf5ce6</code>；如无法使用，可在导入界面选择测试号或填写自己的小程序 AppID，并避免提交个人本地差异。</li>
-          <li><strong>点击「编译」即可体验：</strong>首次进入会显示登录 / 引导页，选蛋、起名后开始打卡养成。</li>
-          <li><strong>管理本地数据：</strong>存档只保存在本机；在开发者工具中清除数据缓存，或在 Console 调用 <code>getApp().debug.reset()</code> 可复位存档。<code>project.private.config.json</code> 属于个人本地配置，已被忽略。</li>
+          <li><strong>确认 AppID：</strong>配置中公开的 AppID 为 <code>wxf8fe12347ccf5ce6</code>；如无法使用，可在导入界面选择测试号或填写自己的小程序 AppID，并避免提交个人本地差异。要让朋友在手机微信里打开，可按 README 的「让别人在手机微信里打开」章节上传体验版或发布。</li>
+          <li><strong>点击「编译」即可体验：</strong>首次进入会显示登录 / 引导页，选 2D 蛋壳、起名后开始打卡养成；旧存档会自动迁移，无需手动处理。</li>
+          <li><strong>快速查看后期效果：</strong>在 Console 执行 <code>getApp().debug.maxLevel(28)</code> 升到传说体，<code>getApp().debug.ownAll()</code> 获取全部 25 件服饰与 18 种食物，或 <code>getApp().debug.reset()</code> 复位存档。</li>
+          <li><strong>管理本地数据：</strong>存档只保存在本机；在开发者工具中清除数据缓存也可复位。<code>project.private.config.json</code> 属于个人本地配置，已被忽略。</li>
         </ol>
         <div class="link-grid">
-          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">完整 README <span>导入、AppID 与功能说明</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">完整 README <span>2.0 新内容、导入与手机打开说明</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">更新日志 <span>v0.2.0 与 v0.1.0 变更记录</span></a>
           <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md" rel="noopener">贡献指南 <span>分支、提交信息与 PR 约定</span></a>
+          <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/releases" rel="noopener">版本发布 <span>GitHub Releases · 当前 v0.2.0</span></a>
           <a class="link-card" href="https://github.com/JetRKWang/jianchong-diary/blob/main/LICENSE" rel="noopener">MIT License <span>Copyright (c) 2026 JetRKWang</span></a>
         </div>
       </div>
@@ -820,7 +942,7 @@
         <div class="section-head">
           <p class="section-kicker">Collaboration</p>
           <h2>开发协作与质量守护</h2>
-          <p>仓库保持轻量流程：不直接推 <code>main</code>，所有改动通过短分支与 Pull Request 合入。</p>
+          <p>仓库保持轻量流程：不直接推 <code>main</code>，所有改动通过短分支与 Pull Request 合入。当前版本 <strong>v0.2.0</strong>（2026-12-22），完整变更见 <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">CHANGELOG.md</a>。</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -853,6 +975,16 @@
             <h3>仓库自动化与安全</h3>
             <p>Dependabot 每周检查 GitHub Actions 依赖；Dependabot alerts 与安全更新已启用；CodeQL 默认设置扫描 JavaScript / TypeScript；Secret scanning 保护仓库凭据。</p>
           </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📦</div>
+            <h3>版本发布</h3>
+            <p>版本号遵循 SemVer，CHANGELOG 遵循 Keep a Changelog；<code>v0.1.0</code>（2026-12-16）与 <code>v0.2.0</code>（2026-12-22）均已打 annotated tag 并发布 GitHub Release。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🗂️</div>
+            <h3>2.0 开发与素材</h3>
+            <p>2.0 的 2D 精灵、服饰图层、导航图标与截图均由 <code>design/</code> 脚本本地程序化生成，不依赖网络或第三方图片素材；修改配色或造型后重跑脚本即可重新生成。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -861,11 +993,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>健宠日记</strong> · 每天练一练，把它养大 · © 2026 JetRKWang · MIT License
+        <strong>健宠日记 2.0 · v0.2.0</strong> · 每天练一练，把它养大 · © 2026 JetRKWang · MIT License
       </div>
       <div class="footer-links">
         <a href="https://github.com/JetRKWang/jianchong-diary" rel="noopener">仓库</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/README.md" rel="noopener">README</a>
+        <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CHANGELOG.md" rel="noopener">更新日志</a>
+        <a href="https://github.com/JetRKWang/jianchong-diary/releases/tag/v0.2.0" rel="noopener">v0.2.0</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/blob/main/CONTRIBUTING.md" rel="noopener">贡献指南</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/issues" rel="noopener">Issue</a>
         <a href="https://github.com/JetRKWang/jianchong-diary/actions" rel="noopener">Actions</a>

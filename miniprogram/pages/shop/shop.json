@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "商店"
+  "navigationBarTitleText": "商店",
+  "usingComponents": {
+    "pet-view": "/components/pet-view/index"
+  }
 }

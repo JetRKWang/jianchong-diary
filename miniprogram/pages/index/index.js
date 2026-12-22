@@ -53,10 +53,11 @@ Page({
     if (tb) tb.setData({ selected: 0 });
   },
 
-  /** 消费事件队列：断签用「可恢复」语气，不说责备话（F-04） */
+  /** 消费事件队列：断签用「可恢复」语气，不说责备话；新成就一起展示。 */
   checkEvents() {
     const evs = store.drainEvents();
     const broke = evs.filter(function (x) { return x.type === 'streakBroken'; })[0];
+    const achieved = evs.filter(function (x) { return x.type === 'achievement'; });
     if (broke) {
       const days = broke.data.days || 1;
       const best = store.state.streak.best || 0;
@@ -70,6 +71,13 @@ Page({
           if (res.confirm) wx.navigateTo({ url: '/pages/checkin/checkin' });
         }
       });
+    } else if (achieved.length) {
+      wx.showModal({
+        title: '解锁新成就',
+        content: achieved.map(function (x) { return x.data.icon + ' ' + x.data.name; }).join('\n'),
+        showCancel: false,
+        confirmText: '收下啦'
+      });
     }
   },
 
@@ -82,10 +90,61 @@ Page({
     if (r.ok) {
       util.haptic();
       util.toast(r.line);
+      const pet = this.selectComponent('#homePet');
+      if (pet && pet.bounce) pet.bounce();
     } else {
       util.toast(r.msg);
     }
     this.refresh();
+    this.checkEvents();
+  },
+
+  /** 今日陪伴清单上的小入口：运动去打卡，喂食去宠物屋，摸摸直接互动 */
+  onCareTap(e) {
+    const key = e.currentTarget.dataset.key;
+    if (key === 'checkin') {
+      this.goCheckin();
+    } else if (key === 'feed') {
+      wx.switchTab({ url: '/pages/pet/pet' });
+    } else if (key === 'touch') {
+      this.onTouchPet();
+    }
+  },
+
+  onClaimCare() {
+    const care = this.data.vm && this.data.vm.care;
+    if (!care || care.claimed) {
+      util.toast('今天的陪伴礼已经领过啦');
+      return;
+    }
+    if (!care.allDone) {
+      util.toast('再完成 ' + care.remaining + ' 件小事，就能领陪伴礼啦');
+      return;
+    }
+    const r = store.claimCareGift();
+    if (!r.ok) {
+      util.toast(r.msg || '领取失败');
+      this.refresh();
+      return;
+    }
+    util.haptic('medium');
+    util.toast('陪伴礼 +' + r.coin + ' 金币 · +' + r.exp + ' 经验');
+    this.refresh();
+    const that = this;
+    if (r.levelUps && r.levelUps.length) {
+      setTimeout(function () {
+        wx.showModal({
+          title: r.stageChanged ? '奶酥龙进化啦' : '升到 Lv.' + r.levelUps[r.levelUps.length - 1] + ' 啦',
+          content: r.stageChanged ? '它换上了新的 2D 形象，快去宠物屋看看它吧。' : '每一次好好照顾它，都会变成看得见的成长。',
+          confirmText: '去看看',
+          cancelText: '稍后',
+          success(res) {
+            if (res.confirm) wx.switchTab({ url: '/pages/pet/pet' });
+          }
+        });
+      }, 650);
+    }
+    that.checkEvents();
   },
 
   goCheckin() {
@@ -98,5 +157,9 @@ Page({
 
   goAchieve() {
     wx.navigateTo({ url: '/pages/achievement/achievement' });
+  },
+
+  goJournal() {
+    wx.navigateTo({ url: '/pages/journal/journal' });
   }
 });

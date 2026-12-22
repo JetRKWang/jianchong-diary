@@ -3,6 +3,7 @@ const store = require('../../utils/store.js');
 const view = require('../../utils/view.js');
 const util = require('../../utils/util.js');
 const game = require('../../utils/game.js');
+const CONFIG = require('../../utils/config.js');
 
 function barCls(v, warnAt, dangerAt) {
   if (v <= dangerAt) return 'danger';
@@ -13,7 +14,11 @@ function barCls(v, warnAt, dangerAt) {
 function pageData() {
   const vm = view.build(store.state);
   const owned = store.state.pet.ownedClothes || [];
-  const wardrobe = view.shopList(store.state, 'gear').filter(function (g) { return g.owned; });
+  const slotNames = {};
+  CONFIG.SLOTS.forEach(function (s) { slotNames[s.key] = s.name; });
+  const wardrobe = view.shopList(store.state, 'gear')
+    .filter(function (g) { return g.owned; })
+    .map(function (g) { return Object.assign({}, g, { slotLabel: slotNames[g.slot] || '服饰' }); });
   // 背包食物
   const foods = view.inventoryFoods(store.state);
   return {
@@ -54,6 +59,8 @@ Page({
     if (r.ok) {
       util.haptic();
       util.toast(r.line);
+      const pet = this.selectComponent('#petPageView');
+      if (pet && pet.bounce) pet.bounce();
     } else {
       util.toast(r.msg);
     }
@@ -70,6 +77,8 @@ Page({
     }
     util.haptic('medium');
     util.toast('饱食 +' + r.hungerGain + (r.food.mood ? '，心情 +' + r.food.mood : ''));
+    const pet = this.selectComponent('#petPageView');
+    if (pet && pet.bounce) pet.bounce();
     this.refresh();
   },
 
@@ -81,7 +90,11 @@ Page({
       return;
     }
     util.haptic();
-    util.toast(r.firstTime ? '首次穿戴，它很开心' : '已换上「' + r.item.name + '」');
+    if (store.state.pet.stageKey === 'egg') {
+      util.toast('先收进衣柜，破壳后就能穿上啦');
+    } else {
+      util.toast(r.firstTime ? '首次穿戴，它很开心' : '已换上「' + r.item.name + '」');
+    }
     this.refresh();
   },
 
@@ -109,5 +122,9 @@ Page({
 
   goShop() {
     wx.switchTab({ url: '/pages/shop/shop' });
+  },
+
+  goJournal() {
+    wx.navigateTo({ url: '/pages/journal/journal' });
   }
 });

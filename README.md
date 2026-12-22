@@ -1,115 +1,174 @@
-# 健宠日记
+# 健宠日记 2.0
 
-> 每天练一练，把它养大
+基于微信小程序的「健身打卡 + 电子宠物养成」项目。本次在原 1.0 的玩法与存档结构上，重做了 **2D 奶酥龙视觉系统**，并补充了成长手记、今日陪伴礼、更多任务 / 计划 / 食物 / 服饰 / 成就 / 每日贴士等内容。
 
-📖 在线文档站：<https://jetrkwang.github.io/jianchong-diary/>
+![健宠日记 2.0 展示图](docs/preview-showcase.png)
 
-「健宠日记」是一款原生微信小程序，把**健身打卡**和**电子宠物养成**结合在一起。完成训练任务可以获得金币与经验，宠物「奶酥龙」随之升级并进化，经历 6 段形态成长：
+## 先看这里
 
-| 形态 | 解锁等级 | 说明 |
-| --- | --- | --- |
-| 🥚 蛋 | Lv.1 | 还在壳里，攒经验就能孵化 |
-| 🐣 幼体 | Lv.3 | 刚破壳，头大身小，犄角还是小芽 |
-| 🐲 成体 | Lv.6 | 长出真正的犄角，翅膀开始成形 |
-| 🐉 进阶体 | Lv.11 | 翅膀完全张开，尾巴抽长 |
-| ✨ 终极体 | Lv.17 | 能量光环常驻，星光流转 |
-| 👑 传说体 | Lv.26 | 通体鎏金，双层光环加身 |
+- 直接导入根目录即可，`project.config.json` 已配置 `miniprogramRoot: "miniprogram/"`。
+- **不需要安装 npm 依赖、不需要云开发 / 后端**，本地存档即可跑通完整流程。
+- 保留原项目的 `appid`、页面路径、存档 key 与主要业务 API；旧版 v1 存档进入时会自动补齐新字段，不会丢失宠物、金币、已完成任务等数据。
+- 主包约 **745 KB**（微信主包上限 2 MB），其中 57 张 PNG 图片约 526 KB。
+- 改动说明与可再生的设计资产见下文；截图见 [docs/screenshots](docs/screenshots)，2D 素材总览见 [docs/assets](docs/assets)。
+- 相关链接：[在线文档站](https://jetrkwang.github.io/jianchong-diary/)、[CONTRIBUTING.md](CONTRIBUTING.md)、[CHANGELOG.md](CHANGELOG.md)、[LICENSE](LICENSE)。
 
-数据默认只保存在本机 `wx.Storage` 中，不需要注册账号，也没有后端依赖。
+## 这次改了什么
 
-## 主要功能
+### 1. 宠物形象：从 CSS 色块升级为完整 2D 精灵系统
 
-- **首次引导**：选择一颗蛋（奶黄 / 奶白 / 奶金外观种子），给宠物起名并填写称呼，直接进入养成。
-- **首页**：展示宠物形象、等级、经验 / 饱食 / 心情条、今日训练进度、当前连击与历史最佳、最近 7 天完成情况，以及打卡 / 统计 / 成就快捷入口；点击宠物可以抚摸。
-- **打卡**：今日任务打卡、撤销与移除；从任务库（15 个动作）添加任务；自建动作；记录自由训练。不同难度给予不同金币与经验（简单 10/10、普通 20/20、困难 40/40）。
-- **计划**：5 套计划模板（新手塑形、燃脂减重、居家徒手、跑步进阶、习惯养成），按星期自动生成每日任务，支持切换计划并查看周期进度。
-- **宠物屋**：查看宠物状态、改名、抚摸；用背包食物喂食（10 种食物，影响饱食度与心情）；在衣柜中穿戴 / 脱下服饰。
-- **商店**：分类购买食物、服饰与限定款（12 件常驻服饰 + 3 件限定款，覆盖帽子 / 上装 / 鞋子 / 配饰 4 个槽位，部分服饰提供金币或心情加成）。金币不足时引导去打卡赚金币。
-- **成就与图鉴**：17 项成就的成就墙，以及奶酥龙 6 段形态图鉴。
-- **统计**：当前连击、最佳连击、打卡天数、完成任务数、累计运动时长、全勤天数，以及近 12 周打卡热力图。
-- **养成与时间结算**：打卡触发升级、形态进化、全勤奖励（+20 金币 / +20 经验）与连击里程碑（连续 7 天奖励 200 金币 / 100 经验，连续 30 天奖励 1000 金币 / 500 经验）；支持离线饱食度衰减、跨天归档与断签惩罚（连击清零、心情 -15，等级和金币不受影响）。饱食度为 0 时金币收益减半。
-- **调试通道**：开发者工具 Console 中可通过 `getApp().debug` 调用 `maxLevel()`、`coins(n)`、`ownAll()`、`unlockAll()`、`streak(n)`、`fillHistory(n)`、`reset()` 等调试方法。
+- **6 段成长形态**：蛋 → 幼体 → 成体 → 进阶体 → 终极体 → 传说体；每一段都有独立轮廓、翅膀、犄角和配色，不再是同一套 CSS 形状换色。
+- **3 种心情表情**：普通、开心、低落/饥饿。表情由现有 `mood` 与 `hunger` 自动驱动，开心会眯眼冒爱心，低落会垂眉、含泪、翅膀下垂。
+- **3 款初始蛋壳**：奶黄 / 奶白 / 奶金，保留在破壳前的 2D 精灵中。
+- **原创扁平插画风**：奶油黄、蜜桃橙与深棕描边，透明 PNG，600×600 画布；共 **24 张宠物精灵**（6 形态 × 3 表情 + 2 款额外蛋壳 × 3 表情）。
+- **25 套可叠加 2D 服饰**：仍使用原来的 `hat / coat / shoes / accessory` 四个槽位，由透明图层按槽位叠在宠物上，买下并「穿上」后实时可见，不再只是表情图标。
+- **2D 试穿台**：商店、首页、宠物屋、成长手记中的宠物都用同一套 `pet-view` 组件；新增 `egg-id`、尺寸 `xs/sm/md/lg` 与抚摸弹跳动效。
+- **导航图标**也替换为统一线性风格的 2D 小图标（首页 / 计划 / 宠物屋 / 商店）。
 
-## 页面一览
+### 2. 新增「成长手记」
 
-| 页面 | 路径 | 说明 |
-| --- | --- | --- |
-| 登录 / 引导 | `miniprogram/pages/login/` | 选蛋外观、起名，完成本地初始化 |
-| 首页 | `miniprogram/pages/index/` | 宠物状态、今日训练、连击、最近 7 天 |
-| 打卡 | `miniprogram/pages/checkin/` | 今日任务、任务库、自建动作、自由训练 |
-| 计划 | `miniprogram/pages/plan/` | 当前计划进度与计划模板切换 |
-| 宠物屋 | `miniprogram/pages/pet/` | 宠物互动、喂食、衣柜穿戴 |
-| 商店 | `miniprogram/pages/shop/` | 食物、服饰、限定商品购买 |
-| 成就与图鉴 | `miniprogram/pages/achievement/` | 形态图鉴与成就墙 |
-| 统计 | `miniprogram/pages/stats/` | 连击与累计数据、近 12 周打卡热力图 |
+新页面 [pages/journal](miniprogram/pages/journal/journal.wxml)，入口在首页、宠物屋和首页快捷区。
 
-底部导航使用自定义 `custom-tab-bar`，包含首页、计划、宠物屋、商店 4 个入口；打卡、成就、统计从首页或宠物屋跳转进入。
+- **自动成长时间线**：开局、完成任务、自由训练、当天首次投喂、当天首次抚摸、领取陪伴礼、连击里程碑、全勤、形态进化都会自动记下一条。
+- **亲手写手记**：4 种心情（元气满满 / 平静松弛 / 有点想它 / 今天有点累），120 字以内，每日提示问题可切换。
+- **可管理**：自己写的手记可以删除；自动记录会保留。全程本地保存，最多保留最近 240 条。
+- **新成就**：「落笔成篇」（第 1 篇手记）、「手记珍藏」（10 篇手记）。
 
-## 技术栈
+### 3. 新增「今日陪伴」清单与陪伴礼
 
-- **原生微信小程序**：WXML / WXSS / JavaScript，无第三方框架；自定义组件 `components/pet-view` 负责宠物 6 段形态与服饰渲染。
-- **本地存储**：使用 `wx.Storage` 保存完整存档（存储键 `jianchong_diary_state_v1`，结构版本 `SCHEMA_VERSION = 1`），由 `utils/store.js` 统一读写与持久化。
-- **无后端**：当前没有服务端与云函数实现。`miniprogram/app.js` 中预留了可选的云开发初始化分支，但默认 `settings.useCloud` 为 `false`、`cloudEnv` 为空，不会触发。
+首页新增三件小事：**动一动**（完成 1 次训练）、**喂一喂**（喂食 1 次）、**摸摸它**（互动 1 次）。
+
+- 三项都完成后可领取 **+15 金币 / +20 经验**，每天 1 次，跨天自动重置。
+- 累计领取天数计入「陪伴档案」，对应新成就「七日陪伴」。
+- 未完成时按钮会告诉用户还差几件；撤销打卡不会吞掉其它奖励。
+
+### 4. 内容扩充
+
+| 类别 | 原数量 | 现数量 | 新增示例 |
+| --- | ---: | ---: | --- |
+| 任务库 | 15 | **29** | 靠墙站立、肩颈舒展、八段锦、骑行、羽毛球、周末长距离徒步… |
+| 计划模板 | 5 | **7** | 「办公室舒展」「周末活力派」 |
+| 食物 | 10 | **18** | 元气香蕉、燕麦酸奶杯、暖呼呼牛奶、莓果酸奶、番茄牛肉面、香煎三文鱼… |
+| 服饰 | 12 + 3 限定 | **20 + 5 限定 = 25** | 云朵针织帽、奶油贝雷帽、晨跑连帽卫衣、薄荷雨衣、圆框眼镜、补水小背包、枫叶小披肩、云端睡衣… |
+| 成就 | 17 | **26** | 半月之约、两百次坚持、千分钟旅程、最佳拍档、百变衣橱、落笔成篇、手记珍藏、七日陪伴… |
+| 每日小贴士 | 0 | **16** | 热身、补水、久坐、恢复、睡眠、喂养、心态、安全… |
+| 手记心情 / 提示问题 | 0 | **4 种 / 6 个** | 元气满满、平静松弛、有点想它、今天有点累 |
+
+### 5. 页面与视觉
+
+- 统一升级了全局设计系统：奶油纸张底色、珊瑚橙 + 薄荷青 + 柔和紫、金棕点缀、大圆角卡片、细腻阴影与大量 2D 插画场景。
+- **登录页**：三颗可选 2D 蛋壳、云朵与星光装饰、新的品牌区。
+- **首页**：大尺寸 2D 奶酥龙主卡、双场景山丘、今日训练、今日陪伴清单、连续打卡 + 近 7 天图、手记入口、每日贴士、四项快捷入口。
+- **宠物屋**：2D 宠物房场景、状态条、背包喂食、25 件衣柜与实时试穿效果。
+- **商店**：2D 试穿台、食物 / 服饰 / 限定分类、购买与余额不足引导。
+- **成就与图鉴**：带真实 2D 图像的六段形态图鉴（锁定态灰化）+ 成就墙。
+- **计划 / 打卡 / 统计**：沿用原功能并统一版式；统计页新增「陪伴档案」（投喂 / 抚摸 / 陪伴打卡 / 手写篇数 / 日均分钟数）。
+- **自定义 tabBar**：图标由 PNG 线性图标替换，选中态有胶囊底色与主题色。
+
+## 如何导入和体验
+
+1. 打开 **微信开发者工具 → 导入项目**，项目目录选择包含 `project.config.json` 的仓库根目录。
+2. AppID 可先使用原 `project.config.json` 中的 `wxf8fe12347ccf5ce6`；若没有权限，导入时选择「测试号」或换成自己的 AppID 即可。本项目没有云函数、没有 npm 构建步骤。
+3. 首次进入是登录 / 选蛋页：选蛋壳、起名后点「开始养它」进入首页。
+4. 想快速看后期效果，可在开发者工具的 Console 里使用原调试通道：
+   ```js
+   getApp().debug.maxLevel(28)   // 升到传说体
+   getApp().debug.coins(5000)    // 加金币
+   getApp().debug.ownAll()       // 拥有全部服饰 + 每种食物 99 个
+   getApp().debug.reset()        // 重置存档
+   ```
+   升到 `legend` 后进入宠物屋，给宠物穿上「奶油贝雷帽」「新春斗篷」「圆框眼镜」「缓震跑鞋」，即可复现展示图中的 2D 叠穿效果。
+5. 旧存档不需要手动处理；`utils/store.js` 的 `migrate()` 会自动补充 `journal`、`today.care`、`stats.careDays` 等新字段。
+
+## 让别人在手机微信里打开
+
+发压缩包只能让另一个开发者导入源码，不能让普通微信用户直接打开。要让朋友用手机微信进入，需要先把小程序上传到自己的小程序账号。
+
+### 最快：给几个朋友体验（不用公开上架）
+
+1. 在 [微信公众平台](https://mp.weixin.qq.com/) 注册一个小程序账号（个人主体可注册），拿到自己的 **AppID**。
+2. 把 `project.config.json` 里的 `"appid": "wxf8fe12347ccf5ce6"` 换成你的 AppID；这个原 AppID 不一定有上传权限。
+3. 用你的微信扫码登录开发者工具，打开本项目，点右上角 **上传**，填版本号（如 `2.0.0`）。
+4. 到小程序后台 **管理 → 成员管理**，把朋友的微信号加为 **体验成员**。
+5. 到后台 **管理 → 版本管理**，把刚上传的开发版本 **设为体验版**，把体验版二维码发给已被添加的朋友，对方微信扫码即可打开。
+
+体验版只对已添加的成员开放，有成员数量上限；适合小范围验收，不适合公开发给所有人。
+
+### 公开：让任意微信用户打开
+
+1. 在微信公众平台完成小程序注册、**小程序备案**，补齐服务类目、头像名称、隐私保护指引等基础资料。
+2. 在开发者工具中用你的 AppID 上传代码；到 **版本管理** 提交审核。审核信息按实际功能填写：这是一个本地使用的健身打卡 / 电子宠物工具，不上传用户数据，没有支付和登录服务器。
+3. 审核通过后，在后台点 **发布**。发布成功后，所有人都能通过微信搜索、小程序码或聊天里转发的小程序卡片打开。
+4. 公开后可在后台下载小程序码，或从微信里打开小程序 → 右上角「…」→ 发送给朋友。
+
+本项目已移除没有实际使用的位置权限声明，也没有 `wx.login`、云函数或外部网络请求，审核前主要是要完成账号 / 备案 / 类目 / 隐私指引等平台侧设置。平台流程可能调整，以微信公众平台当前页面提示为准，详见官方文档 [小程序协同工作和发布](https://developers.weixin.qq.com/miniprogram/dev/framework/quickstart/release.html)。
+
+> 说明：微信开发者工具中的实际模拟器 / 真机预览需要在本机登录后打开项目确认；由于环境限制，未进行上传、发布或生成真机二维码。
 
 ## 目录结构
 
 ```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/            # Issue 表单（bug_report.yml / feature_request.yml / config.yml）
-│   ├── workflows/ci.yml           # CI 轻量校验（validate）
-│   ├── dependabot.yml             # GitHub Actions 依赖更新
-│   ├── CODEOWNERS                 # 代码所有者
-│   └── PULL_REQUEST_TEMPLATE.md   # PR 描述模板
-├── docs/
-│   └── index.html                 # GitHub Pages 文档站
-├── miniprogram/
-│   ├── app.js / app.json / app.wxss
-│   ├── components/pet-view/       # 宠物形象组件
-│   ├── custom-tab-bar/            # 自定义底部导航栏
-│   ├── pages/
-│   │   ├── login/                 # 登录 / 首次引导
-│   │   ├── index/                 # 首页
-│   │   ├── checkin/               # 打卡
-│   │   ├── plan/                  # 计划
-│   │   ├── pet/                   # 宠物屋
-│   │   ├── shop/                  # 商店
-│   │   ├── achievement/           # 成就与图鉴
-│   │   └── stats/                 # 统计
-│   ├── utils/
-│   │   ├── config.js              # 数值与文案配置（形态 / 任务 / 计划 / 食物 / 服饰 / 成就）
-│   │   ├── store.js               # 存档状态与业务动作（打卡 / 商店 / 喂食 / 计划 / 跨天等）
-│   │   ├── game.js                # 成长 / 奖励 / 衰减 / 计划生成 / 成就判定
-│   │   ├── view.js                # 视图模型与统计聚合
-│   │   ├── util.js                # 日期、格式化、提示与震动封装
-│   │   └── debug.js               # 调试通道
-│   └── sitemap.json
-├── project.config.json            # 微信开发者工具项目配置（已公开 appid）
-├── project.private.config.json    # 个人本地配置，已被 .gitignore 忽略
-├── .gitignore
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── LICENSE
-└── README.md
+jianchong-diary/
+├─ .github/                      工作流（ci.yml）、Issue 表单、PR 模板、CODEOWNERS
+├─ project.config.json           微信开发者工具项目配置
+├─ project.private.config.json   个人本地配置（已被 .gitignore 忽略）
+├─ miniprogram/
+│  ├─ app.js / app.json / app.wxss
+│  ├─ assets/
+│  │  ├─ pets/                   24 张宠物精灵（透明 PNG）
+│  │  ├─ gear/                   25 张 2D 服饰叠加层
+│  │  └─ tabbar/                 8 张导航图标
+│  ├─ components/pet-view/       2D 宠物组件（精灵切换 + 服饰叠加 + 抚摸动效）
+│  ├─ custom-tab-bar/            自定义底部导航
+│  ├─ pages/
+│  │  ├─ login/ index/ checkin/ plan/ pet/ shop/
+│  │  ├─ achievement/ stats/
+│  │  └─ journal/                成长手记
+│  └─ utils/                     config / store / game / view / util / debug
+├─ design/
+│  ├─ generate_assets.py         原创 2D 精灵、服饰、导航图标的生成器（Pillow）
+│  ├─ preview_render.js          基于真实 WXML / 页面数据的预览渲染器
+│  └─ make_docs_images.py        生成展示图与顶部裁切
+├─ docs/
+│  ├─ index.html                 GitHub Pages 在线文档站
+│  ├─ preview-showcase.png       展示总览图
+│  ├─ screenshots/               9 个页面的整页 / 首屏预览
+│  └─ assets/                    宠物 & 服饰素材总览
+├─ README.md / CONTRIBUTING.md / CHANGELOG.md / LICENSE
+└─ .gitignore
 ```
 
-## 导入运行（微信开发者工具）
+## 可选：重新生成素材或预览
 
-1. 安装并打开[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)。
-2. 选择「导入项目」，项目目录选择本仓库根目录（包含 `project.config.json` 的目录），不要只选 `miniprogram/`。
-3. AppID 说明：
-   - `project.config.json` 中的 `appid` 为 `wxf8fe12347ccf5ce6`，用于课程项目的公开配置。
-   - 如果该 AppID 无法在你的账号下使用，可以在导入界面选择测试号或填写你自己的小程序 AppID；如修改了 `project.config.json`，请注意不要提交个人 AppID 等本地差异。
-   - 开发工具自动生成的 `project.private.config.json` 属于个人本地配置，已被 `.gitignore` 忽略，不会入库，请不要删除本地已有文件。
-4. 点击「编译」运行。首次进入会显示登录 / 引导页，选择蛋外观并给宠物起名后即可体验。
-5. 所有数据保存在本机存储中，在开发者工具中「清缓存 → 清除数据缓存」或在 Console 调用 `getApp().debug.reset()` 可复位存档。
+如需重新生成静态素材或文档图片，可选用以下脚本（需要 Node.js；重新绘制 PNG 或生成展示图还需要 Python 3 与 Pillow）：
 
-## 贡献
+```bash
+python design/generate_assets.py     # 重新绘制 57 张 PNG 到 miniprogram/assets/
+node design/preview_render.js        # 重新生成 docs/screenshots/（需本机 Edge + Node 22+）
+python design/make_docs_images.py    # 生成 docs/preview-showcase.png 与首屏裁切
+```
 
-欢迎参与改进！提交代码或 issue 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)：采用 GitHub Flow，不直接推送 `main`，使用 `feature/xxx`、`fix/xxx` 分支和 Conventional Commits，通过 PR 模板描述改动。缺陷与功能建议请使用仓库的 Issue 模板。
+素材生成器不依赖网络或第三方图片：每一笔都由 Pillow 绘制；主色与造型参数收在 [design/generate_assets.py](design/generate_assets.py) 中，改色、改尺寸后重跑即可。`docs/screenshots` 是用浏览器对真实 WXML / WXSS / 页面数据做的近似静态渲染；由于微信小程序模拟器的字体、原生按钮和胶囊可能有细微差异，最终视觉以微信开发者工具 / 真机为准。
 
-持续集成：PR 与 `main` 推送会自动运行 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) 的轻量校验（JSON 合法性、JS 语法与页面结构）。
+## 兼容性与边界
 
-## 许可证
+- **存档**：沿用 `jianchong_diary_state_v1` 本地存储 key，schema 版本升到 `2`；旧存档缺失字段自动补齐。本项目不包含云同步后端，若后续接云开发可沿用 `store.js` 的 `commit / tick` 入口做同步。
+- **回退**：撤销打卡仍沿用原规则；会撤回任务对应的基础金币 / 经验并撤下该条自动手记，不会破坏已领取的其它奖励。
+- **体型与服饰**：服饰图层按 600×600 统一画布注册，适配全部龙形态；**蛋形态下不显示服装图层**，会有“破壳后就能看到穿搭啦”的提示，破壳后即可正常叠穿。
+- **数据**：手记、陪伴清单、服饰与宠物精灵全在本机；用户在登录页填写的昵称仅保存在本机存档。
+- **原创性**：宠物、服饰、导航图标均为本项目从零程序化绘制的原创图形，没有使用外部商业素材、字体文件或第三方插画。
 
-本项目基于 [MIT License](LICENSE) 开源，Copyright (c) 2026 JetRKWang。
+## 页面预览
+
+- [展示总览](docs/preview-showcase.png)
+- [登录 / 选蛋](docs/screenshots/01-login.png)
+- [首页](docs/screenshots/02-home.png)
+- [宠物屋](docs/screenshots/03-pet-room.png)
+- [商店 / 试穿台](docs/screenshots/04-shop.png)
+- [成长手记](docs/screenshots/05-journal.png)
+- [成就与 2D 图鉴](docs/screenshots/06-achievement.png)
+- [计划](docs/screenshots/07-plan.png)
+- [打卡](docs/screenshots/08-checkin.png)
+- [统计](docs/screenshots/09-stats.png)
+- [宠物精灵总览](docs/assets/pets-preview.png)
+- [服饰叠加总览](docs/assets/gear-preview.png)

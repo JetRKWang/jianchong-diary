@@ -269,9 +269,12 @@ function buildAchievementContext(state) {
     totalTasks: state.stats.totalTasks,
     totalMinutes: state.stats.totalMinutes,
     feedCount: state.stats.feedCount,
+    touchCount: state.stats.touchCount,
     clothesCount: (state.pet.ownedClothes || []).length,
     totalEarned: state.wallet.totalEarned,
-    perfectDays: perfectDays(state)
+    perfectDays: perfectDays(state),
+    noteCount: (state.journal || []).filter(function (x) { return x.source === 'user'; }).length,
+    careDays: state.stats.careDays || 0
   };
 }
 

@@ -111,12 +111,83 @@ function bonusInfo(state) {
 /** 首页顶部问候语 */
 function greeting() {
   const h = new Date().getHours();
-  if (h < 6) return '凌晨了，早点睡';
-  if (h < 11) return '早上好，今天也别断签';
-  if (h < 14) return '中午好，记得吃饭';
-  if (h < 18) return '下午好，动一动吧';
-  if (h < 22) return '晚上好，打卡了吗';
-  return '夜深了，别熬夜';
+  if (h < 6) return '夜深了';
+  if (h < 11) return '早上好';
+  if (h < 14) return '中午好';
+  if (h < 18) return '下午好';
+  if (h < 22) return '晚上好';
+  return '夜深了';
+}
+
+/** 今日轮换的小贴士（按日期稳定选取，不需要额外存状态） */
+function dailyTip() {
+  const digits = util.todayStr().replace(/-/g, '');
+  const idx = Number(digits) % CONFIG.TIPS.length;
+  return Object.assign({ id: idx + 1 }, CONFIG.TIPS[idx]);
+}
+
+/** 今日陪伴清单：动一动 + 喂一喂 + 摸摸它 */
+function careInfo(state) {
+  const t = state.today || {};
+  const c = t.care || {};
+  const checked = !!c.checkin ||
+    (t.tasks || []).some(function (x) { return x.done; }) ||
+    (t.standalone || []).length > 0;
+  const doneMap = {
+    checkin: checked,
+    feed: (c.feed || 0) > 0,
+    touch: (c.touch || 0) > 0
+  };
+  const items = CONFIG.CARE_ITEMS.map(function (item) {
+    return Object.assign({}, item, { done: !!doneMap[item.key] });
+  });
+  const doneCount = items.filter(function (x) { return x.done; }).length;
+  const allDone = doneCount === items.length;
+  const claimed = !!c.giftClaimed;
+  return {
+    items: items,
+    doneCount: doneCount,
+    total: items.length,
+    percent: util.percent(doneCount, items.length),
+    allDone: allDone,
+    claimed: claimed,
+    coin: CONFIG.REWARD.dailyCareCoin,
+    exp: CONFIG.REWARD.dailyCareExp,
+    remaining: items.length - doneCount,
+    buttonText: claimed ? '今日陪伴已达成' : (allDone ? '领取陪伴礼' : '再完成 ' + (items.length - doneCount) + ' 件小事')
+  };
+}
+
+/** 成长手记：把自动记录与手写笔记统一成时间线展示模型 */
+function journalList(state) {
+  const moodMap = {};
+  CONFIG.JOURNAL_MOODS.forEach(function (m) { moodMap[m.key] = m; });
+  const list = Array.isArray(state.journal) ? state.journal.slice() : [];
+  list.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  return list.map(function (item) {
+    const d = new Date(item.at || util.parseDate(item.date).getTime());
+    const m = moodMap[item.moodKey] || null;
+    return Object.assign({}, item, {
+      dateLabel: (d.getMonth() + 1) + '月' + d.getDate() + '日',
+      weekdayLabel: '周' + util.weekdayCN(util.dateStr(d)),
+      timeLabel: util.pad(d.getHours()) + ':' + util.pad(d.getMinutes()),
+      moodLabel: m ? m.label : '',
+      moodColor: m ? m.color : '',
+      moodBg: m ? m.bg : ''
+    });
+  });
+}
+
+/** 手记页顶部的小统计 */
+function journalStats(state) {
+  const all = Array.isArray(state.journal) ? state.journal : [];
+  const created = util.dateStr(new Date(state.createdAt || Date.now()));
+  return {
+    entryCount: all.length,
+    noteCount: all.filter(function (x) { return x.source === 'user'; }).length,
+    autoCount: all.filter(function (x) { return x.source !== 'user'; }).length,
+    daysTogether: Math.max(1, util.dayDiff(created, util.todayStr()) + 1)
+  };
 }
 
 /** 完整首页/通用视图模型 */
@@ -125,6 +196,7 @@ function build(state) {
   const stage = stageInfo(state);
   return {
     greeting: greeting(),
+    trainerName: state.user.nickName || '训练家',
     stage: stage,
     stageUnlock: stageUnlock(state),
     level: levelInfo(state),
@@ -132,6 +204,9 @@ function build(state) {
     hunger: hungerText(state),
     today: todayInfo(state),
     bonus: bonusInfo(state),
+    care: careInfo(state),
+    dailyTip: dailyTip(),
+    journal: journalStats(state),
     streak: {
       current: state.streak.current,
       best: state.streak.best,
@@ -144,6 +219,7 @@ function build(state) {
       hunger: state.pet.hunger,
       mood: state.pet.mood,
       stageKey: state.pet.stageKey,
+      eggId: state.pet.eggId || 'egg_classic',
       hat: state.pet.hat,
       coat: state.pet.coat,
       shoes: state.pet.shoes,
@@ -219,12 +295,15 @@ function stageGallery(state) {
     return {
       key: s.key,
       name: s.name,
+      title: s.title || '',
+      trait: s.trait || '',
       emoji: s.emoji,
       minLevel: s.minLevel,
       feature: s.feature,
       c1: s.c1,
       c2: s.c2,
       tint: s.tint,
+      art: s.key === 'egg' ? '/assets/pets/egg_classic_normal.png' : '/assets/pets/pet_' + s.key + '_normal.png',
       unlocked: unlocked,
       current: state.pet.stageKey === s.key,
       lockText: unlocked ? (state.pet.stageKey === s.key ? '当前形态' : '已解锁') : '需要 Lv.' + s.minLevel
@@ -306,6 +385,10 @@ module.exports = {
   todayInfo: todayInfo,
   bonusInfo: bonusInfo,
   greeting: greeting,
+  dailyTip: dailyTip,
+  careInfo: careInfo,
+  journalList: journalList,
+  journalStats: journalStats,
   build: build,
   inventoryFoods: inventoryFoods,
   gearView: gearView,

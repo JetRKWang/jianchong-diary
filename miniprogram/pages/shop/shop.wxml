@@ -1,13 +1,35 @@
-<!-- pages/shop/shop.wxml —— 商店 -->
+<!-- pages/shop/shop.wxml —— 商店 / 2D 试穿台 -->
 <view class="page" wx:if="{{vm}}">
 
-  <!-- 金币栏 -->
-  <view class="card card--tight wallet row--between">
-    <view>
-      <view class="f22 t3">我的金币</view>
-      <view class="wallet__num"><view class="coin"><view class="coin__dot"></view>{{coins}}</view></view>
+  <!-- 商店主视觉 + 试穿台 -->
+  <view class="shop-hero">
+    <view class="shop-hero__copy">
+      <view class="shop-hero__eyebrow">NAISU SUPPLY</view>
+      <view class="shop-hero__title">百宝补给站</view>
+      <view class="shop-hero__sub">买点好吃的、换一身新穿搭，把奶酥龙打扮成今天最精神的小家伙。</view>
+      <view class="shop-wallet">
+        <view class="shop-wallet__label">我的金币</view>
+        <view class="shop-wallet__num"><view class="coin"><view class="coin__dot"></view>{{coins}}</view></view>
+      </view>
     </view>
-    <view class="f22 t3">打卡赚金币，金币养宠物</view>
+    <view class="shop-hero__stage">
+      <view class="shop-hero__sun"></view>
+      <pet-view
+        id="shopPet"
+        class="shop-hero__pet"
+        stage-key="{{vm.pet.stageKey}}"
+        egg-id="{{vm.pet.eggId}}"
+        mood="{{vm.pet.mood}}"
+        hunger="{{vm.pet.hunger}}"
+        size="sm"
+        animate="true"
+        hat="{{vm.pet.hat}}"
+        coat="{{vm.pet.coat}}"
+        shoes="{{vm.pet.shoes}}"
+        accessory="{{vm.pet.accessory}}"
+      />
+      <view class="shop-hero__trial">试穿台 · 实时看效果</view>
+    </view>
   </view>
 
   <!-- 分类 -->
@@ -21,24 +43,38 @@
     >{{item.label}}</view>
   </view>
 
+  <view class="shop-note">
+    <text class="shop-note__icon">💡</text>
+    <text wx:if="{{cat === 'food'}}">点食物卡片右下角就能购买，买到的食物会进入宠物屋背包。</text>
+    <text wx:elif="{{cat === 'gear'}}">买到服饰后会自动放进衣柜，点「穿上」就能在上方试穿台看到 2D 效果。</text>
+    <text wx:else>限定款是特别设计的 2D 服饰，拥有后同样可以在试穿台实时查看。</text>
+  </view>
+
   <!-- 商品列表 -->
   <view class="goods">
-    <view class="goods__item" wx:for="{{items}}" wx:key="id">
+    <view class="goods__item {{item.type === 'food' ? 'goods__item--food' : ''}}" wx:for="{{items}}" wx:key="id">
       <view class="goods__head">
-        <text class="goods__icon">{{item.icon}}</text>
-        <view class="flex1" style="margin-left: 16rpx">
-          <view class="row">
-            <text class="bold f28">{{item.name}}</text>
-            <text class="tag" style="margin-left: 12rpx; color: {{item.rarityColor}}; background: {{item.rarityBg}}">{{item.rarityLabel}}</text>
+        <view class="goods__icon-wrap {{item.type === 'food' ? 'goods__icon-wrap--food' : 'goods__icon-wrap--gear'}}">
+          <text class="goods__icon">{{item.icon}}</text>
+          <view class="goods__owned" wx:if="{{item.type === 'food' && item.count}}">×{{item.count}}</view>
+          <view class="goods__owned goods__owned--tick" wx:if="{{item.type !== 'food' && item.owned}}">✓</view>
+        </view>
+        <view class="flex1" style="margin-left: 18rpx; min-width: 0;">
+          <view class="row wrap">
+            <text class="bold f28 goods__name">{{item.name}}</text>
+            <text class="tag" style="margin-left: 10rpx; color: {{item.rarityColor}}; background: {{item.rarityBg}}">{{item.rarityLabel}}</text>
+            <text class="tag tag--mint" style="margin-left: 8rpx" wx:if="{{item.type === 'food' && item.count}}">已有 {{item.count}}</text>
           </view>
-          <view class="f22 t3 mt8 ellipsis">{{item.desc}}</view>
+          <view class="f22 t3 mt8 line-clamp2">{{item.desc}}</view>
         </view>
       </view>
       <view class="goods__meta row--between">
-        <view class="f22">
+        <view class="f22 goods__effect-wrap">
           <text class="goods__effect" wx:if="{{item.type === 'food'}}">{{item.effectText}}</text>
-          <text class="goods__effect" wx:else>{{item.coinBonusText}} {{item.moodBonusText}}</text>
-          <text class="t3" wx:if="{{item.type === 'food' && item.count}}"> · 已有 {{item.count}}</text>
+          <text class="goods__effect goods__effect--gear" wx:else>
+            <text wx:if="{{item.coinBonusText}}">{{item.coinBonusText}} </text>
+            <text wx:if="{{item.moodBonusText}}"> · {{item.moodBonusText}}</text>
+          </text>
         </view>
         <block wx:if="{{item.type === 'gear' && item.owned}}">
           <button
@@ -46,7 +82,7 @@
             class="btn btn--soft btn--sm"
             data-id="{{item.id}}"
             bindtap="onEquip">穿上</button>
-          <view class="tag tag--gold" wx:else>穿戴中</view>
+          <view class="tag tag--gold goods__wearing" wx:else>穿戴中 ✓</view>
         </block>
         <button
           wx:else
@@ -58,8 +94,9 @@
     </view>
   </view>
 
-  <view class="f22 t3" style="text-align:center; padding: 12rpx 0 24rpx">
-    限定款每月轮换，错过等下月
+  <view class="shop-foot">
+    <text class="shop-foot__dot"></text>
+    打卡赚金币，金币养宠物 · 限定款随季节轮换
   </view>
 
 </view>

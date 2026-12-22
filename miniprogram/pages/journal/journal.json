@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "成长手记",
+  "navigationBarBackgroundColor": "#FFF8F0",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#FFF8F0",
+  "usingComponents": {
+    "pet-view": "/components/pet-view/index"
+  }
+}
